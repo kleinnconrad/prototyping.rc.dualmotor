@@ -5,7 +5,7 @@ its script scripts/cad/generate_battery_tray.py (copy, unchanged) and the parame
 (battery_tray_dual_motor_parameters.json).
 
 * Left tray on the holes H38 to H41 of the chassis plate of the dual motor study, right tray = left tray mirrored on
-  the holes H42 to H45. Each tray is fixed with 4 countersunk screws M3x6 from below into blind holes in the end stops.
+  the holes H42 to H45. Each tray is fixed with 4 countersunk screws M3x8 from below (chassis plate 3.0 mm) into blind holes in the end stops.
 * The battery (up to 96 x 47 x 25 mm) stands on its narrow side between 2 end stops and 2 side walls, outside the
   motor and the ESC of its side; 2 velcro straps 20 mm wrap battery and floor.
 

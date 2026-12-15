@@ -33,7 +33,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.abspath("scripts/cad"))
 import palette as P  # noqa: E402
-from generate_dual_motor_study import mesh, read_assembly, srgb, view  # noqa: E402
+from generate_dual_motor_study import read_assembly, srgb  # noqa: E402
 import generate_battery_trays_dual_motor as BTD  # noqa: E402
 
 ASSEMBLY = os.path.join(HERE, "dual_motor_study_assembly.step")
@@ -161,28 +161,6 @@ def electronics(plate_geom=BTD.PLATE_GEOM):
 
 
 # ------------------------------------------------------------------ picture
-def project(p, basis):
-    d, r, u = basis
-    return float(np.dot(p, r)), float(np.dot(p, u))
-
-
-def callouts(ax, basis, items, lo, hi, margin=50.0, fontsize=8):
-    """Labels at the left or right margin of a view with a leader to the 3D anchor point. The labels of each side are
-    spaced evenly over the height of the view, in the order of the height of their anchor points.
-    items: (anchor, text, side "l" or "r")."""
-    for side in ("l", "r"):
-        its = [(project(np.asarray(p, float), basis), text) for p, text, s in items if s == side]
-        its.sort(key=lambda q: -q[0][1])
-        n = len(its)
-        for k, ((x, y), text) in enumerate(its):
-            yt = hi[1] - (k + 0.5) * (hi[1] - lo[1]) / n
-            xt = lo[0] - 3 if side == "l" else hi[0] + 3
-            ax.annotate(text, (x, y), (xt, yt), fontsize=fontsize, ha="right" if side == "l" else "left",
-                        va="center", arrowprops=dict(arrowstyle="-", lw=0.6, color="#333", shrinkA=2, shrinkB=0))
-            ax.plot([x], [y], "o", ms=2.5, color="#333")
-    ax.set_xlim(lo[0] - margin, hi[0] + margin)
-
-
 def schematic(ax):
     """Wiring diagram of the electronics."""
     from matplotlib.patches import FancyBboxPatch
@@ -236,69 +214,25 @@ def schematic(ax):
     ax.axis("off")
 
 
-def picture(parts, new, out_png=OUT_PNG):
+def picture(out_png=OUT_PNG):
+    """Wiring diagram and notes (the 3D views of the layout: render_dual_motor.py, view electronics)."""
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
-    from matplotlib.patches import Patch
-    from mesh_views import iso_basis
-    allp = parts + [(n, k, s, COLOURS[k]) for n, k, s, _ in new]
-    fig = plt.figure(figsize=(16, 14))
-    fig.suptitle("Study: dual motor setup with 2 ESCs, 2 batteries shorty in 2 trays and the receiver on the servo plate "
-                 "(not part of the build)", fontsize=13, y=0.985)
-    # overview from End B, right side
-    tris, cols = mesh(allp)
-    basis = iso_basis(-62, 32)
-    ax = fig.add_axes([0.0, 0.44, 0.6, 0.47])
-    lo, hi = view(ax, tris, cols, basis, "Overview from End B, right side")
-    callouts(ax, basis, [((-92.0, 120, 40), "battery left (in tray)", "l"),
-                         ((-36, 140, 40.2), "ESC left", "l"),
-                         ((-XT60_X0 - 4, 105, XT60_Z0 + XT60[2]), "XT60, battery leads", "l"),
-                         ((-31.9, 125.0, 42.3), "motor wires A, B, C", "l"),
-                         ((44, 196, 43.2), "receiver (servo plate)", "r"),
-                         ((0, 160, 41.6), "Y junction", "r"),
-                         ((48, 140, 40.2), "ESC right", "r"),
-                         ((92.0, 150, 40), "battery right (in tray)", "r")], lo, hi, margin=66)
-    # top view of the middle section
-    top = tuple(np.asarray(v, float) for v in ((0, 0, -1), (1, 0, 0), (0, 1, 0)))
-    tb, cb = mesh(allp, (-101, 40, -5, 202, 190, 90), edge=1.5, tol=0.03)
-    ax = fig.add_axes([0.6, 0.44, 0.4, 0.47])
-    lo, hi = view(ax, tb, cb, top, "Top view (y = 40 to 230 mm)")
-    ax.text(lo[0] + 2, hi[1] - 2, "left side", fontsize=9, va="top", color="white")
-    ax.text(hi[0] - 2, hi[1] - 2, "right side", fontsize=9, va="top", ha="right", color="white")
-    ax.text(0, lo[1] - 1, "End B", fontsize=9, ha="center", va="top")
-    ax.set_ylim(lo[1] - 7, hi[1] + 2)
-    # close-up: right side seen from End B, above
-    tc, cc = mesh(allp, (-12, 88, -3, 108, 134, 62), edge=1.0, tol=0.02)
-    basis_c = iso_basis(-112, 38)
-    ax = fig.add_axes([0.0, 0.01, 0.52, 0.41])
-    lo, hi = view(ax, tc, cc, basis_c, "Close-up of the right side from End B (section at y = 88 mm): battery, XT60, "
-                                       "ESC, motor wires,\nreceiver with the servo cable (CH1) and the Y cable (CH2)")
-    callouts(ax, basis_c, [((XT60_X0 + 8, 99, XT60_Z0 + 12), "XT60 pair", "r"),
-                           ((92.0, 105, 30), "battery right (on edge)", "r"),
-                           ((94.5, 100, 12), "battery tray right", "r"),
-                           ((70, 99, 43), "battery leads + and -", "r"),
-                           ((61, 140, 40.2), "ESC right", "r"),
-                           ((31.9, 125.0, 42.3), "motor wires A, B, C", "l"),
-                           ((0, 160, 41.6), "Y junction", "l"),
-                           ((RX_X0 - 7, CH_Y[2], 41), "plugs CH1, CH2", "l"),
-                           ((44, 190, 43.2), "receiver", "r"),
-                           ((56.0, 215.3, 24), "servo cable", "r")], lo, hi, margin=45)
-    # wiring diagram and notes
-    ax = fig.add_axes([0.52, 0.17, 0.46, 0.25])
+    fig = plt.figure(figsize=(16, 6.4))
+    fig.suptitle("Dual motor setup: wiring of 2 ESCs, 2 batteries shorty and the receiver (not part of the build)",
+                 fontsize=13, y=0.97)
+    ax = fig.add_axes([0.02, 0.30, 0.62, 0.58])
     ax.set_title("Wiring (schematic)", fontsize=10, loc="left")
     schematic(ax)
     notes = ("Each battery feeds the ESC on its side; both ESCs get the same throttle signal from channel 2 through the "
              "Y junction.\nRemove the red wire (BEC +) of one ESC at the Y junction: 2 BEC outputs must not work in "
-             "parallel.\nESC 52.8 x 39.8 x 38.2 mm (manufacturer); battery shorty 2S or 3S up to 96 x 47 x 25 mm; "
-             "receiver size assumed.\nBatteries on edge in 2 trays on the outer parts of the plate (holes H38 to "
-             "H45); top 53.0 mm above the plate.\nNot modelled: body (190 mm wide), switches of the ESCs, antenna; "
-             "the wires are simple bodies.")
-    fig.text(0.52, 0.15, notes, fontsize=8.3, va="top", linespacing=1.5)
-    keys = ["esc", "battery", "tray", "strap", "xt60", "receiver", "junction", "motorwire", "red", "black", "signal",
-            "servocable"]
-    handles = [Patch(color=COLOURS[k], label=LABELS[k]) for k in keys]
-    fig.legend(handles=handles, loc="upper left", bbox_to_anchor=(0.01, 0.968), fontsize=8.5, frameon=False, ncol=6)
+             "parallel.\nESC 52.8 x 39.8 x 38.2 mm (manufacturer), crosswise behind each motor; battery shorty 2S or 3S "
+             "up to 96 x 47 x 25 mm, on edge in a tray on each outer part of the chassis plate (holes H38 to H45), top "
+             "53.0 mm above the bottom face of the speedrun plate.\nBattery leads with an XT60 connector pair beside each "
+             "motor; receiver (size assumed) on the top plate of the servo mount.\nNot modelled: body (190 mm wide), "
+             "switches of the ESCs, antenna; the wires are simple bodies.")
+    fig.text(0.02, 0.24, notes, fontsize=9, va="top", linespacing=1.6)
     fig.savefig(out_png, dpi=100)
     plt.close(fig)
 
@@ -347,7 +281,7 @@ def main():
                  ("Y junction", "speedrun top brace")):
         print(f"  clearance {a} / {b}: {by[a].distance(by[b]):.2f} mm")
     os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
-    picture(parts, new, args.out)
+    picture(args.out)
     print(f"wrote {args.out} ({time.time() - t0:.0f} s)")
 
 

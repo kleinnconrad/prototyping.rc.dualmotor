@@ -1,0 +1,354 @@
+{
+  "part": "Front splitter of the dual motor setup (End A): splitter plate and mounting plate from carbon 3.0 mm, as the chassis plate of the dual motor setup (owner, 2026-12-15). Own part of this repository, derived from the speedrun front splitter (repository prototyping.rc.speedrun, cad/speedrun_parts/front_splitter): same outlines and holes, generated with its script (scripts/cad/generate_front_splitter.py).",
+  "units": "mm",
+  "coordinate_system": "Chassis plate coordinates of the dual motor study: x across the car, y along the car (End B at y = 0), z = 0 bottom face of the speedrun chassis plate. The chassis plate of the dual motor setup (3.0 mm) and the splitter plate lie at z = -1.0 to 2.0, the mounting plate at z = 2.0 to 5.0.",
+  "design": "Owner (2026-12-04): a closed plate under the whole front of the body, as a flat part. The splitter plate is as thick as the chassis plate and lies in its plane; its outer edge follows the edge of the body around the corners (10 at the front, 4 at the sides), its rear edge runs straight in front of the front tyres, so no gap shows between the body and the plate. A notch takes the front end of the chassis plate. The mounting plate lies on top of both plates: countersunk screws M3 from below and hex nuts M3 on the mounting plate join it to the chassis plate (H34, H35, H36) and to the splitter plate. The body posts stand on the mounting plate at the positions of the former body post mount.",
+  "source_codes": {
+    "plate": "Hole pattern and outline of the speedrun chassis plate (chassis_plate_speedrun_wide_motor10_geometry.json)",
+    "photo": "Top view photo of the owner with the body on the car, scaled with the printed former splitter",
+    "owner": "Measurement or information of the owner",
+    "assumption": "Not measured, assumed for the model",
+    "design": "Design value of the own part",
+    "spec": "Specification files (specs/)",
+    "speedrun": "Value of the speedrun front splitter (front_splitter_parameters.json of the repository prototyping.rc.speedrun)"
+  },
+  "parameters": {
+    "plate_t": {
+      "value": 3.0,
+      "source": "owner",
+      "note": "Thickness of the splitter plate: as the chassis plate of the dual motor setup, carbon 3.0 mm (owner, 2026-12-15). The plate lies in the plane of the chassis plate: bottom faces flush (z = -1.0), top faces at z = 2.0. Speedrun front splitter: 2.0."
+    },
+    "mount_t": {
+      "value": 3.0,
+      "source": "design",
+      "note": "Thickness of the mounting plate: carbon 3.0 mm as the splitter plate, so both parts can be cut from one plate (as on the speedrun front splitter). Speedrun front splitter: 2.0."
+    },
+    "rear_y": {
+      "value": 314.0,
+      "source": "owner",
+      "note": "Rear edge of the splitter plate beside the front end of the chassis plate and rear edge of the mounting plate: 4.0 behind the centres of H34/H35, as the rear edge of the former body post mount (M4 of the owner: 313.98). The outer pivot block at End A ends at y = 309.45."
+    },
+    "notch": {
+      "value": [
+        0.3,
+        1.0
+      ],
+      "source": "design",
+      "note": "Notch of the splitter plate for the front end of the chassis plate: gap to the contour of the chassis plate all around, radius of the 2 corners at the rear edge."
+    },
+    "mount_holes": {
+      "value": [
+        "H34",
+        "H35",
+        "H36"
+      ],
+      "source": "owner",
+      "note": "Holes of the chassis plate for the mounting plate (owner: as the former design): H34/H35 (x = +-16.677, y = 317.982) and H36 (x = -0.114, y = 321.224). Countersunk screws M3 from below through the countersinks of the chassis plate, hex nuts M3 on the mounting plate (M1 to M3)."
+    },
+    "body_post_holes": {
+      "value": [
+        32.8,
+        329.982
+      ],
+      "source": "owner",
+      "note": "Holes of the body posts (right post; left post mirrored; owner: as the former design): 65.6 apart across the car, 12.0 ahead of H34/H35. The holes pass through the splitter plate and the mounting plate; the posts stand on the mounting plate (P1, P2)."
+    },
+    "joint_holes": {
+      "value": [
+        [
+          31.0,
+          320.0
+        ],
+        [
+          38.0,
+          341.0
+        ],
+        [
+          0.0,
+          341.0
+        ]
+      ],
+      "source": "design",
+      "note": "Holes of the joints of the splitter plate and the mounting plate, right half (x > 0: mirrored; x = 0: on the centre line): beside the front end of the chassis plate, and a row in front of it (J1 to J5). Countersunk screws M3 from below, hex nuts M3 on the mounting plate (owner). With the 2 screws of the body posts 7 screws join the 2 plates."
+    },
+    "holes": {
+      "value": [
+        3.2,
+        6.2,
+        90.0
+      ],
+      "source": "plate",
+      "note": "All holes: through hole for M3; countersink on the bottom face of the splitter plate (diameter, angle) as the holes of the chassis plate, so the heads of the screws are flush with the bottom face. The mounting plate has no countersinks. Second machining step after the 2D milling of the outline and the holes."
+    },
+    "screws": {
+      "value": [
+        10.0,
+        2.9,
+        6.0,
+        5.5,
+        2.4
+      ],
+      "source": "owner",
+      "note": "Countersunk screws M3 and hex nuts M3 (assembly only): length of the screws (2 plates of 3.0 and the nut of 2.4: M3x10; speedrun front splitter with 2 plates of 2.0: M3x8), diameter of the shank in the model, diameter of the head, width across flats and height of the nut (ISO 4032). The screws of the body posts end in the posts."
+    },
+    "body_post": {
+      "value": [
+        5.92,
+        7.06,
+        8.0,
+        30.0,
+        2.5
+      ],
+      "source": "owner",
+      "note": "Body posts (stock parts, assembly only): diameter, hexagon section across flats and its length (measured by the owner), length of the round post above the hexagon section (assumed), bore (thread M3 of the screw from below). The posts stand on the mounting plate (z = 4.0; in the former design the hexagon section started at z = 2.31)."
+    },
+    "offsets": {
+      "value": [
+        10.0,
+        4.0,
+        70.0
+      ],
+      "source": "owner",
+      "note": "Distance of the outer edge of the splitter plate from the edge of the body: at the front (owner, 2026-12-04: the splitter peeks out about 1 cm), at the rear end of the sides (variant B of the sketch: the plate stays approx. 5 outside the tyres of 30), and the distance from the centre line where the blend from the front value to the side value starts."
+    },
+    "body_edge": {
+      "value": [
+        [
+          0.0,
+          397.7
+        ],
+        [
+          4.0,
+          397.6
+        ],
+        [
+          8.0,
+          397.4
+        ],
+        [
+          12.0,
+          397.0
+        ],
+        [
+          15.9,
+          396.6
+        ],
+        [
+          19.9,
+          396.0
+        ],
+        [
+          23.8,
+          395.2
+        ],
+        [
+          27.7,
+          394.4
+        ],
+        [
+          31.6,
+          393.4
+        ],
+        [
+          35.5,
+          392.3
+        ],
+        [
+          39.3,
+          391.0
+        ],
+        [
+          43.0,
+          389.6
+        ],
+        [
+          46.7,
+          388.1
+        ],
+        [
+          50.3,
+          386.4
+        ],
+        [
+          53.9,
+          384.6
+        ],
+        [
+          57.4,
+          382.8
+        ],
+        [
+          60.9,
+          380.8
+        ],
+        [
+          64.4,
+          378.8
+        ],
+        [
+          67.8,
+          376.7
+        ],
+        [
+          71.2,
+          374.5
+        ],
+        [
+          74.5,
+          372.3
+        ],
+        [
+          77.7,
+          369.9
+        ],
+        [
+          80.9,
+          367.5
+        ],
+        [
+          83.9,
+          364.9
+        ],
+        [
+          86.7,
+          362.1
+        ],
+        [
+          89.3,
+          359.0
+        ],
+        [
+          91.5,
+          355.7
+        ],
+        [
+          93.3,
+          352.1
+        ],
+        [
+          94.5,
+          348.3
+        ],
+        [
+          95.4,
+          344.4
+        ],
+        [
+          96.3,
+          340.5
+        ],
+        [
+          97.2,
+          336.6
+        ],
+        [
+          97.9,
+          332.7
+        ],
+        [
+          98.4,
+          328.7
+        ]
+      ],
+      "source": "photo",
+      "note": "Edge of the body (ZooRacing Hellcat) in the top view, right half, (x, y) in chassis plate coordinates: measured in a top view photo of the owner with the body on the car (2026-12-04; the printed former splitter in the photo is the scale: its front edge matched the model outline within 0.3; mean of both halves, the body sat 2.6 off the centre line). Front point on the centre line at y = 397.7 (79.7 ahead of the axis H34-H35). Accuracy approx. +-1 at the front (parallax of the body edge above the splitter) and approx. +-2 at the corners; the last 10 along the side (y < 340) are extended from the photo."
+    },
+    "splitter_outline": {
+      "value": [
+        [
+          38.0,
+          314.0,
+          6.0
+        ],
+        [
+          44.0,
+          330.0,
+          8.0
+        ],
+        [
+          102.68,
+          330.0,
+          4.0
+        ],
+        [
+          97.98,
+          352.76,
+          45.0
+        ],
+        [
+          94.08,
+          362.07,
+          58.0
+        ],
+        [
+          86.02,
+          374.11,
+          63.0
+        ],
+        [
+          78.84,
+          381.33,
+          39.0
+        ],
+        [
+          63.4,
+          391.81,
+          153.0
+        ],
+        [
+          38.93,
+          402.25,
+          120.0
+        ],
+        [
+          14.55,
+          407.42,
+          133.0
+        ],
+        [
+          0.0,
+          407.65,
+          0.0
+        ]
+      ],
+      "source": "design",
+      "note": "Outline of the splitter plate, right half: vertices (x, y, fillet radius) from the rear edge beside the chassis plate to the front point on the centre line (radius 0: the 2 edges are in line). Neck beside the front end of the chassis plate, straight rear edge at y = 330 in front of the front tyres (3.7 in front of the tyre of 30 at 45 degrees of steering and 4 of droop, at the height of the plate), corner, then the tangent polygon of the body edge offset by offsets; its arcs lie within 0.2 of the exact offset. The notch for the front end of the chassis plate is cut into the rear edge (notch)."
+    },
+    "mount_outline": {
+      "value": [
+        [
+          41.0,
+          314.0,
+          4.0
+        ],
+        [
+          47.0,
+          336.0,
+          10.0
+        ],
+        [
+          47.0,
+          348.0,
+          5.0
+        ]
+      ],
+      "source": "design",
+      "note": "Outline of the mounting plate, right half: vertices (x, y, fillet radius) from the rear edge to the front edge. 94 wide and 34 deep: it covers H34, H35 and H36, the holes of the body posts and the joints with at least 7 of material around each hole."
+    },
+    "density": {
+      "value": 1.6,
+      "source": "spec",
+      "note": "Density of the carbon plates in g/cm3 (for the mass)."
+    },
+    "tyre_check": {
+      "value": [
+        30.0,
+        4.0,
+        3.0,
+        45.0
+      ],
+      "source": "spec",
+      "note": "Check of the clearance to the front tyres: tyre width (spec_tires.yaml, setup sheet 4: 30), droop of the wheel below the static ride height (assumption), required clearance, steering angle checked in both directions (the free angle of the knuckle is approx. 35 toward the middle and 45 toward the outside; required: 25). Tyre as a cylinder of radius wheel_r on the wheel centre plane wheel_centre_x (running_gear_parameters.json)."
+    }
+  }
+}

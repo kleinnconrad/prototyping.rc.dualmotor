@@ -60,6 +60,21 @@ timeout = 900
 "out/dual_motor/battery_tray_dual_motor_left.*" = "cad/studies/dual_motor/"
 "out/dual_motor/battery_tray_dual_motor_right.*" = "cad/studies/dual_motor/"
 
+# Front splitter of the dual motor setup (carbon 3.0 mm, as the chassis plate): geometry from
+# scripts/cad/generate_front_splitter.py with front_splitter_dual_motor_parameters.json. The study builds the same parts
+# into its assembly. Fails on an overlap or if the splitter plate is not flush with the chassis plate.
+[targets.dual-motor-front-splitter]
+cmd = "uv run python cad/studies/dual_motor/generate_front_splitter_dual_motor.py --plate-geom out/dual_motor/chassis_plate_dual_motor_study_geometry.json --assembly out/dual_motor/dual_motor_study_assembly.step --out out/dual_motor"
+requires = ["dual-motor-study"]
+success = "checks: passed"
+summary = ["valid", "interference", "bottom faces", "checks:"]
+inputs = ["cad/studies/dual_motor/front_splitter_dual_motor_parameters.json"]
+timeout = 900
+
+[targets.dual-motor-front-splitter.publish]
+"out/dual_motor/front_splitter_dual_motor_plate*" = "cad/studies/dual_motor/"
+"out/dual_motor/front_splitter_dual_motor_mounting_plate*" = "cad/studies/dual_motor/"
+
 # Electronics layout (picture only) on the assembly of the study in out/dual_motor/, with the batteries in the trays.
 # The run fails if a new part overlaps with a part of the assembly.
 # State 2026-12-15: it fails, the 2 ESCs overlap with the centre shaft support (readme.md, "Status").
@@ -84,6 +99,17 @@ summary = ["scale \\S+, \\d+ holes"]
 inputs = ["cad/studies/dual_motor/dual_motor_mount_study.step", "cad/studies/dual_motor/chassis_plate_dual_motor_study.step",
           "cad/studies/dual_motor/chassis_plate_dual_motor_study_geometry.json"]
 timeout = 600
+
+# Cycles renders (style of the speedrun and leanbuild renders) from the published files; they rewrite renders/ in
+# place, so they run only when asked: after publishing the study, the trays and the front splitter. Approx. 15 min.
+[targets.renders]
+cmd = "uv run --with bpy python cad/studies/dual_motor/render_dual_motor.py"
+manual = true
+success = "Wrote renders/7_electronics.png"
+summary = ["Wrote"]
+inputs = ["cad/studies/dual_motor/dual_motor_study_assembly.step", "cad/studies/dual_motor/battery_tray_dual_motor_left.step",
+          "cad/studies/dual_motor/front_splitter_dual_motor_plate.step", "scripts/cad/render_speedrun_assembly.py"]
+timeout = 3600
 
 # ---------------------------------------------------------------- bulkheads (CLAUDE.md, "CAD rules")
 # The generators of the speedrun bulkheads (copies, used as libraries by the study) with the functional check against

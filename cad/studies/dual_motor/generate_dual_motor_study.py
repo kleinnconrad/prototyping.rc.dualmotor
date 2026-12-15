@@ -8,7 +8,9 @@ The study is not part of the build: the parts of the speedrun chassis and the as
   cap unchanged. Threads M3 from below on H09, H10 and a new hole H37 (H09 mirrored).
 * Study chassis plate: speedrun chassis plate (wide) with the longer motor window, plus the mirrored motor window
   on the left side (-x) and the new hole H37. The holes H12 and H15 lie in the new window; the holes H11 and H14
-  keep a thin wall only and their countersinks open into the window: these 4 holes are closed. New holes H38 to H45
+  keep a thin wall only and their countersinks open into the window: these 4 holes are closed. Carbon plate 3.0 mm
+  (owner, 2026-12-15; the speedrun plate is aluminium 6082, 2.0 mm): the top face stays at z = 2.0, the bottom face
+  lies at z = -1.0, so all parts on the plate keep their positions. New holes H38 to H45
   for the 2 battery trays on the outer parts of the plate (generate_battery_trays_dual_motor.py).
 * 2 motors 3660 (simple bodies: can 36 x 60 mm, shaft 5 mm) with pinions 48T 48DP (simplified tooth profile as the
   spur gear) on the spur gear 72T: standard centre distance plus a backlash of 0.15 mm, motor axes on the height of
@@ -17,11 +19,13 @@ The study is not part of the build: the parts of the speedrun chassis and the as
 Outputs (in the directory of this script, or the directory given with --out):
 * dual_motor_mount_study.step / .stl: dual motor mount in the part coordinates of the motor mount (x = 0 pinion
   axis, y = 0 middle of the plate of the mount, z = 0 bottom face of the mount)
-* chassis_plate_dual_motor_study.step / .stl and chassis_plate_dual_motor_study_geometry.json: study chassis plate
+* chassis_plate_dual_motor_study.step / .stl / .dxf (2D milling) and chassis_plate_dual_motor_study_geometry.json: study chassis plate
   in the coordinates of the chassis plate
 * dual_motor_study_assembly.step: assembly of the speedrun chassis (cad/assembly/speedrun_chassis_T410R.step) with
+  the front splitter of the dual motor setup (generate_front_splitter_dual_motor.py) instead of the speedrun splitter,
   the study chassis plate, the dual motor mount instead of the motor mount, the 2 motors, motor shafts and pinions
-* dual_motor_study_assembly.png and dual_motor_study_drawing.png: shaded views and a drawing with the check results
+* dual_motor_study_drawing.png: dual motor mount and chassis plate with the check results (the renders of the car:
+  render_dual_motor.py)
 
 The script checks the new and changed parts for interference with all parts of the assembly and reports clearances.
 
@@ -47,6 +51,7 @@ from generate_bulkhead_lower import box, cyl_y, cyl_z, load_params  # noqa: E402
 from generate_driveshaft import (LOWER, PARAMS, PLATE_T, INCH, layout, motor_axis_range,  # noqa: E402
                                  motor_mount_cap_solid, motor_mount_solid, mount_outline, section_polys)
 from generate_solid import contour_samples, plate_solid  # noqa: E402
+from generate_dxf import build_dxf  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ASSEMBLY = "cad/assembly/speedrun_chassis_T410R.step"
@@ -67,7 +72,10 @@ BATTERY_HOLES = [{"id": f"H{38 + 4 * k + j}", "x": sx * xh, "y": yh}
                  for k, sx in enumerate((-1, 1)) for j, (xh, yh) in enumerate(((71.5, 91.1), (87.5, 91.1), (71.5, 194.9),
                                                                               (87.5, 194.9)))]
 NEW_IDS = {"H37"} | {h["id"] for h in BATTERY_HOLES}
-DENSITY = {"6082": 2.70, "7075": 2.81}
+DENSITY = {"6082": 2.70, "7075": 2.81, "carbon": 1.6}       # chassis plate (study): carbon (owner, 2026-12-15)
+# chassis plate (study): carbon plate 3.0 mm (owner, 2026-12-15). Its top face stays where the top face of the speedrun
+# plate (2.0 mm) is, so all parts on the plate keep their positions; the bottom face lies 1.0 mm lower (z = -1.0).
+PLATE_THICKNESS = 3.0
 COLOURS = {"dualmount": P.rgb("study"), "motor": P.rgb("motor"), "motorshaft": (0.75, 0.76, 0.78),   # palette.py
            "pinion": P.rgb("gear")}
 HIDE_IN_CLOSEUP = ("speedrun top brace", "speedrun rear shock tower End B", "speedrun front shock tower End A")
@@ -142,8 +150,10 @@ def study_plate_geometry():
         g0 = json.load(f)
     g = json.loads(json.dumps(g0))
     g["basis"] = ("study: " + g0["basis"] + "; second motor window on the left side (mirrored), new hole H37 (H09 "
-                  "mirrored), holes H11, H12, H14, H15 closed; holes H38 to H45 of the 2 battery trays on the outer parts")
+                  "mirrored), holes H11, H12, H14, H15 closed; holes H38 to H45 of the 2 battery trays on the outer parts; carbon "
+                  "plate 3.0 mm, bottom face 1.0 mm below the bottom face of the speedrun plate")
     g["cutouts"]["window_left"] = mirrored_contour(g0["cutouts"]["window"])
+    g["thickness"] = PLATE_THICKNESS
     g["holes"] = ([h for h in g0["holes"] if h["id"] not in CLOSED_HOLES] + [dict(NEW_HOLE)]
                   + [dict(h) for h in BATTERY_HOLES])
     return g, g0
@@ -287,48 +297,6 @@ def view(ax, tris, cols, basis, title, pad=2):
     return lo, hi
 
 
-def assembly_picture(path, parts):
-    import matplotlib
-    matplotlib.use("Agg")
-    import matplotlib.pyplot as plt
-    from matplotlib.patches import Patch
-    from mesh_views import iso_basis
-    fig = plt.figure(figsize=(16, 13))
-    fig.suptitle("Study: dual motor mount on the speedrun chassis plate (wide) with a second motor window on the left "
-                 "side (not part of the build)", fontsize=13, y=0.985)
-    tris, cols = mesh(parts)
-    ax = fig.add_axes([0.0, 0.47, 0.6, 0.47])
-    view(ax, tris, cols, iso_basis(-35, 28), "Complete build with 2 motors 3660 (simple bodies, blue) and the dual "
-                                             "motor mount (bright blue)")
-    top = tuple(np.asarray(v, float) for v in ((0, 0, -1), (1, 0, 0), (0, 1, 0)))
-    tb, cb = mesh(parts, (-101, -12, -5, 202, 150, 80), edge=1.5, tol=0.03)
-    ax = fig.add_axes([0.6, 0.47, 0.4, 0.47])
-    lo, hi = view(ax, tb, cb, top, "Top view of End B (y = -12 to 138 mm)")
-    ax.text(lo[0] + 2, hi[1] - 2, "left side (-x)", fontsize=9, va="top")
-    ax.text(hi[0] - 2, hi[1] - 2, "right side (+x)", fontsize=9, va="top", ha="right")
-    ax.text(0, lo[1] - 1, "End B", fontsize=9, ha="center", va="top")
-    ax.set_ylim(lo[1] - 7, hi[1] + 2)
-    # drive line seen from End B, cut at y = 50.5 (bulkhead, pinion seat and top brace not shown)
-    tc, cc = mesh(parts, (-62, 50.5, -4, 124, 80, 48), hidden=HIDE_IN_CLOSEUP, edge=1.0, tol=0.02)
-    ax = fig.add_axes([0.0, 0.01, 0.5, 0.43])
-    view(ax, tc, cc, iso_basis(-108, 22), f"Spur gear 72T with 2 pinions {PINION_TEETH}T, dual motor mount with cap, "
-                                          "view from End B\n(section at y = 50.5 mm; bulkhead, top brace and shock "
-                                          "tower not shown)")
-    below = tuple(np.asarray(v, float) for v in ((0, 0, 1), (-1, 0, 0), (0, 1, 0)))
-    td, cd = mesh(parts, (-80, 40, -5, 160, 100, 45), hidden=HIDE_IN_CLOSEUP, edge=1.5, tol=0.03)
-    ax = fig.add_axes([0.52, 0.01, 0.47, 0.43])
-    lo, hi = view(ax, td, cd, below, "View from below (y = 40 to 140 mm): motors 0.8 mm deep in both motor windows")
-    ax.text(lo[0] + 2, hi[1] - 1, "right side (+x)", fontsize=9, va="top")
-    ax.text(hi[0] - 2, hi[1] - 1, "left side (-x)", fontsize=9, va="top", ha="right")
-    handles = [Patch(color=COLOURS[k], label=t) for k, t in (("dualmount", "dual motor mount (study)"),
-                                                            ("motor", "motors 3660 (simple bodies: can 36 x 60 mm)"),
-                                                            ("pinion", f"pinions {PINION_TEETH}T 48DP (simplified "
-                                                                       "teeth)"))]
-    fig.legend(handles=handles, loc="upper left", bbox_to_anchor=(0.01, 0.955), fontsize=9, frameon=False, ncol=3)
-    fig.savefig(path, dpi=100)
-    plt.close(fig)
-
-
 def prims_polyline(prims):
     pts = []
     for q in prims:
@@ -394,8 +362,8 @@ def drawing(path, r):
     ax.text(0, z + spur_od / 2 + 0.5, f"spur gear {p['spur_teeth']:g}T (dashed)", ha="center", va="bottom",
             fontsize=7)
     ax.axhline(PLATE_T, color="#666", lw=0.6)
-    ax.axhline(0.0, color="#666", lw=0.6)
-    ax.text(-70, 0.9, "chassis plate", fontsize=7, va="center")
+    ax.axhline(PLATE_T - PLATE_THICKNESS, color="#666", lw=0.6)
+    ax.text(-70, PLATE_T - PLATE_THICKNESS / 2, f"chassis plate {PLATE_THICKNESS:g} mm", fontsize=7, va="center")
     ax.set_xlim(-72, 72)
     ax.set_ylim(-12, 58)
     ax.set_aspect("equal")
@@ -479,12 +447,14 @@ def build_and_check(out):
     assert x0 <= centre <= x1, f"motor axis {centre:.2f} outside the range {x0:.2f} to {x1:.2f}"
     single, dual, cap = motor_mount_solid(p, lay), dual_mount_solid(p, lay), motor_mount_cap_solid(p, lay)
     geom, geom0 = study_plate_geometry()
-    plate, plate0 = plate_solid(geom).val(), plate_solid(geom0).val()
+    plate = plate_solid(geom).val().translate(cq.Vector(0, 0, PLATE_T - PLATE_THICKNESS))   # top face at z = PLATE_T
+    plate0 = plate_solid(geom0).val()
     motors = motor_parts(p, lay, 1, centre) + motor_parts(p, lay, -1, centre)
     print(f"motor axes x = +-{centre:.2f} mm, z = {lay['z']:.2f} mm; usable range of the mount {x0:.2f} to {x1:.2f} mm")
     # part files
     with open(os.path.join(out, "chassis_plate_dual_motor_study_geometry.json"), "w", encoding="utf-8") as f:
         json.dump(geom, f, indent=1)
+    build_dxf(geom).saveas(os.path.join(out, "chassis_plate_dual_motor_study.dxf"))    # carbon plate: 2D milling
     to_part = dual.translate(cq.Vector(0, -p["mount_y"], -PLATE_T))       # part coordinates of the motor mount
     for name, s in (("dual_motor_mount_study", to_part), ("chassis_plate_dual_motor_study", plate)):
         cq.exporters.export(s, os.path.join(out, name + ".step"))
@@ -494,8 +464,8 @@ def build_and_check(out):
     print(f"dual motor mount: valid {dual.isValid()}, {bb.xmax - bb.xmin:.1f} x {bb.ymax - bb.ymin:.1f} x "
           f"{bb.zmax - bb.zmin:.1f} mm, {vol_d:.2f} cm3, 7075 {vol_d * DENSITY['7075']:.1f} g "
           f"(single mount {vol_s:.2f} cm3, {vol_s * DENSITY['7075']:.1f} g)")
-    print(f"study chassis plate: valid {plate.isValid()}, {vol_p:.2f} cm3, 6082 {vol_p * DENSITY['6082']:.0f} g "
-          f"(plate with one motor window {vol_p0:.2f} cm3, {vol_p0 * DENSITY['6082']:.0f} g)")
+    print(f"study chassis plate: valid {plate.isValid()}, {vol_p:.2f} cm3, carbon {vol_p * DENSITY['carbon']:.0f} g "
+          f"(speedrun plate with one motor window {vol_p0:.2f} cm3, 6082 {vol_p0 * DENSITY['6082']:.0f} g)")
     # walls of the holes beside the new window
     wl = prims_polyline(geom["cutouts"]["window_left"])
     wx0, wx1 = min(q[0] for q in wl), max(q[0] for q in wl)
@@ -505,9 +475,13 @@ def build_and_check(out):
     print("closed holes: " + ", ".join(f"{h} wall {w:.2f} mm" for h, w in walls.items()) + "; the others lie in the window")
     # assembly: study chassis plate and dual motor mount instead of the parts of the build, motors added
     parts = []
+    import generate_front_splitter_dual_motor as FSD
+    splitter = FSD.car_parts(os.path.join(out, "chassis_plate_dual_motor_study_geometry.json"))
     for nm, s, col in read_assembly(ASSEMBLY):
         if nm.startswith(BUILD_BATTERY):
             continue                       # the study has its own batteries (electronics layout) instead of the build's
+        if nm.startswith(FSD.FS.OWN_PREFIXES):
+            continue                       # replaced by the front splitter of the dual motor setup (3.0 mm carbon)
         if nm == "chassis_plate":
             parts.append(("chassis plate (study, 2 motor windows)", "plate", plate, srgb(col)))
         elif nm == "motor_mount":
@@ -515,6 +489,7 @@ def build_and_check(out):
         else:
             parts.append((nm.replace("_", " "), "base", s, srgb(col)))
     parts += [(n, k, s, COLOURS[k]) for n, k, s in motors]
+    parts += [(n, k, s, P.rgb(k)) for n, k, s in splitter]                   # colours of palette.py (sRGB)
     # interference: the new and changed parts with all parts
     new = [q for q in parts if q[1] != "base"]
     boxes = [q[2].BoundingBox() for q in parts]
@@ -569,7 +544,7 @@ def build_and_check(out):
         f"are closed. New holes H38 to H45 for the 2 battery trays on the outer parts (x = +-71.5 and +-87.5 mm, y = "
         f"91.1 and 194.9 mm).",
         "Checks",
-        f"* No overlap of the new or changed parts (plate, mount, 2 motors, 2 shafts, 2 pinions) with the "
+        f"* No overlap of the new or changed parts (plate, mount, 2 motors, 2 shafts, 2 pinions, front splitter) with the "
         f"{len(parts) - len(new)} other parts of the assembly (largest {worst:.4f} mm3).",
         f"* Clearances: motor to chassis plate {cl[(ml, pt)]:.2f} mm (between the mount face and the window, as with "
         f"the single mount), motor to top brace {cl[(ml, 'speedrun top brace')]:.2f} mm, motor to cup joint End B "
@@ -577,7 +552,7 @@ def build_and_check(out):
         f"spur gear {cl[(pl, 'spur gear')]:.2f} mm, pinion to bulkheads {cl[(pl, 'lower bulkhead End B')]:.2f} mm, "
         f"pinion to mount {cl[(pl, mr)]:.2f} mm, mount to top brace {cl[(mr, 'speedrun top brace')]:.2f} mm.",
         f"* Mass: dual mount {vol_d * DENSITY['7075']:.1f} g in 7075 (single mount {vol_s * DENSITY['7075']:.1f} g); "
-        f"chassis plate {vol_p * DENSITY['6082']:.0f} g in 6082 (plate with one window "
+        f"chassis plate {vol_p * DENSITY['carbon']:.0f} g in carbon (speedrun plate with one window in 6082: "
         f"{vol_p0 * DENSITY['6082']:.0f} g).",
         "Open points",
         "* Batteries: 2 shorty packs on edge in 2 trays on the outer parts (generate_battery_trays_dual_motor.py); "
@@ -599,9 +574,8 @@ def main():
     os.makedirs(args.out, exist_ok=True)
     r = build_and_check(args.out)
     if not args.no_picture:
-        assembly_picture(os.path.join(args.out, "dual_motor_study_assembly.png"), r["parts"])
         drawing(os.path.join(args.out, "dual_motor_study_drawing.png"), r)
-        print(f"wrote dual_motor_study_assembly.png and dual_motor_study_drawing.png in {args.out}")
+        print(f"wrote dual_motor_study_drawing.png in {args.out}")
 
 
 if __name__ == "__main__":

@@ -1,7 +1,7 @@
 {
- "basis": "study: speedrun wide (outline from chassis_plate_T410R_speedrun_wide.step; holes, cutouts and thickness from the chassis plate, caliper-corrected: sx=1.00522, sy=1.00609) + motor window +10 mm toward End A; second motor window on the left side (mirrored), new hole H37 (H09 mirrored), holes H11, H12, H14, H15 closed; holes H38 to H45 of the 2 battery trays on the outer parts",
+ "basis": "study: speedrun wide (outline from chassis_plate_T410R_speedrun_wide.step; holes, cutouts and thickness from the chassis plate, caliper-corrected: sx=1.00522, sy=1.00609) + motor window +10 mm toward End A; second motor window on the left side (mirrored), new hole H37 (H09 mirrored), holes H11, H12, H14, H15 closed; holes H38 to H45 of the 2 battery trays on the outer parts; carbon plate 3.0 mm, bottom face 1.0 mm below the bottom face of the speedrun plate",
  "units": "mm",
- "thickness": 2.0,
+ "thickness": 3.0,
  "hole_d": 3.2,
  "csk_d": 6.2,
  "csk_angle": 90.0,

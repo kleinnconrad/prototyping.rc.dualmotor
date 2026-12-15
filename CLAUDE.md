@@ -9,9 +9,10 @@
 # Project Context
 This project is a hardware project at a hobbyist level. The target audience consists of technically interested individuals with basic engineering competencies. All communication must strictly adhere to this technical level.
 
-This repository holds the dual motor variant of the Carten T410R with the speedrun chassis. The base files (assembly of the speedrun chassis, parameters of the drive line and of the bulkheads, geometry data of the chassis plate, scripts in `scripts/cad`) are copies from the repository prototyping.rc.speedrun; source commit and changes: readme.md, section "Origin of the files".
+This repository holds the dual motor variant of the Carten T410R with the speedrun chassis. The base files (assembly of the speedrun chassis, parameters of the drive line and of the bulkheads, geometry data of the chassis plate, scripts in `scripts/cad`) are copies from the repository prototyping.rc.speedrun; source commits: readme.md, section "Generating the files".
 
-* **Parts:** Own parts of this repository: dual motor chassis plate, dual motor mount, 2 battery trays (shorty packs on edge on the outer parts; motors and ESCs on the inner part), centre shaft support (new design). Top brace and front splitter are parts of the repository prototyping.rc.speedrun: they are linked (readme.md, section "Parts list"), not copied. All other parts are Carten stock or hop-up parts.
+* **Parts:** Own parts of this repository: dual motor chassis plate (carbon 3.0 mm), dual motor mount (aluminium 7075), 2 battery trays (shorty packs on edge on the outer parts; motors and ESCs on the inner part), front splitter (carbon 3.0 mm, as the chassis plate), centre shaft support (new design). The top brace is a part of the repository prototyping.rc.speedrun: it is linked (readme.md, section "Parts"), not copied. All other parts are Carten stock or hop-up parts.
+* **Renders:** Cycles renders in the style of the repositories prototyping.rc.speedrun and prototyping.rc.leanbuild (cad/studies/dual_motor/render_dual_motor.py, renders/).
 
 # Documentation Guidelines
 * **Language:** The English language must be used for all documentation within the repository.

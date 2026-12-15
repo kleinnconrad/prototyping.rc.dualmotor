@@ -2,7 +2,7 @@
   "part": "Battery tray of the dual motor setup for a shorty LiPo hardcase (2S or 3S) on edge, 2 pieces: left tray, right tray = left tray mirrored. Own part of this repository, derived from the speedrun battery tray (repository prototyping.rc.speedrun). MJF 3D print in nylon PA12 (as the speedrun battery tray).",
   "units": "mm",
   "coordinate_system": "Chassis plate coordinates (assembly): x across the car (+x right side seen toward End A), y along the car (End B at y = 0, End A front), z = 0 bottom face of the chassis plate.",
-  "design": "One tray on each outer part of the chassis plate (dual motor study), outside the motors and the ESCs, fixed with 4 countersunk screws M3x6 from below through H38, H39, H40 and H41 (left) or H42, H43, H44 and H45 (right) into blind holes in the end stops. The battery stands on its narrow side (on edge) on the floor between 2 end stops and 2 side walls. 2 velcro straps 20 mm hold the battery from the inner to the outer side: each strap runs over the battery, down through a slot beside the battery on each side and through a channel under the floor, so it wraps battery and floor. The same design as the speedrun battery tray; the geometry is generated with its script (scripts/cad/generate_battery_tray.py).",
+  "design": "One tray on each outer part of the chassis plate (dual motor study), outside the motors and the ESCs, fixed with 4 countersunk screws M3x8 from below through H38, H39, H40 and H41 (left) or H42, H43, H44 and H45 (right) into blind holes in the end stops. The battery stands on its narrow side (on edge) on the floor between 2 end stops and 2 side walls. 2 velcro straps 20 mm hold the battery from the inner to the outer side: each strap runs over the battery, down through a slot beside the battery on each side and through a channel under the floor, so it wraps battery and floor. The same design as the speedrun battery tray; the geometry is generated with its script (scripts/cad/generate_battery_tray.py).",
   "source_codes": {
     "owner": "Answer of the owner",
     "speedrun": "Value of the speedrun battery tray (battery_tray_parameters.json of the repository prototyping.rc.speedrun)",
@@ -19,7 +19,7 @@
         "H41"
       ],
       "source": "plate",
-      "note": "Holes of the chassis plate under the end stops of the left tray: H38 (-71.5, 91.1), H39 (-87.5, 91.1), H40 (-71.5, 194.9), H41 (-87.5, 194.9). The right tray sits on the mirrored holes H42 (71.5, 91.1), H43 (87.5, 91.1), H44 (71.5, 194.9), H45 (87.5, 194.9). Countersunk screws M3x6 from below: 4.0 of thread in the tray."
+      "note": "Holes of the chassis plate under the end stops of the left tray: H38 (-71.5, 91.1), H39 (-87.5, 91.1), H40 (-71.5, 194.9), H41 (-87.5, 194.9). The right tray sits on the mirrored holes H42 (71.5, 91.1), H43 (87.5, 91.1), H44 (71.5, 194.9), H45 (87.5, 194.9). Countersunk screws M3x8 from below through the carbon chassis plate 3.0 mm: 5.0 of thread in the tray."
     },
     "battery": {
       "value": [
@@ -84,10 +84,10 @@
     "screw_hole": {
       "value": [
         2.5,
-        4.5
+        5.5
       ],
-      "source": "speedrun",
-      "note": "Blind holes from below for the countersunk screws M3x6: diameter (thread M3 formed by the screw or tapped), depth from the bottom face of the tray."
+      "source": "design",
+      "note": "Blind holes from below for the countersunk screws M3x8 (chassis plate 3.0 mm): diameter (thread M3 formed by the screw or tapped), depth from the bottom face of the tray (5.0 of thread, 0.5 free). Speedrun tray: 4.5 deep for M3x6 through the plate 2.0 mm."
     },
     "windows": {
       "value": [

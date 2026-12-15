@@ -73,15 +73,17 @@ def parts():
                     "Threads M3 from below for the screws through the holes H09, H10 and H37 of the chassis plate (study)."]),
         dict(key="chassis_plate_dual_motor", folder="cad/studies/dual_motor", step="chassis_plate_dual_motor_study.step",
              stem="chassis_plate_dual_motor_study", title="Chassis plate for the dual motor setup (study)", number="CP-DM",
-             flat=True, rotate=True, material="EN AW-6082-T6, plate 2.0 mm", density=2.70, density_txt="6082",
+             flat=True, rotate=True, material="Carbon plate 3.0 mm", density=1.6, density_txt="carbon",
              quantity="1", tol=GENERAL_CNC, edges="edges broken 0.1 to 0.2", status="study, not part of the build",
              names=chassis_names("cad/studies/dual_motor/chassis_plate_dual_motor_study_geometry.json"), label_names=True,
              end_labels=("End B (rear)", "End A (front)"),
              notes=["Study (not part of the build): the speedrun chassis plate (wide) with the longer motor window "
                     "(drawing RC-SR-CP), with the right motor window mirrored to the left side (x = -40.06 to -16.59, "
                     "y = 65.63 to 128.90, corner radius 3.0) and the new hole H37 (H09 mirrored, x = -45.33).",
+                    "Carbon plate 3.0 mm (owner), 2D milling: outline, windows and holes as in the DXF file "
+                    "chassis_plate_dual_motor_study.dxf; countersinks from the bottom face.",
                     "The holes H11, H12, H14 and H15 are closed (H12 and H15 lie in the new window, the countersinks of "
-                    "H11 and H14 would open into it).",
+                    "H11 and H14 would open into it). New holes H38 to H45 for the 2 battery trays on the outer parts.",
                     "Countersinks Ø6.2 x 90 deg on the bottom face for countersunk screws M3 (ISO 10642). Hole names as "
                     "in the geometry data of the plate (study)."]),
     ]
