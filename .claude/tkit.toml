@@ -110,15 +110,18 @@ timeout = 900
 [targets.dual-motor-electronics.publish]
 "out/dual_motor/electronics/*" = "cad/dual_motor/electronics/"
 
-# Technical drawings of the dual motor mount and the chassis plate, from the published STEP files. They rewrite
-# committed files in place, so they run only when asked: after `tkit publish dual-motor`, `tkit run dual-motor-drawings`.
+# Technical drawings of the dual motor mount, the chassis plate and the centre shaft support, from the published
+# STEP files. They rewrite committed files in place, so they run only when asked: after `tkit publish dual-motor`
+# (or `tkit publish dual-motor-shaft-support`), `tkit run dual-motor-drawings`.
 [targets.dual-motor-drawings]
 cmd = "uv run python scripts/cad/generate_technical_drawings.py"
 manual = true
-success = "chassis_plate_dual_motor: scale"
+success = "shaft_support: scale"
 summary = ["scale \\S+, \\d+ holes"]
 inputs = ["cad/dual_motor/motor_mount/dual_motor_mount.step", "cad/dual_motor/chassis_plate/chassis_plate_dual_motor.step",
-          "cad/dual_motor/chassis_plate/chassis_plate_dual_motor_geometry.json"]
+          "cad/dual_motor/chassis_plate/chassis_plate_dual_motor_geometry.json",
+          "cad/dual_motor/shaft_support/shaft_support_dual_motor.step",
+          "cad/dual_motor/shaft_support/shaft_support_dual_motor_parameters.json"]
 timeout = 600
 
 # Cycles renders (style of the speedrun and leanbuild renders) from the published files in cad/dual_motor; they

@@ -131,7 +131,12 @@ Critical speed of the centre driveshaft (beam model of the speedrun script: shaf
 | 300 N/mm | 46,558 rpm | 1.75 | 59,744 rpm |
 | Rigid | 65,687 rpm | 2.47 | 101,285 rpm |
 
-* The bearing between the motors raises the critical speed less than at mid-span: approx. 10 % lower at the estimated stiffness. The shaft speed is set by the speed of the car and the diff ratio, not by the motor gearing: the shaft reaches 33,500 rpm at approx. 164 km/h (speedrun support: 37,400 rpm at approx. 183 km/h).
+Effect of the position (estimate, not tested):
+
+* Gain: at the estimated stiffness the bearing between the motors raises the critical speed by 32 % (mid-span: 48 %), approx. two thirds of the gain at mid-span; the critical speed is approx. 10 % lower than with the speedrun support. At 0.28 of the span the first bending mode has 77 % of its deflection at mid-span, so the spring of the support acts on this mode with approx. 0.6 of its stiffness (0.77²).
+* Reason for the small loss: the support with the O-ring is a soft spring (85 N/mm) in the range of the bending stiffness of the shaft itself (aluminium rod 6.0 mm: 44 N/mm at mid-span, 68 N/mm at 0.28 of the span). Only with a stiff support does the position decide: rigid, the bearing becomes a node of the mode and the critical speed is 35 % lower than at mid-span.
+* Speed range: the shaft speed is set by the speed of the car and the diff ratio, not by the motor gearing (26,600 rpm at 130 km/h). The shaft reaches the critical speed of 33,500 rpm at approx. 164 km/h (speedrun support: 37,400 rpm at approx. 183 km/h). A margin of 20 % below the critical speed holds up to approx. 136 km/h (speedrun support: approx. 152 km/h).
+* Assessment: the support is effective for the target of 130 km/h (margin 26 %), with less reserve than the speedrun support. The result depends on the stiffness of the bearing seat, which is an estimate. A stiffer seat is the main lever at this position (300 N/mm: 46,600 rpm, approx. 228 km/h); a thinner or harder O-ring raises the stiffness but lowers the damping. Test in the car as for the speedrun support.
 * The upright overlaps the ends of the motors (2.6 mm along the car): the motor axes must stay at least 29.50 mm from the pinion axis.
 
 ## Electronics layout
@@ -157,7 +162,7 @@ One battery and one ESC per motor; both ESCs get the same throttle signal. The E
 
 ## Open points
 * Gearing: spur gear and pinions are to be planned (owner); the layout assumes 72T and 48T. The centre shaft support needs at least 112 teeth (spur gear plus pinion, 48DP).
-* Centre shaft support: the bearing between the motors gives a critical speed approx. 10 % lower than the speedrun support at mid-span (see [centre shaft support](#centre-shaft-support)); not printed and not tested.
+* Centre shaft support: the bearing between the motors gives a critical speed approx. 10 % lower than the speedrun support at mid-span; margin of 20 % up to approx. 136 km/h (see [centre shaft support](#centre-shaft-support)); not printed and not tested.
 * Chassis plate 3.0 mm: its bottom face lies 1.0 mm lower than the one of the speedrun plate, so the ground clearance is 1.0 mm less at the same ride height. The screws from below through the plate are 1.0 mm longer than on the speedrun chassis (battery trays M3x8, front splitter M3x10, other parts: length of the speedrun screw plus 1.0 mm).
 * Battery trays: not printed and not tested. The slots of the straps are narrower than on the speedrun tray (3.0 mm instead of 4.5 mm). Thicker packs (3S shorty approx. 37 mm) and standard packs (138 mm) do not fit (see [battery trays](#battery-trays)). The check of the front tyre neglects the caster of the kingpin and the droop.
 * Electronics layout: the gap of 3.9 mm between the motor and the ESC leaves little room for the motor wires and their connectors.
@@ -167,7 +172,7 @@ One battery and one ESC per motor; both ESCs get the same throttle signal. The E
 * The motors, the pinions (face width, hub) and the gaps are simple bodies or assumptions.
 
 ## Technical drawings
-Technical drawings of the dual motor mount and the chassis plate for the order (A3, first angle projection; the STEP file is the master geometry, dimensions that are not shown are taken from the model). The views are projected from the STEP files, the hole table is read from them. The cap of the mount is unchanged: drawing in [`cad/generic_parts/motor_mount`](https://github.com/kleinnconrad/prototyping.rc.speedrun/blob/main/cad/generic_parts/motor_mount/readme.md) of the speedrun repository.
+Technical drawings of the dual motor mount, the chassis plate and the centre shaft support for the order (A3, first angle projection; the STEP file is the master geometry, dimensions that are not shown are taken from the model). The views are projected from the STEP files, the hole table is read from them. The cap of the mount is unchanged: drawing in [`cad/generic_parts/motor_mount`](https://github.com/kleinnconrad/prototyping.rc.speedrun/blob/main/cad/generic_parts/motor_mount/readme.md) of the speedrun repository.
 
 **Dual motor mount**, EN AW-7075-T6, scale 2:1. Sheet 1: views, main dimensions, callouts of the U-notch and the long holes, labels of the holes. Sheet 2: hole table (threads M3 from below for H09, H10 and H37, threads M3 from above for the screws of the cap) and notes.
 
@@ -181,7 +186,15 @@ Technical drawings of the dual motor mount and the chassis plate for the order (
 
 ![Chassis plate for the dual motor setup, technical drawing, sheet 2](chassis_plate/chassis_plate_dual_motor_technical_drawing_sheet_2.png)
 
-**Battery trays and centre shaft support**: no technical drawing; the STL files are for the 3D print, the STEP files are the master geometry. **Front splitter**: no technical drawing; the DXF files are for the order (2D milling).
+**Centre shaft support for the dual motor setup**, nylon PA12 (MJF 3D print), scale 2:1 (drawing frame: origin on the top face of the chassis plate, on the bearing axis along the car, x along the car). Sheet 1: views, main dimensions (H13 to H16, H13 to the bearing axis, height of the bearing axis), labels of the holes. Sheet 2: section B-B through the bearing axis (bore, groove of the O-ring, chamfers) and section C-C through the blind hole H16. Sheet 3: hole table and notes. The STL file is for the 3D print.
+
+![Centre shaft support for the dual motor setup, technical drawing, sheet 1](shaft_support/shaft_support_dual_motor_technical_drawing_sheet_1.png)
+
+![Centre shaft support for the dual motor setup, technical drawing, sheet 2](shaft_support/shaft_support_dual_motor_technical_drawing_sheet_2.png)
+
+![Centre shaft support for the dual motor setup, technical drawing, sheet 3](shaft_support/shaft_support_dual_motor_technical_drawing_sheet_3.png)
+
+**Battery trays**: no technical drawing; the STL files are for the 3D print, the STEP files are the master geometry. **Front splitter**: no technical drawing; the DXF files are for the order (2D milling).
 
 ## Folders and files
 | Folder | Files |
@@ -191,7 +204,7 @@ Technical drawings of the dual motor mount and the chassis plate for the order (
 | `battery_tray` | `battery_tray_dual_motor_left.step`, `.stl` and `battery_tray_dual_motor_right.step`, `.stl` in the coordinates of the chassis plate (position in the car); parameters `battery_tray_dual_motor_parameters.json` with their sources (left tray; the right tray is mirrored) |
 | `front_splitter` | `front_splitter_dual_motor_plate.step`, `.stl`, `.dxf`, `_geometry.json` and `front_splitter_dual_motor_mounting_plate.step`, `.stl`, `.dxf`, `_geometry.json` (STEP, STL and geometry data in the position in the car, DXF for the order); parameters `front_splitter_dual_motor_parameters.json` with their sources |
 | `assembly` | `dual_motor_assembly.step`: assembly of the speedrun chassis with the chassis plate, the dual motor mount instead of the motor mount, the 2 motors, motor shafts and pinions and the front splitter of the dual motor setup (STEP AP214, one solid per part, 202 parts; the battery trays are not in the assembly file); `dual_motor_drawing.png`: dual motor mount from the motor side, chassis plate with the closed holes and the new holes, check results |
-| `shaft_support` | `shaft_support_dual_motor.step`, `.stl` in the coordinates of the chassis plate and `shaft_support_dual_motor_sleeve_half.step`, `.stl` (one half of the split sleeve, axis along y from y = 0); parameters `shaft_support_dual_motor_parameters.json` with their sources |
+| `shaft_support` | `shaft_support_dual_motor.step`, `.stl` in the coordinates of the chassis plate and `shaft_support_dual_motor_sleeve_half.step`, `.stl` (one half of the split sleeve, axis along y from y = 0); parameters `shaft_support_dual_motor_parameters.json` with their sources; technical drawing `shaft_support_dual_motor_technical_drawing.pdf` with the sheets as PNG |
 | `electronics` | `dual_motor_electronics.png`: wiring diagram of the electronics layout and notes |
 
 Scripts (`scripts/dual_motor`): `generate_dual_motor.py` (dual motor mount, chassis plate, assembly, drawing picture), `generate_battery_trays_dual_motor.py`, `generate_front_splitter_dual_motor.py`, `generate_shaft_support_dual_motor.py`, `generate_dual_motor_electronics.py` (checks of the electronics layout, wiring diagram), `render_dual_motor.py` (renders in `renders`), `paths.py` (folders and file names).
