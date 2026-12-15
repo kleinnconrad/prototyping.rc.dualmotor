@@ -11,6 +11,8 @@ This project is a hardware project at a hobbyist level. The target audience cons
 
 This repository holds the dual motor variant of the Carten T410R with the speedrun chassis. The base files (assembly of the speedrun chassis, parameters of the drive line and of the bulkheads, geometry data of the chassis plate, scripts in `scripts/cad`) are copies from the repository prototyping.rc.speedrun; source commit and changes: readme.md, section "Origin of the files".
 
+* **Parts:** Own parts of this repository: dual motor chassis plate, dual motor mount, centre shaft support (new design). Top brace, battery tray and front splitter are parts of the repository prototyping.rc.speedrun: they are linked (readme.md, section "Parts list"), not copied. All other parts are Carten stock or hop-up parts.
+
 # Documentation Guidelines
 * **Language:** The English language must be used for all documentation within the repository.
 * **Formatting:** Bullet points (lists for structuring) are permitted and explicitly encouraged to increase readability.

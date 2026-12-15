@@ -8,6 +8,7 @@ This repository holds the dual motor variant of the 1:10 onroad RC car Carten T4
 
 ## Table of contents
 * [Status](#status)
+* [Parts list](#parts-list)
 * [Repository structure](#repository-structure)
 * [Origin of the files](#origin-of-the-files)
 * [Setup](#setup)
@@ -21,6 +22,25 @@ This repository holds the dual motor variant of the 1:10 onroad RC car Carten T4
   * Assembly of the study: 202 parts, now with the centre shaft support. No interference of the new and changed parts, the same clearances and masses as in the study readme.
   * Electronics layout: the 2 ESCs overlap with the centre shaft support (right ESC 186.5 mm³, left ESC 79.2 mm³). The centre shaft support is not in the assembly the study was made with. Changed clearances: ESC right to servo mount top plate 1.45 mm, battery right to floating post of the servo mount 2.60 mm.
 * The copied files are not updated. After a change of the speedrun chassis, the changed base files are copied again.
+
+## Parts list
+Parts of the dual motor variant. The parts of the speedrun repository are linked, not copied: their files, drawings and status are kept in the speedrun repository only.
+
+| Part | Source | Files | Status |
+|:---|:---|:---|:---|
+| Dual motor chassis plate | Own part, this repository | [`cad/studies/dual_motor`](cad/studies/dual_motor/readme.md) | Study |
+| Dual motor mount | Own part, this repository | [`cad/studies/dual_motor`](cad/studies/dual_motor/readme.md) | Study |
+| Centre shaft support | Own part, this repository (new design for the dual motor setup) | Not designed yet. Reference: [speedrun centre shaft support](https://github.com/kleinnconrad/prototyping.rc.speedrun/tree/main/cad/speedrun_parts/shaft_support) ([description](https://github.com/kleinnconrad/prototyping.rc.speedrun/blob/main/cad/docs/shaft_support.md)) | Open |
+| Top brace | Speedrun repository | [Speedrun top brace](https://github.com/kleinnconrad/prototyping.rc.speedrun/tree/main/cad/speedrun_parts/chassis/top_brace_speedrun) ([description](https://github.com/kleinnconrad/prototyping.rc.speedrun/blob/main/cad/docs/top_brace.md)) | Verified in the speedrun car |
+| Battery tray | Speedrun repository | [Speedrun battery tray](https://github.com/kleinnconrad/prototyping.rc.speedrun/tree/main/cad/speedrun_parts/battery_tray) ([description](https://github.com/kleinnconrad/prototyping.rc.speedrun/blob/main/cad/docs/battery_tray.md)) | Verified in the speedrun car, see the open points below |
+| Front splitter (splitter plate and mounting plate) | Speedrun repository | [Speedrun front splitter](https://github.com/kleinnconrad/prototyping.rc.speedrun/tree/main/cad/speedrun_parts/front_splitter) ([description](https://github.com/kleinnconrad/prototyping.rc.speedrun/blob/main/cad/docs/front_splitter.md)) | Verified, not tested in the car |
+| All other parts | Carten stock or hop-up parts | - | Purchased |
+
+Open points of the parts list:
+* Battery tray: the speedrun battery tray lies on the left side of the car (x = -58.0 to -12.0 mm, y = 76.2 to 214.2 mm) and is fixed through H11, H12, H22 and H23. In the dual motor setup the left motor takes this place: overlap of the left motor with the tray 4.0 cm³, with the battery 46.1 cm³, with the straps 0.4 cm³ (check with the assembly of the speedrun chassis and the assembly of the study). H11 and H12 are closed in the dual motor chassis plate. A new position of the battery is needed; the electronics layout of the study uses 2 batteries 3S shorty instead.
+* Top brace: according to its [description](https://github.com/kleinnconrad/prototyping.rc.speedrun/blob/main/cad/docs/top_brace.md), the speedrun top brace fits only the bulkheads of the speedrun repository (its ends lie on the flat contact faces of these upper bulkheads). With Carten stock bulkheads the fit is open.
+* Centre shaft support: the speedrun centre shaft support (on H16 and H20) overlaps with the 2 ESCs of the electronics layout of the study (see [status](#status)).
+* Assembly for the checks: the base assembly in this repository is the assembly of the speedrun chassis. It contains the own parts of the speedrun repository (bulkheads, shock towers, drive line, pivot blocks, wishbones, running gear), not the Carten stock parts. The checks of the study refer to these parts.
 
 ## Repository structure
 | Path | Content |
