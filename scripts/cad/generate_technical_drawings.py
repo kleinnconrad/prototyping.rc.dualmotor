@@ -1,0 +1,485 @@
+"""Technical drawings of the parts of the dual motor study: dual motor mount and chassis plate (study).
+
+Reduced copy of scripts/cad/generate_technical_drawings.py of the repository prototyping.rc.speedrun: the drawing
+functions are unchanged, the part definitions contain the 2 parts of the dual motor study only.
+
+The views and sections are projected from the STEP files with hidden line removal; the holes are read from the STEP
+files (cylinders and countersinks along any axis). The scale and the layout follow from the size of each part. The
+STEP file is the master geometry: dimensions that are not shown are taken from the model.
+
+Each part gets 2 sheets A3 (landscape, first angle projection):
+    sheet 1: views (3D parts: front view, top view, side view, isometric view; flat parts: view from above and an edge
+             view), main dimensions, labels of the holes
+    sheet 2: sections (if any), hole table, notes
+
+Usage (from the root directory of the repository, after cad/studies/dual_motor/generate_dual_motor_study.py):
+    python scripts/cad/generate_technical_drawings.py [--part KEY]
+
+Outputs: <part>_technical_drawing.pdf and <part>_technical_drawing_sheet_1.png / _sheet_2.png in the directory of
+each part (cad/studies/dual_motor).
+
+Requires the packages cadquery and matplotlib.
+"""
+import argparse
+import datetime
+import json
+import os
+import sys
+import textwrap
+
+import numpy as np
+import cadquery as cq
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import technical_drawing as TD  # noqa: E402
+from technical_drawing import A3, View, text, linear, leader, centre_line, centre_mark, view_label  # noqa: E402
+
+SCALES = (5.0, 2.0, 1.0, 0.5)
+X_LEFT = 52.0                   # left edge of the views (room for the vertical dimensions)
+Y_TOP = 262.0                   # top edge of the upper views (room for the dimensions and the label)
+
+
+def scale_text(s):
+    return f"{s:g}:1" if s >= 1 else f"1:{1 / s:g}"
+
+
+# ------------------------------------------------------------------ part frames
+def chassis_names(path="cad/speedrun_parts/chassis/chassis_plate_speedrun_wide_motor10/chassis_plate_speedrun_wide_motor10_geometry.json"):
+    d = json.load(open(path))
+    return [(h["id"], (h["x"], h["y"], 0.0)) for h in d["holes"]]
+
+
+# ------------------------------------------------------------------ part definitions
+GENERAL_CNC = "ISO 2768-mK"
+EDGES_BREAK = "break 0.1 to 0.2"
+
+
+def parts():
+    return [
+        dict(key="dual_motor_mount", folder="cad/studies/dual_motor", step="dual_motor_mount_study.step",
+             stem="dual_motor_mount_study", title="Dual motor mount (study)", number="DM-M", material="EN AW-7075-T6",
+             density=2.81, density_txt="7075", quantity="1", tol=GENERAL_CNC, edges=EDGES_BREAK,
+             status="study, not part of the build",
+             view_callouts=[("F", (0.0, 0.0, 17.2 - 5.3), "U-notch 10.6 (bearing 5x10x4)", (2, 46.2)),
+                            ("F", (23.8, 0.0, 17.2 + 6.5), "long holes 13.0 (motor shafts, 2x)", (16, 31.0)),
+                            ("F", (25.0, 0.0, 28.4 + 1.6), "long holes 3.2 (motor screws, 4x)", (44, 10.5))],
+             notes=["Study (not part of the build): the verified motor mount (drawing RC-SR-MM) with the tall part "
+                    "mirrored to the left side instead of the hook beside the bearing seat; frame of the motor mount "
+                    "(x = 0 pinion axis, y = 0 middle of the plate, z = 0 bottom face).",
+                    "U-shaped notch 10.6 wide for the bearing 5x10x4 of the rear pinion shaft, lip 1.0 wide (opening Ø8.0); "
+                    "cap (drawing RC-SR-MM-C) and its 2 screws M3x18 unchanged.",
+                    "Threads M3 from below for the screws through the holes H09, H10 and H37 of the chassis plate (study)."]),
+        dict(key="chassis_plate_dual_motor", folder="cad/studies/dual_motor", step="chassis_plate_dual_motor_study.step",
+             stem="chassis_plate_dual_motor_study", title="Chassis plate for the dual motor setup (study)", number="CP-DM",
+             flat=True, rotate=True, material="EN AW-6082-T6, plate 2.0 mm", density=2.70, density_txt="6082",
+             quantity="1", tol=GENERAL_CNC, edges="edges broken 0.1 to 0.2", status="study, not part of the build",
+             names=chassis_names("cad/studies/dual_motor/chassis_plate_dual_motor_study_geometry.json"), label_names=True,
+             end_labels=("End B (rear)", "End A (front)"),
+             notes=["Study (not part of the build): the speedrun chassis plate (wide) with the longer motor window "
+                    "(drawing RC-SR-CP), with the right motor window mirrored to the left side (x = -40.06 to -16.59, "
+                    "y = 65.63 to 128.90, corner radius 3.0) and the new hole H37 (H09 mirrored, x = -45.33).",
+                    "The holes H11, H12, H14 and H15 are closed (H12 and H15 lie in the new window, the countersinks of "
+                    "H11 and H14 would open into it).",
+                    "Countersinks Ø6.2 x 90 deg on the bottom face for countersunk screws M3 (ISO 10642). Hole names as "
+                    "in the geometry data of the plate (study)."]),
+    ]
+
+
+# ------------------------------------------------------------------ layout
+def placed_view(d, xdir, bb, scale, left=None, top=None, right=None, bottom=None):
+    """View whose paper bounding box touches the given left/top (or right/bottom) edges."""
+    v = View(d, xdir, (0, 0), scale=scale)
+    x0, y0, x1, y1 = TD.view_box(v, bb)
+    dx = (left - x0) if left is not None else (right - x1)
+    dy = (top - y1) if top is not None else (bottom - y0)
+    return View(d, xdir, (dx, dy), scale=scale)
+
+
+def layout_3d(bb):
+    W, D, H = bb.xlen, bb.ylen, bb.zlen
+    s = next((s for s in SCALES if (H + D) * s <= 200 and (W + D) * s <= 305), SCALES[-1])
+    F = placed_view((0, -1, 0), (1, 0, 0), bb, s, left=X_LEFT, top=Y_TOP)
+    fb = TD.view_box(F, bb)
+    T = placed_view((0, 0, 1), (1, 0, 0), bb, s, left=X_LEFT, top=fb[1] - 30)
+    S = placed_view((-1, 0, 0), (0, -1, 0), bb, s, left=fb[2] + 38, top=Y_TOP)
+    tb = TD.view_box(T, bb)
+    sb = TD.view_box(S, bb)
+    regions = [(max(tb[2] + 36, 245.0), 74.0, 405.0, min(fb[1], sb[1]) - 22),     # right of the top view
+               (max(sb[2] + 30, tb[2] + 36), 74.0, 405.0, 268.0),                 # right of the side view
+               (X_LEFT, 26.0, 225.0, tb[1] - 20),                                  # below the top view
+               (230.0, 74.0, 405.0, tb[1] - 20)]
+    iso = max(regions, key=lambda r: min(r[2] - r[0], r[3] - r[1]))
+    return s, {"F": F, "T": T, "S": S}, iso
+
+
+def layout_flat(bb, rotate, edge_view):
+    long_, short = (bb.ylen, bb.xlen) if rotate else (bb.xlen, bb.ylen)
+    hmax = 168.0 if edge_view else 201.0
+    s = next((s for s in SCALES if long_ * s <= 340 and short * s <= hmax), SCALES[-1])
+    xdir = (0, 1, 0) if rotate else (1, 0, 0)
+    h = short * s
+    bottom = 74.0 + (hmax - h) / 2 if not edge_view else 80.0
+    T = placed_view((0, 0, 1), xdir, bb, s, left=X_LEFT, bottom=bottom)
+    views = {"T": T}
+    if edge_view:
+        tb = TD.view_box(T, bb)
+        E = placed_view((1, 0, 0) if rotate else (0, -1, 0), xdir, bb, s, left=X_LEFT, bottom=tb[3] + 30)
+        views["E"] = E
+    return s, views
+
+
+# ------------------------------------------------------------------ drawing
+def title_rows(cfg, vol, scale, date):
+    dens = cfg.get("density")
+    mass = f"{vol * dens:.0f} g ({cfg.get('density_txt', 'material')}, {vol:.2f} cm³)" if dens else f"– ({vol:.2f} cm³)"
+    return {"title": cfg["title"], "subtitle": f"{cfg['stem']}.step (master geometry), {cfg['folder']}", "grid": [
+        [("Drawn", TD.AUTHOR), ("Date", date), ("Drawing number", f"RC-SR-{cfg['number']}, revision A")],
+        [("Material", cfg["material"]), ("Quantity", cfg["quantity"]), ("Scale", f"{scale_text(scale)} (A3)")],
+        [("General tolerances", cfg["tol"]), ("Mass", mass), ("Units", "mm")],
+        [("Edges", cfg["edges"]), ("Threads", "ISO metric, 6H"), ("Projection", "first angle")],
+        [("Surface", "Ra 3.2"), ("Model", "STEP = master geometry"), ("Status", cfg["status"])],
+    ]}
+
+
+def note_lines(cfg, has_threads):
+    lines = ["The STEP file is the master geometry. Dimensions that are not shown are taken from the model."]
+    if cfg.get("frame_note"):
+        lines.append(cfg["frame_note"])
+    lines.append(f"Material: {cfg['material']}." + (f" {cfg['material_note']}" if cfg.get("material_note") else "") +
+                 f" General tolerances: {cfg['tol']}.")
+    if has_threads:
+        lines.append("Threads ISO metric, tolerance 6H. The model shows the tap drill; thread depth as in the hole table "
+                     "(drill depth minus 1.0 for blind holes).")
+    lines += cfg.get("notes", [])
+    lines.append("Values marked as proposal are confirmed before the order.")
+    return lines
+
+
+def notes_block(ax, cfg, P, has_threads):
+    x, y = P
+    text(ax, (x, y), "Notes", ha="left", va="top", fs=9, weight="bold")
+    y -= 5.0
+    for i, s in enumerate(note_lines(cfg, has_threads), 1):
+        for j, part in enumerate(textwrap.wrap(s, 112)):
+            text(ax, (x + (0 if j == 0 else 4), y), (f"{i}. " if j == 0 else "") + part, ha="left", va="top", fs=7.4)
+            y -= 4.0
+    return y
+
+
+HOLE_COLS = [("Id", 10), ("x", 15), ("y", 16), ("z", 13), ("Direction", 40), ("Size", 31), ("Depth", 33), ("Note", 218)]
+
+
+def section_scale(secs, bb):
+    def size(q):
+        bx = [TD.view_box(View(sec["d"], sec["x"], (0, 0), scale=q), bb) for sec in secs]
+        return sum(b_[2] - b_[0] for b_ in bx) + 50 * (len(secs) - 1), max(b_[3] - b_[1] for b_ in bx)
+    q = next((q for q in SCALES if size(q)[0] <= 350 and size(q)[1] <= 190), SCALES[-1])
+    return q, size(q)[1]
+
+
+def find_cutouts(solid, bb):
+    """Windows and cutouts of a plate: non-circular inner contours of a section at mid-thickness (edge chamfers do not
+    change them). Returns dicts with the id, the bounding box (x0, x1, y0, y1) and the smallest corner radius."""
+    zm = (bb.zmin + bb.zmax) / 2
+    sec = solid.intersect(cq.Solid.makeBox(bb.xlen + 20, bb.ylen + 20, 0.002, cq.Vector(bb.xmin - 10, bb.ymin - 10, zm - 0.001)))
+    cuts = []
+    for f in sec.Faces():
+        if f.geomType() != "PLANE" or f.normalAt().z < 0.999:
+            continue
+        for w in f.innerWires():
+            es = w.Edges()
+            if len(es) == 1 and es[0].geomType() == "CIRCLE":
+                continue
+            b = w.BoundingBox()
+            radii = [e._geomAdaptor().Circle().Radius() for e in es if e.geomType() == "CIRCLE"]
+            cuts.append({"box": (b.xmin, b.xmax, b.ymin, b.ymax), "r": min(radii) if radii else None})
+    cuts.sort(key=lambda c: (round(c["box"][2], 1), round(c["box"][0], 1)))
+    for i, c in enumerate(cuts, 1):
+        c["id"] = f"W{i}"
+    return cuts
+
+
+def cutout_rows(cuts):
+    return [(c["id"], f"{c['box'][0]:+.2f}", f"{c['box'][1]:+.2f}", f"{c['box'][2]:+.2f}", f"{c['box'][3]:+.2f}",
+             f"{c['box'][1] - c['box'][0]:.2f} x {c['box'][3] - c['box'][2]:.2f}",
+             f"R{c['r']:.2f}" if c["r"] else "–", "through") for c in cuts]
+
+
+def draw_cutout(ax, V, c, dims=True):
+    """Label and size of a window or cutout in a view from above."""
+    x0m, x1m, y0m, y1m = c["box"]
+    A, B = V.P((x0m, y0m, 0)), V.P((x1m, y1m, 0))
+    px0, px1, py0, py1 = min(A[0], B[0]), max(A[0], B[0]), min(A[1], B[1]), max(A[1], B[1])
+    text(ax, ((px0 + px1) / 2, (py0 + py1) / 2), c["id"], va="center", fs=8, weight="bold")
+    if not dims:
+        return
+    if px1 - px0 > 6:
+        linear(ax, (px0, py0), (px1, py0), "h", py0 + 4 if py1 - py0 > 14 else py0 - 4, f"{(px1 - px0) / V.s:.2f}",
+               inside=(px1 - px0) > 12, shift=0 if (px1 - px0) > 12 else 8)
+    if py1 - py0 > 6:
+        linear(ax, (px0, py0), (px0, py1), "v", px0 + 4 if px1 - px0 > 14 else px0 - 4, f"{(py1 - py0) / V.s:.2f}",
+               inside=(py1 - py0) > 12, shift=0 if (py1 - py0) > 12 else 8, tside="r" if px1 - px0 > 14 else "l")
+
+
+def in_detail(cfg, c):
+    x0m, x1m, y0m, y1m = c["box"]
+    return any(d["box"][0] <= x0m and x1m <= d["box"][1] and d["box"][2] <= y0m and y1m <= d["box"][3]
+               for d in cfg.get("details", []))
+
+
+CUT_COLS = [("Id", 10), ("x from", 18), ("x to", 18), ("y from", 18), ("y to", 18), ("Size (x by y)", 32),
+            ("Corner radius", 26), ("Depth", 236)]
+
+
+def draw_sheet1(cfg, solid, bb, rows, tb, n_sheets):
+    flat = cfg.get("flat", False)
+    if flat:
+        s, views = layout_flat(bb, cfg.get("rotate", False), cfg.get("edge_view", False))
+        iso = None
+    else:
+        s, views, iso = layout_3d(bb)
+    fig, ax = TD.sheet(tb, 1, n_sheets)
+    for k, V in views.items():
+        TD.draw_view(ax, solid, V)
+    boxes = {k: TD.view_box(V, bb) for k, V in views.items()}
+    names = {"F": "Front view (from -y)", "T": "Top view" if not flat else f"View from above (t = {bb.zlen:.1f})",
+             "S": "Side view (from the left, -x)", "E": "Edge view"}
+    for k, (x0, y0, x1, y1) in boxes.items():
+        if k in ("F", "S", "E"):
+            view_label(ax, ((x0 + x1) / 2, y1 + 16), names[k])
+        else:
+            n_above = sum(1 for d_ in cfg.get("dims", []) if d_[0] == k and d_[4] == "above")       # room for dimensions above
+            ly = y1 + 14 + 9 * n_above
+            text(ax, (24, ly if ly < 280 else y0 - 12), names[k], fs=TD.LABEL_FS, ha="left", weight="bold")
+    if flat:
+        T = views["T"]
+        x0, y0, x1, y1 = boxes["T"]
+        if cfg.get("rotate"):
+            linear(ax, T.P((0, bb.ymin, 0)), T.P((0, bb.ymax, 0)), "h", y1 + 8, f"{bb.ylen:.2f}")
+            linear(ax, T.P((bb.xmax, bb.ymin, 0)), T.P((bb.xmin, bb.ymin, 0)), "v", x0 - 9, f"{bb.xlen:.2f}")
+        else:
+            linear(ax, T.P((bb.xmin, bb.ymin, 0)), T.P((bb.xmax, bb.ymin, 0)), "h", y0 - 8, f"{bb.xlen:.2f}")
+            linear(ax, T.P((bb.xmax, bb.ymin, 0)), T.P((bb.xmax, bb.ymax, 0)), "v", x1 + 9, f"{bb.ylen:.2f}", tside="r")
+        if cfg.get("end_labels"):                       # below the view, or in its upper corners if there is no room
+            ly, va = (y0 - 6, "top") if y0 - 16 > 74 else (y1 - 2, "top")
+            text(ax, (x0 + (0 if va == "top" and ly < y0 else 2), ly), cfg["end_labels"][0], ha="left", va=va, fs=8, color="0.3")
+            text(ax, (x1 - (0 if ly < y0 else 2), ly), cfg["end_labels"][1], ha="right", va=va, fs=8, color="0.3")
+        if "E" in views:
+            E = views["E"]
+            ex0 = boxes["E"][0]
+            linear(ax, E.P((bb.xmin, bb.ymin, bb.zmin)), E.P((bb.xmin, bb.ymin, bb.zmax)), "v", ex0 - 6, f"{bb.zlen:.2f}",
+                   inside=False, shift=6)
+    else:
+        F, T, S = views["F"], views["T"], views["S"]
+        fx0, fy0, fx1, fy1 = boxes["F"]
+        linear(ax, F.P((bb.xmin, 0, bb.zmin)), F.P((bb.xmax, 0, bb.zmin)), "h", fy0 - 8, f"{bb.xlen:.2f}")
+        linear(ax, F.P((bb.xmin, 0, bb.zmin)), F.P((bb.xmin, 0, bb.zmax)), "v", fx0 - 9, f"{bb.zlen:.2f}")
+        tx0, ty0, tx1, ty1 = boxes["T"]
+        linear(ax, T.P((bb.xmax, bb.ymin, 0)), T.P((bb.xmax, bb.ymax, 0)), "v", tx1 + 9, f"{bb.ylen:.2f}", tside="r")
+        sy0 = boxes["S"][1]
+        linear(ax, S.P((0, bb.ymax, bb.zmin)), S.P((0, bb.ymin, bb.zmin)), "h", sy0 - 8, f"{bb.ylen:.2f}")
+        origin_P = T.P((0, 0, 0))
+        if tx0 - 1 <= origin_P[0] <= tx1 + 1 and ty0 - 1 <= origin_P[1] <= ty1 + 1:
+            TD.origin_mark(ax, origin_P)
+    for k, V in views.items():                             # holes seen as circles: centre marks and labels
+        items = []
+        for r in rows:
+            h = r["hole"]
+            if abs(h["d"] @ V.d) > 0.99:
+                Pc = V.P(r["P"])
+                centre_mark(ax, Pc, h["dia"] / 2 * V.s)
+                items.append((Pc, r["id"]))
+        if not items:
+            continue
+        x0, y0, x1, y1 = boxes[k]
+        if cfg.get("label_names"):
+            for Pc, lab in items:
+                text(ax, (Pc[0] + 1.6, Pc[1] + 1.4), lab, ha="left", va="bottom", fs=6.3, color="0.15")
+        else:
+            TD.place_balloons(ax, items, ((x0 + x1) / 2, (y0 + y1) / 2), dist=7.0, avoid=[P for P, _ in items])
+    if flat:                                               # windows and cutouts: label and size in the view
+        for c in find_cutouts(solid, bb):
+            draw_cutout(ax, views["T"], c, dims=not in_detail(cfg, c))
+    for k, V in views.items():                             # angles of the slanted straight edges (unless given in the notes)
+        if k != "E" and cfg.get("auto_angles", True):
+            TD.auto_angles(ax, solid, V)
+    for r in rows:                                         # tilted holes: label in the view closest to their axis
+        h = r["hole"]
+        if all(abs(h["d"] @ V.d) <= 0.99 for V in views.values()) and not any(abs(abs(c) - 1) < 1e-3 for c in h["d"]):
+            k = min(views, key=lambda q: abs(h["d"] @ views[q].d))
+            TD.place_balloons(ax, [(views[k].P(r["P"]), r["id"])], ((boxes[k][0] + boxes[k][2]) / 2, boxes[k][3] + 20))
+    used = {("F", "below"): 1, ("F", "left"): 1, ("T", "right"): 1, ("S", "below"): 1, ("T", "above"): 1,
+            ("T", "left"): 1, ("T", "below"): 1 if (flat and not cfg.get("rotate")) else 0}
+    for vk, p1, p2, axis, side, label in cfg.get("dims", []):
+        V, (x0, y0, x1, y1) = views[vk], boxes[vk]
+        n = used.get((vk, side), 0)
+        at = {"below": y0 - 8 * (n + 1), "above": y1 + 8 * (n + 1), "left": x0 - 9 * (n + 1), "right": x1 + 9 * (n + 1)}[side]
+        used[(vk, side)] = n + 1
+        val = label or f"{np.linalg.norm(np.asarray(p2, float) - np.asarray(p1, float)):.2f}"
+        linear(ax, V.P(p1), V.P(p2), axis, at, val, tside="r" if side == "right" else "l")
+    for vk, p3, label, off in cfg.get("view_callouts", []):
+        Pf = views[vk].P(p3)
+        leader(ax, Pf, Pf + np.asarray(off, float), label, ha="left" if off[0] >= 0 else "right")
+    if iso and (iso[2] - iso[0]) > 60 and (iso[3] - iso[1]) > 50:
+        TD.iso_inset_solid(fig, solid, [iso[0] / A3[0], iso[1] / A3[1], (iso[2] - iso[0]) / A3[0], (iso[3] - iso[1]) / A3[1]],
+                           cfg.get("iso_azim", -55))
+        text(ax, ((iso[0] + iso[2]) / 2, iso[1] - 4), "Isometric view (not to scale)", fs=8, color="0.3")
+    text(ax, (24, 14), "Dimensions in mm. Dimensions that are not shown are taken from the STEP model. Hole sizes, threads "
+         f"and depths: hole table on sheet {n_sheets}.", ha="left", va="bottom", fs=7.5)
+    return fig, s
+
+
+def draw_detail(fig, solid, rows, det, xdir, left, top, label_names, cuts=()):
+    """Detail view (enlarged region of the view from above): its own axes clip the drawing to the region."""
+    xa, xb, ya, yb = det["box"]
+    q = det["scale"]
+    V = View((0, 0, 1), xdir, (0, 0), scale=q)
+    cs = np.array([V.P((x, y, 0)) for x in (xa, xb) for y in (ya, yb)])
+    w, h = np.ptp(cs[:, 0]), np.ptp(cs[:, 1])
+    V = View((0, 0, 1), xdir, (left - cs[:, 0].min(), top - h - cs[:, 1].min()), scale=q)
+    axd = fig.add_axes([left / A3[0], (top - h) / A3[1], w / A3[0], h / A3[1]])
+    axd.set_xlim(left, left + w)
+    axd.set_ylim(top - h, top)
+    axd.set_aspect("equal")
+    axd.axis("off")
+    TD.draw_view(axd, solid, V)
+    for r in rows:
+        if abs(r["hole"]["d"] @ V.d) > 0.99:
+            Pc = V.P(r["P"])
+            if left <= Pc[0] <= left + w and top - h <= Pc[1] <= top:
+                centre_mark(axd, Pc, r["hole"]["dia"] / 2 * q)
+                text(axd, (Pc[0] + 1.8, Pc[1] + 1.6), r["id"], ha="left", va="bottom", fs=7.2, color="0.15")
+    for c in cuts:
+        if xa <= c["box"][0] and c["box"][1] <= xb and ya <= c["box"][2] and c["box"][3] <= yb:
+            draw_cutout(axd, V, c)
+    return (left, top - h, left + w, top)
+
+
+def draw_sections(fig, ax, solid, bb, rows, cfg, secs, ss):
+    """Sections and detail views, left to right in rows from the top of the sheet; returns the lowest paper y."""
+    items = [("sec", s_) for s_ in secs] + [("det", d_) for d_ in cfg.get("details", [])]
+    xcur, ytop, y_low = 40.0, 262.0, 262.0
+    xdir = (0, 1, 0) if cfg.get("rotate") else (1, 0, 0)
+    for kind, it in items:
+        if kind == "sec" and it.get("clip"):
+            w = (it["clip"][1] - it["clip"][0]) * it["scale"]
+        elif kind == "sec":
+            V0 = View(it["d"], it["x"], (0, 0), scale=ss)
+            bx = TD.view_box(V0, bb)
+            w = bx[2] - bx[0]
+        else:
+            V0 = View((0, 0, 1), xdir, (0, 0), scale=it["scale"])
+            cs = np.array([V0.P((x, y, 0)) for x in it["box"][:2] for y in it["box"][2:]])
+            w = np.ptp(cs[:, 0])
+        if xcur + w > 405 and xcur > 40:
+            xcur, ytop = 40.0, y_low - 24
+        if kind == "sec" and it.get("clip"):              # partial section: own axes clip it to the region
+            ua, ub, va, vb = it["clip"]
+            q = it["scale"]
+            V = View(it["d"], it["x"], (xcur - q * ua, ytop - q * vb), scale=q)
+            x0, y0, x1, y1 = xcur, ytop - (vb - va) * q, xcur + (ub - ua) * q, ytop
+            axd = fig.add_axes([x0 / A3[0], y0 / A3[1], (x1 - x0) / A3[0], (y1 - y0) / A3[1]])
+            axd.set_xlim(x0, x1)
+            axd.set_ylim(y0, y1)
+            axd.set_aspect("equal")
+            axd.axis("off")
+            TD.draw_section(axd, solid, V, np.asarray(it["point"], float))
+            ax.add_patch(TD.plt.Rectangle((x0 - 2, y0 - 2), x1 - x0 + 4, y1 - y0 + 4, fill=False, lw=TD.THIN, ls="--", zorder=8))
+            view_label(ax, ((x0 + x1) / 2, y1 + 6), it["title"] + f" ({scale_text(q)})")
+        elif kind == "sec":
+            V = placed_view(it["d"], it["x"], bb, ss, left=xcur, top=ytop)
+            TD.draw_section(ax, solid, V, np.asarray(it["point"], float))
+            x0, y0, x1, y1 = TD.view_box(V, bb)
+            view_label(ax, ((x0 + x1) / 2, y1 + 8), it["title"] + f" ({scale_text(ss)})")
+        if kind == "sec":
+            for p0, p1 in it.get("axes", []):
+                centre_line(ax, V.P(p0), V.P(p1))
+            for p0, p1, axis, off, txt in it.get("dims", []):
+                Q0, Q1 = V.P(p0), V.P(p1)
+                k = 1 if axis == "h" else 0
+                at = (min(Q0[k], Q1[k]) + off) if off < 0 else (max(Q0[k], Q1[k]) + off)
+                linear(ax, Q0, Q1, axis, at, txt, tside="r" if (axis == "v" and off > 0) else "l")
+            for p3, txt, off in it.get("callouts", []):
+                Pf = V.P(p3)
+                if it.get("labels_right"):                  # labels in a column right of the view (mirrored parts)
+                    leader(ax, Pf, np.array([x1 + 10.0, Pf[1] + off[1]]), txt, ha="left")
+                else:
+                    leader(ax, Pf, Pf + np.asarray(off, float), txt, ha="left" if off[0] >= 0 else "right")
+        else:
+            x0, y0, x1, y1 = draw_detail(fig, solid, rows, it, xdir, xcur, ytop, cfg.get("label_names"),
+                                         find_cutouts(solid, bb) if cfg.get("flat") else ())
+            ax.add_patch(TD.plt.Rectangle((x0 - 2, y0 - 2), x1 - x0 + 4, y1 - y0 + 4, fill=False, lw=TD.THIN, ls="--", zorder=8))
+            view_label(ax, ((x0 + x1) / 2, y1 + 5), it["title"] + f" ({scale_text(it['scale'])})")
+        xcur = x1 + 45
+        y_low = min(y_low, y0)
+    return y_low
+
+
+def draw_part(cfg, date):
+    solid = cq.importers.importStep(f"{cfg['folder']}/{cfg['step']}").val()
+    if cfg.get("frame") is not None:
+        solid = TD.to_frame(solid, *cfg["frame"])
+    bb = solid.BoundingBox()
+    vol = solid.Volume() / 1000
+    holes = TD.find_holes(solid, cfg.get("max_hole_d", 6.5))
+    table, rows = TD.hole_rows_generic(holes, names=cfg.get("names"), use=cfg.get("hole_note"),
+                                       centroid=np.array(solid.Center().toTuple()))
+    has_threads = any(r[5].startswith("M") for r in table)
+    secs = cfg.get("sections", [])
+    dets = cfg.get("details", [])
+    cuts = find_cutouts(solid, bb) if cfg.get("flat") else []
+    table_h = (len(table) + 1) * 4.6 + 14 + ((len(cuts) + 1) * 4.6 + 14 if cuts else 0)
+    notes_h = 4.0 * sum(len(textwrap.wrap(s, 112)) for s in note_lines(cfg, has_threads)) + 16
+    full = [s_ for s_ in secs if not s_.get("clip")]
+    ss, sec_h = section_scale(full, bb) if full else (2.0, 0.0)
+    for s_ in secs:
+        if s_.get("clip"):
+            sec_h = max(sec_h, (s_["clip"][3] - s_["clip"][2]) * s_["scale"])
+    for d_ in dets:
+        sec_h = max(sec_h, (d_["box"][1] - d_["box"][0] if cfg.get("rotate") else d_["box"][3] - d_["box"][2]) * d_["scale"])
+    if secs and dets:
+        sec_h += 24 + max((d_["box"][1] - d_["box"][0] if cfg.get("rotate") else d_["box"][3] - d_["box"][2]) * d_["scale"]
+                          for d_ in dets)
+    n_sheets = 3 if cfg.get("sheets") == 3 or ((secs or dets) and sec_h + 30 + table_h + notes_h > 255) else 2
+    s = layout_flat(bb, cfg.get("rotate", False), cfg.get("edge_view", False))[0] if cfg.get("flat") else layout_3d(bb)[0]
+    tb = title_rows(cfg, vol, s, date)
+    fig1, s = draw_sheet1(cfg, solid, bb, rows, tb, n_sheets)
+    figs = [fig1]
+    fig, ax = TD.sheet(tb, 2, n_sheets)
+    figs.append(fig)
+    y_table = 275.0
+    if secs or dets:
+        y_low = draw_sections(fig, ax, solid, bb, rows, cfg, secs, ss)
+        if n_sheets == 3:
+            fig, ax = TD.sheet(tb, 3, n_sheets)
+            figs.append(fig)
+        else:
+            y_table = y_low - 16 - cfg.get("section_gap", 0)
+    text(ax, (24, y_table + 3), "Holes (x, y, z of the start point in the drawing frame; O: origin of the drawing frame)",
+         ha="left", fs=8, weight="bold")
+    y_end = TD.hole_table(ax, 24, y_table, table, cols=HOLE_COLS) if table else y_table - 6
+    if cuts:
+        text(ax, (24, y_end - 8), "Windows and cutouts (inner contours of the plate; x, y in the drawing frame)",
+             ha="left", fs=8, weight="bold")
+        y_end = TD.hole_table(ax, 24, y_end - 11, cutout_rows(cuts), cols=CUT_COLS)
+    notes_block(ax, cfg, (24, min(y_end - 10, max(150.0, 14 + notes_h))), has_threads)
+    pdf = f"{cfg['folder']}/{cfg['stem']}_technical_drawing.pdf"
+    TD.save(figs, pdf, f"{cfg['folder']}/{cfg['stem']}_technical_drawing")
+    return pdf, s, table, n_sheets
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Technical drawings of the parts of the dual motor study.")
+    parser.add_argument("--part", help="keys of the parts, separated by commas (default: all)")
+    parser.add_argument("--date", default=datetime.date.today().isoformat())
+    args = parser.parse_args()
+    keys = set(args.part.split(",")) if args.part else None
+    for cfg in parts():
+        if keys and cfg["key"] not in keys:
+            continue
+        res = draw_part(cfg, args.date)
+        print(f"{cfg['key']}: scale {scale_text(res[1])}, {len(res[2])} holes, {res[3]} sheets -> {res[0]}")
+
+
+if __name__ == "__main__":
+    main()

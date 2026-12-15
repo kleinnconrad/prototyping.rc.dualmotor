@@ -1,0 +1,89 @@
+# tkit configuration (utilities.toolkit.token) for prototyping.rc.dualmotor. Every key is optional;
+# defaults and all options: README of utilities.toolkit.token.
+profiles = ["cad"]
+
+[project]
+source_dirs = ["cad", "scripts"]
+doc_globs = ["*.md", "docs/**/*.md"]
+
+[guards]
+# large_file_lines = 300
+# duplicate_reads = true
+# artifacts = true
+# direct_target_commands = true
+# weigh_refusals = true
+# expected_requests = 20
+
+[handover]
+# hint = true
+# next_task_requests = 20
+# min_gain_usd = 0.10
+# hint_step = 50000
+# max_age_hours = 12
+
+# ---------------------------------------------------------------- dual motor study
+# Parts, assembly, checks and pictures of the study. The script writes into out/dual_motor/; `tkit publish
+# dual-motor-study` copies the files whose geometry changed into cad/studies/dual_motor/. The run fails if a new or
+# changed part overlaps with a part of the assembly.
+[targets.dual-motor-study]
+cmd = "uv run python cad/studies/dual_motor/generate_dual_motor_study.py --out out/dual_motor"
+success = "interference check of the \\d+ new or changed parts with all \\d+ parts: largest 0\\.0000 mm3"
+summary = ["motor axes", "valid", "closed holes", "interference check", "clearance", "wrote"]
+inputs = [
+    "cad/assembly/speedrun_chassis_T410R.step",
+    "cad/generic_parts/driveshaft/driveshaft_parameters.json",
+    "cad/speedrun_parts/bulkhead/bulkhead_lower_parameters.json",
+    "cad/speedrun_parts/bulkhead/bulkhead_upper_parameters.json",
+    "cad/speedrun_parts/chassis/chassis_plate_speedrun_wide_motor10/chassis_plate_speedrun_wide_motor10_geometry.json",
+]
+timeout = 900
+
+[targets.dual-motor-study.publish]
+"out/dual_motor/dual_motor_mount_study.*" = "cad/studies/dual_motor/"
+"out/dual_motor/chassis_plate_dual_motor_study.*" = "cad/studies/dual_motor/"
+"out/dual_motor/chassis_plate_dual_motor_study_geometry.json" = "cad/studies/dual_motor/"
+"out/dual_motor/dual_motor_study_assembly.*" = "cad/studies/dual_motor/"
+"out/dual_motor/dual_motor_study_drawing.png" = "cad/studies/dual_motor/"
+
+# Electronics layout (picture only) on the assembly of the study in out/dual_motor/. The run fails if a new part
+# overlaps with a part of the assembly.
+# State 2026-12-15: it fails, the 2 ESCs overlap with the centre shaft support (readme.md, "Status").
+[targets.dual-motor-electronics]
+cmd = "uv run python cad/studies/dual_motor/generate_dual_motor_electronics.py --assembly out/dual_motor/dual_motor_study_assembly.step --out out/dual_motor/dual_motor_study_electronics.png"
+requires = ["dual-motor-study"]
+success = "interference check of the \\d+ new parts: largest 0\\.0000 mm3"
+summary = ["read \\d+ parts", "interference", "clearance", "wrote"]
+inputs = ["cad/studies/dual_motor/generate_dual_motor_study.py"]
+timeout = 900
+
+[targets.dual-motor-electronics.publish]
+"out/dual_motor/dual_motor_study_electronics.png" = "cad/studies/dual_motor/"
+
+# Technical drawings of the 2 parts of the study, from the published STEP files. They rewrite committed files in
+# place, so they run only when asked: after `tkit publish dual-motor-study`, `tkit run dual-motor-drawings`.
+[targets.dual-motor-drawings]
+cmd = "uv run python scripts/cad/generate_technical_drawings.py"
+manual = true
+success = "chassis_plate_dual_motor: scale"
+summary = ["scale \\S+, \\d+ holes"]
+inputs = ["cad/studies/dual_motor/dual_motor_mount_study.step", "cad/studies/dual_motor/chassis_plate_dual_motor_study.step",
+          "cad/studies/dual_motor/chassis_plate_dual_motor_study_geometry.json"]
+timeout = 600
+
+# ---------------------------------------------------------------- bulkheads (CLAUDE.md, "CAD rules")
+# The generators of the speedrun bulkheads (copies, used as libraries by the study) with the functional check against
+# the verified inside: a bulkhead change is not committed if it fails. The part files of the bulkheads are in the
+# speedrun repository, so the outputs stay in out/bulkhead/ (no publish).
+[targets.bulkhead-lower]
+cmd = "mkdir -p out/bulkhead && uv run python scripts/cad/generate_bulkhead_lower.py --out out/bulkhead/bulkhead_lower_T410R --testprint out/bulkhead/testprint_bulkhead_lower.stl"
+success = "functional check: passed"
+summary = ["solids:", "volume:", "enclosure check", "thin slits", "inside corners without radius", "functional check"]
+inputs = ["cad/speedrun_parts/bulkhead/bulkhead_lower_parameters.json"]
+timeout = 1200
+
+[targets.bulkhead-upper]
+cmd = "mkdir -p out/bulkhead && uv run python scripts/cad/generate_bulkhead_upper.py --out out/bulkhead/bulkhead_upper_T410R --testprint out/bulkhead/testprint_bulkhead_upper.stl --assembly out/bulkhead/bulkhead_assembly_T410R.step"
+success = "functional check: passed"
+summary = ["solids:", "volume:", "enclosure check", "thin slits", "inside corners without radius", "functional check"]
+inputs = ["cad/speedrun_parts/bulkhead/bulkhead_lower_parameters.json", "cad/speedrun_parts/bulkhead/bulkhead_upper_parameters.json"]
+timeout = 1200
