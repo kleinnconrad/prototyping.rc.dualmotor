@@ -66,6 +66,8 @@ def parts():
              notes=["Study (not part of the build): the verified motor mount (drawing RC-SR-MM) with the tall part "
                     "mirrored to the left side instead of the hook beside the bearing seat; frame of the motor mount "
                     "(x = 0 pinion axis, y = 0 middle of the plate, z = 0 bottom face).",
+                    "Long holes of the motor screws: the upper ones as long as the lower ones (centres of the end radii "
+                    "x = ±19.05 to ±29.10 above, ±29.35 to ±39.40 below; verified mount: upper ±19.05 to ±31.50).",
                     "U-shaped notch 10.6 wide for the bearing 5x10x4 of the rear pinion shaft, lip 1.0 wide (opening Ø8.0); "
                     "cap (drawing RC-SR-MM-C) and its 2 screws M3x18 unchanged.",
                     "Threads M3 from below for the screws through the holes H09, H10 and H37 of the chassis plate (study)."]),

@@ -3,7 +3,8 @@
 The study is not part of the build: the parts of the speedrun chassis and the assembly are not changed.
 
 * Dual motor mount: the verified motor mount (scripts/cad/generate_driveshaft.py) made symmetric: the tall part
-  with the long holes of the motor shaft and of the motor screws on both sides of the bearing seat; the hook beside
+  with the long holes of the motor shaft and of the motor screws on both sides of the bearing seat (the upper long
+  holes of the motor screws as long as the lower ones); the hook beside
   the bearing seat is replaced by the mirrored tall part. Plate 6.0 mm at y = 59.48 to 65.48 mm, bearing seat and
   cap unchanged. Threads M3 from below on H09, H10 and a new hole H37 (H09 mirrored).
 * Study chassis plate: speedrun chassis plate (wide) with the longer motor window, plus the mirrored motor window
@@ -91,6 +92,15 @@ def dual_outline(p, lay):
     return seg
 
 
+def dual_screw_slots(p):
+    """Long holes of the motor screws of the dual motor mount: (dz, upper, lower), centres of the end radii along x.
+    The upper long hole is as long as the lower one (owner, 2026-12-15) and starts where it starts on the verified
+    mount; the 2 screws move with the motor, and the lower long hole limits the range of the motor axis, so a longer
+    upper hole adds no range."""
+    dz, up, lo = p["motor_screw_slots"]
+    return dz, (up[0], up[0] + lo[1] - lo[0]), lo
+
+
 def dual_mount_solid(p, lay):
     """Dual motor mount in chassis plate coordinates."""
     z, (m0, m1) = lay["z"], lay["mount"]
@@ -111,7 +121,7 @@ def dual_mount_solid(p, lay):
         x0, x1 = sorted((x0, x1))
         h = cq.Workplane("XZ").center((x0 + x1) / 2, zc).slot2D(x1 - x0 + w, w).extrude(p["mount_t"] / 2 + 1, both=True)
         return h.val().translate(cq.Vector(0, p["mount_y"], 0))
-    dz, up, lo = p["motor_screw_slots"]
+    dz, up, lo = dual_screw_slots(p)
     ws, wm = p["motor_screw_slot_w"], p["motor_shaft_slot_w"]
     for sx in (1, -1):
         for (hx0, hx1), hz, w in ((p["motor_slot_x"], z, wm), (up, z + dz, ws), (lo, z - dz, ws)):
@@ -475,7 +485,7 @@ def build_and_check(out):
     lay = layout(p, lp)
     m = INCH / p["spur_dp"]
     centre = (p["spur_teeth"] + PINION_TEETH) / 2 * m + BACKLASH
-    x0, x1 = motor_axis_range(p)
+    x0, x1 = motor_axis_range({**p, "motor_screw_slots": list(dual_screw_slots(p))})     # long holes of the dual mount
     assert x0 <= centre <= x1, f"motor axis {centre:.2f} outside the range {x0:.2f} to {x1:.2f}"
     single, dual, cap = motor_mount_solid(p, lay), dual_mount_solid(p, lay), motor_mount_cap_solid(p, lay)
     geom, geom0 = study_plate_geometry()
@@ -555,7 +565,8 @@ def build_and_check(out):
     notes = [
         "Design (study, not part of the build)",
         f"* Dual motor mount: the verified motor mount with the tall part mirrored to the left side instead of the "
-        f"hook; plate {p['mount_t']:g} mm (y = {lay['mount'][0]:.2f} to {lay['mount'][1]:.2f} mm), "
+        f"hook; upper long holes of the motor screws as long as the lower ones (x = {dual_screw_slots(p)[1][0]:.2f} to "
+        f"{dual_screw_slots(p)[1][1]:.2f} mm); plate {p['mount_t']:g} mm (y = {lay['mount'][0]:.2f} to {lay['mount'][1]:.2f} mm), "
         f"{bb.xmax - bb.xmin:.1f} mm wide, {bb.zmax - PLATE_T:.1f} mm above the chassis plate. Bearing seat, cap and "
         f"screws of the cap unchanged. 3 screws M3 from below: H09, H10 and the new hole H37 (H09 mirrored).",
         f"* Motors: 2 x 3660 (simple bodies {MOTOR_D:g} x {MOTOR_L:g} mm) at x = +-{centre:.2f} mm, z = "
