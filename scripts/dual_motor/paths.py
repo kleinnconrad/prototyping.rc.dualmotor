@@ -1,0 +1,38 @@
+"""Folders and files of the dual motor setup: one subfolder per part in cad/dual_motor.
+
+The scripts write their files below a root folder: cad/dual_motor (default) or another folder with the same
+subfolders (the tkit targets build into out/dual_motor and publish into cad/dual_motor). The parameter files are
+inputs: they are always read from cad/dual_motor.
+"""
+import os
+
+ROOT = "cad/dual_motor"
+PLATE = "chassis_plate/chassis_plate_dual_motor"                 # + .step, .stl, .dxf, _geometry.json
+MOUNT = "motor_mount/dual_motor_mount"                            # + .step, .stl
+TRAY = "battery_tray/battery_tray_dual_motor"                     # + _left / _right .step, .stl
+SPLITTER = "front_splitter/front_splitter_dual_motor"             # + _plate / _mounting_plate .step, .stl, .dxf
+ASSEMBLY = "assembly/dual_motor_assembly.step"
+DRAWING = "assembly/dual_motor_drawing.png"
+ELECTRONICS = "electronics/dual_motor_electronics.png"
+TRAY_PARAMS = os.path.join(ROOT, "battery_tray", "battery_tray_dual_motor_parameters.json")
+SPLITTER_PARAMS = os.path.join(ROOT, "front_splitter", "front_splitter_dual_motor_parameters.json")
+
+
+def path(root, rel):
+    """File below the root folder (for reading)."""
+    return os.path.join(root, rel)
+
+
+def out(root, rel):
+    """File below the root folder (for writing): its folder is created."""
+    p = os.path.join(root, rel)
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    return p
+
+
+def plate_geom(root=ROOT):
+    return path(root, PLATE + "_geometry.json")
+
+
+def assembly(root=ROOT):
+    return path(root, ASSEMBLY)

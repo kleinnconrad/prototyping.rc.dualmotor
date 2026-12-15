@@ -1,7 +1,8 @@
-"""Technical drawings of the parts of the dual motor study: dual motor mount and chassis plate (study).
+"""Technical drawings of the parts of the dual motor setup: dual motor mount and chassis plate.
 
 Reduced copy of scripts/cad/generate_technical_drawings.py of the repository prototyping.rc.speedrun: the drawing
-functions are unchanged, the part definitions contain the 2 parts of the dual motor study only.
+functions are unchanged, the part definitions contain the dual motor mount and the chassis plate of the dual motor
+setup only.
 
 The views and sections are projected from the STEP files with hidden line removal; the holes are read from the STEP
 files (cylinders and countersinks along any axis). The scale and the layout follow from the size of each part. The
@@ -12,11 +13,11 @@ Each part gets 2 sheets A3 (landscape, first angle projection):
              view), main dimensions, labels of the holes
     sheet 2: sections (if any), hole table, notes
 
-Usage (from the root directory of the repository, after cad/studies/dual_motor/generate_dual_motor_study.py):
+Usage (from the root directory of the repository, after scripts/dual_motor/generate_dual_motor.py):
     python scripts/cad/generate_technical_drawings.py [--part KEY]
 
 Outputs: <part>_technical_drawing.pdf and <part>_technical_drawing_sheet_1.png / _sheet_2.png in the directory of
-each part (cad/studies/dual_motor).
+each part (cad/dual_motor/motor_mount, cad/dual_motor/chassis_plate).
 
 Requires the packages cadquery and matplotlib.
 """
@@ -56,36 +57,36 @@ EDGES_BREAK = "break 0.1 to 0.2"
 
 def parts():
     return [
-        dict(key="dual_motor_mount", folder="cad/studies/dual_motor", step="dual_motor_mount_study.step",
-             stem="dual_motor_mount_study", title="Dual motor mount (study)", number="DM-M", material="EN AW-7075-T6",
+        dict(key="dual_motor_mount", folder="cad/dual_motor/motor_mount", step="dual_motor_mount.step",
+             stem="dual_motor_mount", title="Dual motor mount", number="DM-M", material="EN AW-7075-T6",
              density=2.81, density_txt="7075", quantity="1", tol=GENERAL_CNC, edges=EDGES_BREAK,
-             status="study, not part of the build",
+             status="designed, not manufactured",
              view_callouts=[("F", (0.0, 0.0, 17.2 - 5.3), "U-notch 10.6 (bearing 5x10x4)", (2, 46.2)),
                             ("F", (23.8, 0.0, 17.2 + 6.5), "long holes 13.0 (motor shafts, 2x)", (16, 31.0)),
                             ("F", (25.0, 0.0, 28.4 + 1.6), "long holes 3.2 (motor screws, 4x)", (44, 10.5))],
-             notes=["Study (not part of the build): the verified motor mount (drawing RC-SR-MM) with the tall part "
+             notes=["The verified motor mount of the speedrun chassis (drawing RC-SR-MM) with the tall part "
                     "mirrored to the left side instead of the hook beside the bearing seat; frame of the motor mount "
                     "(x = 0 pinion axis, y = 0 middle of the plate, z = 0 bottom face).",
                     "Long holes of the motor screws as on the verified mount: the upper and the lower ones cover the same "
                     "range of the motor axis (centres of the end radii x = ±19.05 to ±28.30 above, ±30.15 to ±39.40 below).",
                     "U-shaped notch 10.6 wide for the bearing 5x10x4 of the rear pinion shaft, lip 1.0 wide (opening Ø8.0); "
                     "cap (drawing RC-SR-MM-C) and its 2 screws M3x18 unchanged.",
-                    "Threads M3 from below for the screws through the holes H09, H10 and H37 of the chassis plate (study)."]),
-        dict(key="chassis_plate_dual_motor", folder="cad/studies/dual_motor", step="chassis_plate_dual_motor_study.step",
-             stem="chassis_plate_dual_motor_study", title="Chassis plate for the dual motor setup (study)", number="CP-DM",
+                    "Threads M3 from below for the screws through the holes H09, H10 and H37 of the chassis plate."]),
+        dict(key="chassis_plate_dual_motor", folder="cad/dual_motor/chassis_plate", step="chassis_plate_dual_motor.step",
+             stem="chassis_plate_dual_motor", title="Chassis plate for the dual motor setup", number="CP-DM",
              flat=True, rotate=True, material="Carbon plate 3.0 mm", density=1.6, density_txt="carbon",
-             quantity="1", tol=GENERAL_CNC, edges="edges broken 0.1 to 0.2", status="study, not part of the build",
-             names=chassis_names("cad/studies/dual_motor/chassis_plate_dual_motor_study_geometry.json"), label_names=True,
+             quantity="1", tol=GENERAL_CNC, edges="edges broken 0.1 to 0.2", status="designed, not manufactured",
+             names=chassis_names("cad/dual_motor/chassis_plate/chassis_plate_dual_motor_geometry.json"), label_names=True,
              end_labels=("End B (rear)", "End A (front)"),
-             notes=["Study (not part of the build): the speedrun chassis plate (wide) with the longer motor window "
+             notes=["The speedrun chassis plate (wide) with the longer motor window "
                     "(drawing RC-SR-CP), with the right motor window mirrored to the left side (x = -40.06 to -16.59, "
                     "y = 65.63 to 128.90, corner radius 3.0) and the new hole H37 (H09 mirrored, x = -45.33).",
                     "Carbon plate 3.0 mm (owner), 2D milling: outline, windows and holes as in the DXF file "
-                    "chassis_plate_dual_motor_study.dxf; countersinks from the bottom face.",
+                    "chassis_plate_dual_motor.dxf; countersinks from the bottom face.",
                     "The holes H11, H12, H14 and H15 are closed (H12 and H15 lie in the new window, the countersinks of "
                     "H11 and H14 would open into it). New holes H38 to H45 for the 2 battery trays on the outer parts.",
                     "Countersinks Ø6.2 x 90 deg on the bottom face for countersunk screws M3 (ISO 10642). Hole names as "
-                    "in the geometry data of the plate (study)."]),
+                    "in the geometry data of the plate."]),
     ]
 
 
@@ -473,7 +474,7 @@ def draw_part(cfg, date):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Technical drawings of the parts of the dual motor study.")
+    parser = argparse.ArgumentParser(description="Technical drawings of the parts of the dual motor setup.")
     parser.add_argument("--part", help="keys of the parts, separated by commas (default: all)")
     parser.add_argument("--date", default=datetime.date.today().isoformat())
     args = parser.parse_args()

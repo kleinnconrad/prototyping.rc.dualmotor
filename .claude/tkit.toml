@@ -21,12 +21,15 @@ doc_globs = ["*.md", "docs/**/*.md"]
 # hint_step = 50000
 # max_age_hours = 12
 
-# ---------------------------------------------------------------- dual motor study
-# Parts, assembly, checks and pictures of the study. The script writes into out/dual_motor/; `tkit publish
-# dual-motor-study` copies the files whose geometry changed into cad/studies/dual_motor/. The run fails if a new or
-# changed part overlaps with a part of the assembly.
-[targets.dual-motor-study]
-cmd = "uv run python cad/studies/dual_motor/generate_dual_motor_study.py --out out/dual_motor"
+# ---------------------------------------------------------------- dual motor setup (cad/dual_motor, one folder per part)
+# The scripts in scripts/dual_motor build below out/dual_motor (the same part folders as cad/dual_motor, paths.py);
+# `tkit publish NAME` copies the files whose geometry changed into cad/dual_motor. The parameter files of the battery
+# trays and the front splitter are inputs in cad/dual_motor and are never published.
+
+# Dual motor mount, chassis plate (carbon 3.0 mm, DXF), assembly with the front splitter, drawing picture. Fails if a new
+# or changed part overlaps with a part of the assembly.
+[targets.dual-motor]
+cmd = "uv run python scripts/dual_motor/generate_dual_motor.py --root out/dual_motor"
 success = "interference check of the \\d+ new or changed parts with all \\d+ parts: largest 0\\.0000 mm3"
 summary = ["motor axes", "valid", "closed holes", "interference check", "clearance", "wrote"]
 inputs = [
@@ -35,84 +38,86 @@ inputs = [
     "cad/speedrun_parts/bulkhead/bulkhead_lower_parameters.json",
     "cad/speedrun_parts/bulkhead/bulkhead_upper_parameters.json",
     "cad/speedrun_parts/chassis/chassis_plate_speedrun_wide_motor10/chassis_plate_speedrun_wide_motor10_geometry.json",
+    "cad/dual_motor/front_splitter/front_splitter_dual_motor_parameters.json",
 ]
 timeout = 900
 
-[targets.dual-motor-study.publish]
-"out/dual_motor/dual_motor_mount_study.*" = "cad/studies/dual_motor/"
-"out/dual_motor/chassis_plate_dual_motor_study.*" = "cad/studies/dual_motor/"
-"out/dual_motor/chassis_plate_dual_motor_study_geometry.json" = "cad/studies/dual_motor/"
-"out/dual_motor/dual_motor_study_assembly.*" = "cad/studies/dual_motor/"
-"out/dual_motor/dual_motor_study_drawing.png" = "cad/studies/dual_motor/"
+[targets.dual-motor.publish]
+"out/dual_motor/motor_mount/dual_motor_mount.*" = "cad/dual_motor/motor_mount/"
+"out/dual_motor/chassis_plate/chassis_plate_dual_motor.*" = "cad/dual_motor/chassis_plate/"
+"out/dual_motor/chassis_plate/chassis_plate_dual_motor_geometry.json" = "cad/dual_motor/chassis_plate/"
+"out/dual_motor/assembly/*" = "cad/dual_motor/assembly/"
 
-# Battery trays (2 pieces, left and right mirrored) for shorty packs on edge on the outer parts of the chassis plate:
-# geometry from scripts/cad/generate_battery_tray.py with battery_tray_dual_motor_parameters.json, holes from the
-# plate of out/dual_motor/. Fails on an overlap with the assembly of the study or a clearance below 0.5 mm.
+# Battery trays (2 pieces, right = left mirrored) for shorty packs on edge on the outer parts of the chassis plate, as far
+# toward End A as the plate allows: geometry from scripts/cad/generate_battery_tray.py with the parameters in
+# cad/dual_motor/battery_tray. Fails on an overlap with the assembly, a clearance below 0.5 mm or less than 3 mm to the
+# front tyre over the steering range.
 [targets.dual-motor-battery-trays]
-cmd = "uv run python cad/studies/dual_motor/generate_battery_trays_dual_motor.py --plate-geom out/dual_motor/chassis_plate_dual_motor_study_geometry.json --assembly out/dual_motor/dual_motor_study_assembly.step --out out/dual_motor"
-requires = ["dual-motor-study"]
+cmd = "uv run python scripts/dual_motor/generate_battery_trays_dual_motor.py --root out/dual_motor"
+requires = ["dual-motor"]
 success = "checks: passed"
 summary = ["valid", "interference", "clearance", "battery:", "checks:"]
-inputs = ["cad/studies/dual_motor/battery_tray_dual_motor_parameters.json", "cad/studies/dual_motor/generate_dual_motor_study.py"]
+inputs = ["cad/dual_motor/battery_tray/battery_tray_dual_motor_parameters.json"]
 timeout = 900
 
 [targets.dual-motor-battery-trays.publish]
-"out/dual_motor/battery_tray_dual_motor_left.*" = "cad/studies/dual_motor/"
-"out/dual_motor/battery_tray_dual_motor_right.*" = "cad/studies/dual_motor/"
+"out/dual_motor/battery_tray/battery_tray_dual_motor_left.*" = "cad/dual_motor/battery_tray/"
+"out/dual_motor/battery_tray/battery_tray_dual_motor_right.*" = "cad/dual_motor/battery_tray/"
 
-# Front splitter of the dual motor setup (carbon 3.0 mm, as the chassis plate): geometry from
-# scripts/cad/generate_front_splitter.py with front_splitter_dual_motor_parameters.json. The study builds the same parts
-# into its assembly. Fails on an overlap or if the splitter plate is not flush with the chassis plate.
+# Front splitter (carbon 3.0 mm, as the chassis plate; shape of the leanbuild splitter): geometry from
+# scripts/cad/generate_front_splitter.py with the parameters in cad/dual_motor/front_splitter. generate_dual_motor.py
+# builds the same parts into the assembly. Fails on an overlap, if the splitter plate is not flush with the chassis plate
+# or does not cover the edge of the body.
 [targets.dual-motor-front-splitter]
-cmd = "uv run python cad/studies/dual_motor/generate_front_splitter_dual_motor.py --plate-geom out/dual_motor/chassis_plate_dual_motor_study_geometry.json --assembly out/dual_motor/dual_motor_study_assembly.step --out out/dual_motor"
-requires = ["dual-motor-study"]
+cmd = "uv run python scripts/dual_motor/generate_front_splitter_dual_motor.py --root out/dual_motor"
+requires = ["dual-motor"]
 success = "checks: passed"
-summary = ["valid", "interference", "bottom faces", "checks:"]
-inputs = ["cad/studies/dual_motor/front_splitter_dual_motor_parameters.json"]
+summary = ["valid", "interference", "bottom faces", "edge of the body", "checks:"]
+inputs = ["cad/dual_motor/front_splitter/front_splitter_dual_motor_parameters.json"]
 timeout = 900
 
 [targets.dual-motor-front-splitter.publish]
-"out/dual_motor/front_splitter_dual_motor_plate*" = "cad/studies/dual_motor/"
-"out/dual_motor/front_splitter_dual_motor_mounting_plate*" = "cad/studies/dual_motor/"
+"out/dual_motor/front_splitter/front_splitter_dual_motor_plate*" = "cad/dual_motor/front_splitter/"
+"out/dual_motor/front_splitter/front_splitter_dual_motor_mounting_plate*" = "cad/dual_motor/front_splitter/"
 
-# Electronics layout (picture only) on the assembly of the study in out/dual_motor/, with the batteries in the trays.
+# Electronics layout (simple bodies) on the assembly in out/dual_motor, with the batteries in the trays; wiring diagram.
 # The run fails if a new part overlaps with a part of the assembly.
-# State 2026-12-15: it fails, the 2 ESCs overlap with the centre shaft support (readme.md, "Status").
+# State 2026-12-15: it fails, the 2 ESCs overlap with the centre shaft support (new design open).
 [targets.dual-motor-electronics]
-cmd = "uv run python cad/studies/dual_motor/generate_dual_motor_electronics.py --assembly out/dual_motor/dual_motor_study_assembly.step --plate-geom out/dual_motor/chassis_plate_dual_motor_study_geometry.json --out out/dual_motor/dual_motor_study_electronics.png"
-requires = ["dual-motor-study", "dual-motor-battery-trays"]
+cmd = "uv run python scripts/dual_motor/generate_dual_motor_electronics.py --root out/dual_motor"
+requires = ["dual-motor", "dual-motor-battery-trays"]
 success = "interference check of the \\d+ new parts: largest 0\\.0000 mm3"
 summary = ["read \\d+ parts", "interference", "clearance", "wrote"]
-inputs = ["cad/studies/dual_motor/generate_dual_motor_study.py", "cad/studies/dual_motor/battery_tray_dual_motor_parameters.json"]
+inputs = ["cad/dual_motor/battery_tray/battery_tray_dual_motor_parameters.json"]
 timeout = 900
 
 [targets.dual-motor-electronics.publish]
-"out/dual_motor/dual_motor_study_electronics.png" = "cad/studies/dual_motor/"
+"out/dual_motor/electronics/*" = "cad/dual_motor/electronics/"
 
-# Technical drawings of the 2 parts of the study, from the published STEP files. They rewrite committed files in
-# place, so they run only when asked: after `tkit publish dual-motor-study`, `tkit run dual-motor-drawings`.
+# Technical drawings of the dual motor mount and the chassis plate, from the published STEP files. They rewrite
+# committed files in place, so they run only when asked: after `tkit publish dual-motor`, `tkit run dual-motor-drawings`.
 [targets.dual-motor-drawings]
 cmd = "uv run python scripts/cad/generate_technical_drawings.py"
 manual = true
 success = "chassis_plate_dual_motor: scale"
 summary = ["scale \\S+, \\d+ holes"]
-inputs = ["cad/studies/dual_motor/dual_motor_mount_study.step", "cad/studies/dual_motor/chassis_plate_dual_motor_study.step",
-          "cad/studies/dual_motor/chassis_plate_dual_motor_study_geometry.json"]
+inputs = ["cad/dual_motor/motor_mount/dual_motor_mount.step", "cad/dual_motor/chassis_plate/chassis_plate_dual_motor.step",
+          "cad/dual_motor/chassis_plate/chassis_plate_dual_motor_geometry.json"]
 timeout = 600
 
-# Cycles renders (style of the speedrun and leanbuild renders) from the published files; they rewrite renders/ in
-# place, so they run only when asked: after publishing the study, the trays and the front splitter. Approx. 15 min.
+# Cycles renders (style of the speedrun and leanbuild renders) from the published files in cad/dual_motor; they
+# rewrite renders/ in place, so they run only when asked: after publishing. Approx. 15 min.
 [targets.renders]
-cmd = "uv run --with bpy python cad/studies/dual_motor/render_dual_motor.py"
+cmd = "uv run --with bpy python scripts/dual_motor/render_dual_motor.py"
 manual = true
 success = "Wrote renders/7_electronics.png"
 summary = ["Wrote"]
-inputs = ["cad/studies/dual_motor/dual_motor_study_assembly.step", "cad/studies/dual_motor/battery_tray_dual_motor_left.step",
-          "cad/studies/dual_motor/front_splitter_dual_motor_plate.step", "scripts/cad/render_speedrun_assembly.py"]
+inputs = ["cad/dual_motor/assembly/dual_motor_assembly.step", "cad/dual_motor/battery_tray/battery_tray_dual_motor_left.step",
+          "cad/dual_motor/front_splitter/front_splitter_dual_motor_plate.step", "scripts/cad/render_speedrun_assembly.py"]
 timeout = 3600
 
 # ---------------------------------------------------------------- bulkheads (CLAUDE.md, "CAD rules")
-# The generators of the speedrun bulkheads (copies, used as libraries by the study) with the functional check against
+# The generators of the speedrun bulkheads (copies, used as libraries by the dual motor scripts) with the functional check against
 # the verified inside: a bulkhead change is not committed if it fails. The part files of the bulkheads are in the
 # speedrun repository, so the outputs stay in out/bulkhead/ (no publish).
 [targets.bulkhead-lower]
