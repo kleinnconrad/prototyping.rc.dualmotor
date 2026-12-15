@@ -63,6 +63,7 @@ uv run --with bpy python scripts/dual_motor/render_dual_motor.py
 
 * With tkit (`.claude/tkit.toml`): the targets `dual-motor`, `dual-motor-battery-trays`, `dual-motor-front-splitter`, `dual-motor-shaft-support` and `dual-motor-electronics` build into `out/dual_motor`, `tkit publish` copies the changed files into `cad/dual_motor`; `dual-motor-drawings` and `renders` run only when named.
 * The base files (assembly of the speedrun chassis, parameters of the drive line and the bulkheads, geometry data of the speedrun chassis plate, scripts in `scripts/cad`) are copies from [prototyping.rc.speedrun](https://github.com/kleinnconrad/prototyping.rc.speedrun) (commit `d739045`, drive line parameters `ffdd98d`); they are not updated automatically.
+* Dependabot (`.github/dependabot.yml`) checks the Python packages (`pyproject.toml`, `uv.lock`) once a week and opens one pull request with all available updates.
 
 ## Copyright
 * Copyright (c) 2026 Conrad Kleinn. All rights reserved.
