@@ -6,10 +6,12 @@
   bearing seat and cap unchanged. Threads M3 from below on H09, H10 and a new hole H37 (H09 mirrored). Aluminium 7075.
 * Chassis plate: speedrun chassis plate (wide) with the longer motor window, plus the mirrored motor window on the
   left side (-x) and the new hole H37. The holes H12 and H15 lie in the new window; the holes H11 and H14 keep a thin
-  wall only and their countersinks open into the window: these 4 holes are closed. Carbon plate 3.0 mm (owner,
+  wall only and their countersinks open into the window: these 4 holes are closed. The holes H13, H16 and H20 are not
+  used in the dual motor setup and are closed as well (owner, 2026-12-15). Carbon plate 3.0 mm (owner,
   2026-12-15; the speedrun plate is aluminium 6082, 2.0 mm): the top face stays at z = 2.0, the bottom face lies at
   z = -1.0, so all parts on the plate keep their positions. Holes H38 to H45 for the 2 battery trays on the outer
-  parts of the plate (generate_battery_trays_dual_motor.py).
+  parts of the plate (generate_battery_trays_dual_motor.py), holes H46 and H47 for the centre shaft support between
+  the motors (generate_shaft_support_dual_motor.py).
 * 2 motors 3660 (simple bodies: can 36 x 60 mm, shaft 5 mm) with pinions 48T 48DP (simplified tooth profile as the
   spur gear) on the spur gear 72T: standard centre distance plus a backlash of 0.15 mm, motor axes on the height of
   the pinion axis.
@@ -65,7 +67,8 @@ PINION_HUB = (14.0, 1.8)                # hub of the pinion with the set screw: 
 BACKLASH = 0.15                         # centre distance above the standard value (the simplified teeth are clear)
 MOTOR_D, MOTOR_L, MOTOR_SHAFT = 36.0, 60.0, 5.0       # 3660 motor (spec_brushless_combo.yaml)
 NEW_HOLE = {"id": "H37", "x": -45.333, "y": 62.475}   # H09 mirrored
-CLOSED_HOLES = ("H11", "H12", "H14", "H15")
+CLOSED_HOLES = ("H11", "H12", "H14", "H15")       # in or beside the new motor window
+UNUSED_HOLES = ("H13", "H16", "H20")               # not used in the dual motor setup: closed (owner, 2026-12-15)
 # holes of the 2 battery trays on the outer parts (battery_tray_dual_motor_parameters.json): left tray H38 to H41,
 # right tray H42 to H45 (mirrored); under the end stops of the trays
 # Owner (2026-12-15): the trays as far toward End A as possible without touching the steering. The slanted front edge
@@ -75,7 +78,12 @@ TRAY_HOLES_X, TRAY_HOLES_Y = (72.1, 88.1), (101.9, 205.7)
 BATTERY_HOLES = [{"id": f"H{38 + 4 * k + j}", "x": sx * xh, "y": yh}
                  for k, sx in enumerate((-1, 1))
                  for j, (yh, xh) in enumerate((y, x) for y in TRAY_HOLES_Y for x in TRAY_HOLES_X)]
-NEW_IDS = {"H37"} | {h["id"] for h in BATTERY_HOLES}
+# holes of the centre shaft support (shaft_support_dual_motor_parameters.json, mount_holes). Owner (2026-12-15): bores
+# at the position of the support. On the line of the closed holes H13 and H16 (x = -4.5), 8.0 mm in front of and behind
+# the bearing (bearing_y = 125.9): the bearing lies in the middle between the holes, as on the speedrun support, and the
+# screws are close to the upright (bar 24.0 mm long).
+SUPPORT_HOLES = [{"id": "H46", "x": -4.5, "y": 117.9}, {"id": "H47", "x": -4.5, "y": 133.9}]
+NEW_IDS = {"H37"} | {h["id"] for h in BATTERY_HOLES + SUPPORT_HOLES}
 DENSITY = {"6082": 2.70, "7075": 2.81, "carbon": 1.6}       # chassis plate: carbon (owner, 2026-12-15)
 # chassis plate: carbon plate 3.0 mm (owner, 2026-12-15). Its top face stays where the top face of the speedrun
 # plate (2.0 mm) is, so all parts on the plate keep their positions; the bottom face lies 1.0 mm lower (z = -1.0).
@@ -154,12 +162,13 @@ def dual_plate_geometry():
         g0 = json.load(f)
     g = json.loads(json.dumps(g0))
     g["basis"] = ("dual motor setup: " + g0["basis"] + "; second motor window on the left side (mirrored), new hole H37 (H09 "
-                  "mirrored), holes H11, H12, H14, H15 closed; holes H38 to H45 of the 2 battery trays on the outer parts; carbon "
+                  "mirrored), holes H11, H12, H14, H15 closed (motor window), holes H13, H16, H20 closed (not used); holes H38 to H45 of the 2 battery trays on the outer parts; holes H46 "
+                  "and H47 of the centre shaft support; carbon "
                   "plate 3.0 mm, bottom face 1.0 mm below the bottom face of the speedrun plate")
     g["cutouts"]["window_left"] = mirrored_contour(g0["cutouts"]["window"])
     g["thickness"] = PLATE_THICKNESS
-    g["holes"] = ([h for h in g0["holes"] if h["id"] not in CLOSED_HOLES] + [dict(NEW_HOLE)]
-                  + [dict(h) for h in BATTERY_HOLES])
+    g["holes"] = ([h for h in g0["holes"] if h["id"] not in CLOSED_HOLES + UNUSED_HOLES] + [dict(NEW_HOLE)]
+                  + [dict(h) for h in BATTERY_HOLES + SUPPORT_HOLES])
     return g, g0
 
 
@@ -387,7 +396,7 @@ def drawing(path, r):
                        ec="#1d2025", lw=0.6, alpha=0.45, zorder=1))
     ax.text(bb.xmax + 1.5, m0 - 1.0, "dual motor\nmount", ha="left", va="top", fontsize=7)
     ids = {h["id"] for h in geom["holes"]}
-    for h in g0["holes"] + [dict(NEW_HOLE)] + [dict(q) for q in BATTERY_HOLES]:
+    for h in g0["holes"] + [dict(NEW_HOLE)] + [dict(q) for q in BATTERY_HOLES + SUPPORT_HOLES]:
         if h["y"] > 236:
             continue
         x, y = h["x"], h["y"]
@@ -548,8 +557,9 @@ def build_and_check(out):
         f"* Chassis plate (carbon 3.0 mm): left motor window = right window mirrored (x = {wx0:.2f} to {wx1:.2f} mm, y = "
         f"{wy0:.2f} to {wy1:.2f} mm). {closed.replace(', ', ' and ')} lie in the window; {thin} keep walls of "
         f"{' and '.join(f'{w:.2f}' for w in walls.values())} mm and their countersinks open into the window: these {len(CLOSED_HOLES)} holes "
-        f"are closed. New holes H38 to H45 for the 2 battery trays on the outer parts (x = +-{TRAY_HOLES_X[0]:g} and "
-        f"+-{TRAY_HOLES_X[1]:g} mm, y = {TRAY_HOLES_Y[0]:g} and {TRAY_HOLES_Y[1]:g} mm).",
+        f"are closed. {', '.join(UNUSED_HOLES[:-1])} and {UNUSED_HOLES[-1]} are not used and closed. New holes H38 to H45 for the 2 battery trays on the outer parts (x = +-{TRAY_HOLES_X[0]:g} and "
+        f"+-{TRAY_HOLES_X[1]:g} mm, y = {TRAY_HOLES_Y[0]:g} and {TRAY_HOLES_Y[1]:g} mm), H46 and H47 for the centre "
+        f"shaft support (x = {SUPPORT_HOLES[0]['x']:g} mm, y = {SUPPORT_HOLES[0]['y']:g} and {SUPPORT_HOLES[1]['y']:g} mm).",
         "Checks",
         f"* No overlap of the new or changed parts (plate, mount, 2 motors, 2 shafts, 2 pinions, front splitter, centre "
         f"shaft support) with the "

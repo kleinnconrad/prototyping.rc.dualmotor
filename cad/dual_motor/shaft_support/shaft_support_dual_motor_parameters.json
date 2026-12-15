@@ -2,7 +2,7 @@
   "part": "Centre shaft support of the dual motor setup: bridge with one ball bearing on the centre driveshaft between the 2 motors. Own part of the dual motor setup, derived from the speedrun centre shaft support (repository prototyping.rc.speedrun, verified in the car): the same bearing seat, upright, bar and split sleeve, generated with its script (scripts/cad/generate_shaft_support.py). MJF 3D print in nylon PA12.",
   "units": "mm",
   "coordinate_system": "Chassis plate coordinates (assembly): x across the car (+x right side seen toward End A), y along the car (End B at y = 0, End A front), z = 0 bottom face of the speedrun chassis plate (the carbon plate of the dual motor setup lies at z = -1.0 to 2.0).",
-  "design": "The speedrun support at mid-span overlaps with the 2 ESCs of the dual motor setup (crosswise behind the motors, x = +-9.5 to +-62.3, y = 129.4 to 169.2): between the ESCs there are only 19 mm across the car, the upright needs 22 mm (bearing 10 x 15 x 4 in an O-ring, wall 3.4). In front of the ESCs the fixed post of the servo mount and the servo take the space beside the shaft. The support therefore stands between the 2 motors (27.8 mm apart): the upright directly behind the ESCs (bearing_y), the bar below the shaft between the ESCs, fixed with 2 countersunk screws M3x12 from below through H13 and H16 (free holes of the chassis plate). Bearing seat, upright, bar profile and split sleeve as on the speedrun support.",
+  "design": "The speedrun support at mid-span overlaps with the 2 ESCs of the dual motor setup (crosswise behind the motors, x = +-9.5 to +-62.3, y = 129.4 to 169.2): between the ESCs there are only 19 mm across the car, the upright needs 22 mm (bearing 10 x 15 x 4 in an O-ring, wall 3.4). In front of the ESCs the fixed post of the servo mount and the servo take the space beside the shaft. The support therefore stands between the 2 motors (27.8 mm apart): the upright directly behind the ESCs (bearing_y), the bar below the shaft between the ends of the motors and the ESCs, fixed with 2 countersunk screws M3x10 from below through the holes H46 and H47 of the chassis plate, 8.0 in front of and behind the bearing (owner, 2026-12-15: bores at the position of the support; before: the holes H13 and H16, 24.5 in front of and 16.9 behind the bearing, bar 49.4 long; H13 and H16 are closed now). As on the speedrun support, the bearing lies in the middle between the 2 holes; the bar is 24.0 long. Bearing seat, upright, bar profile and split sleeve as on the speedrun support.",
   "source_codes": {
     "owner": "Answer of the owner",
     "plate": "Hole pattern of the speedrun chassis plate (chassis_plate_speedrun_wide_motor10_geometry.json)",
@@ -15,11 +15,11 @@
   "parameters": {
     "mount_holes": {
       "value": [
-        "H13",
-        "H16"
+        "H46",
+        "H47"
       ],
-      "source": "plate",
-      "note": "Holes of the chassis plate under the ends of the bar: H13 (-4.512, 101.394) between the motors and H16 (-4.459, 142.827) between the ESCs; both are free in the dual motor setup. Countersunk on the bottom face."
+      "source": "owner",
+      "note": "Holes of the chassis plate under the bar, on the line of the closed holes H13 and H16: H46 (-4.5, 117.9) between the ends of the motors and H47 (-4.5, 133.9) between the ESCs, 8.0 in front of and behind the bearing (new holes of the chassis plate, generate_dual_motor.py). Countersunk on the bottom face."
     },
     "bearing_name": {
       "value": "6700ZZ",
@@ -69,10 +69,10 @@
     "insertion_clearance": {
       "value": [
         0.4,
-        8.0
+        9.5
       ],
       "source": "design",
-      "note": "The bearing is pushed into the upright along the bore axis. Its path is kept free on both sides of the upright: a trough in the top face of the bar with the radius of the bore plus the first value, over the second value from each face of the upright."
+      "note": "The bearing is pushed into the upright along the bore axis. Its path is kept free on both sides of the upright: a trough in the top face of the bar with the radius of the bore plus the first value, over the second value from each face of the upright. The bar ends 9.0 from the faces of the upright: the trough runs out through the ends of the bar (no thin lip at the ends; speedrun support: 8.0)."
     },
     "housing": {
       "value": [
@@ -98,23 +98,23 @@
         4.0
       ],
       "source": "design",
-      "note": "Bar on the chassis plate between the two holes, below the shaft (as the speedrun support): left face, right face (1.0 and 5.5 clearance to the ESCs at x = -9.5 and 9.5), height above the chassis plate (2.2 below the shaft), length beyond the hole centres."
+      "note": "Bar on the chassis plate between the two holes, below the shaft (as the speedrun support): left face, right face (1.0 and 5.5 clearance to the ESCs at x = -9.5 and 9.5), height above the chassis plate (top face 2.2 below the shaft; below the shaft the trough of the bearing path, 4.6 from the shaft), length beyond the hole centres."
     },
     "screw_hole": {
       "value": [
         2.5,
-        11.0
+        8.5
       ],
       "source": "design",
-      "note": "Blind holes from below for the countersunk screws M3x12: tap drill diameter and depth (tapped M3 to a depth of 10.0, the length of the screw above the chassis plate). 1.0 of material above the holes."
+      "note": "Blind holes from below for the countersunk screws M3x10: tap drill diameter and depth (tapped M3 to a depth of 7.5, 0.5 more than the length of the screw above the chassis plate). The holes lie below the trough of the bearing path (insertion_clearance): 1.4 of material between the end of the hole and the trough (check of generate_shaft_support_dual_motor.py)."
     },
     "screw": {
       "value": [
         3.0,
-        12.0
+        10.0
       ],
       "source": "standard",
-      "note": "Countersunk screws M3x12: thread and length. 3.0 in the carbon chassis plate, 9.0 in the support."
+      "note": "Countersunk screws M3x10: thread and length. 3.0 in the carbon chassis plate, 7.0 in the support (M3x12 would need a blind hole deeper than the material below the trough)."
     },
     "screw_clearance": {
       "value": 3.4,
@@ -194,7 +194,7 @@
     "bearing_y": {
       "value": 125.9,
       "source": "derived",
-      "note": "Bearing axis along the car (middle of the upright; on the speedrun support: the middle between the 2 holes). As close to mid-span of the shaft (y = 162.47) as the ESCs allow: the upright (6.0 long) ends 0.5 before the ESCs (y = 129.4). 0.28 of the span from the rear pin (speedrun support: 0.50). Set by generate_shaft_support_dual_motor.py."
+      "note": "Bearing axis along the car (middle of the upright and middle between the holes H46 and H47, as on the speedrun support). As close to mid-span of the shaft (y = 162.47) as the ESCs allow: the upright (6.0 long) ends 0.5 before the ESCs (y = 129.4). 0.28 of the span from the rear pin (speedrun support: 0.50). Set by generate_shaft_support_dual_motor.py."
     }
   }
 }

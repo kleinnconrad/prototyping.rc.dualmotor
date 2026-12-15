@@ -21,9 +21,9 @@ Dual motor variant of the 1:10 onroad speedrun chassis of the repository [protot
 
 * **Drive:** 2 motors 3660 on one spur gear; both motors turn in the same direction. Spur gear and pinions are not fixed yet (owner); the layout assumes the spur gear 72T with 2 pinions 48T (48DP, ratio 1.50), motor axes at x = ±31.90 mm. The mount allows motor axes from 24.60 to 33.85 mm from the pinion axis, the centre shaft support from 29.50 mm.
 * **Dual motor mount:** the verified motor mount of the speedrun chassis with the tall part mirrored to the left side, aluminium 7075.
-* **Chassis plate:** carbon 3.0 mm, the speedrun chassis plate (wide) with a second motor window on the left side and the holes of the battery trays. Its top face lies at the height of the top face of the speedrun plate, so all other parts keep their positions.
+* **Chassis plate:** carbon 3.0 mm, the speedrun chassis plate (wide) with a second motor window on the left side and the holes of the battery trays and of the centre shaft support. Its top face lies at the height of the top face of the speedrun plate, so all other parts keep their positions.
 * **Batteries:** one shorty pack (2S or 3S, up to 96 x 47 x 25 mm) on its narrow side in a tray on each outer part, as far toward the front as the chassis plate allows; the steering and the front tyres stay clear. The ESCs lie crosswise behind the motors.
-* **Centre shaft support:** the speedrun support (bearing 10 x 15 x 4 mm in an O-ring) between the motors, directly behind the ESCs, screwed through H13 and H16. The ESCs take the space at mid-span, so the bearing sits at 0.28 of the shaft length. Critical speed of the shaft approx. 33,500 rpm, 1.26 times the shaft speed at 130 km/h (speedrun support at mid-span: 37,400 rpm).
+* **Centre shaft support:** the speedrun support (bearing 10 x 15 x 4 mm in an O-ring) between the motors, directly behind the ESCs, screwed through the new holes H46 and H47 of the chassis plate, 8.0 mm in front of and behind the bearing. The ESCs take the space at mid-span, so the bearing sits at 0.28 of the shaft length. Critical speed of the shaft approx. 33,500 rpm, 1.26 times the shaft speed at 130 km/h (speedrun support at mid-span: 37,400 rpm).
 * **Front splitter:** shape of the splitter of the repository [prototyping.rc.leanbuild](https://github.com/kleinnconrad/prototyping.rc.leanbuild) (straight sides, the outer front corners cut off at an angle), carbon 3.0 mm, flush with the chassis plate.
 * **Checks:** the new parts and the bodies of the electronics layout do not overlap with the parts of the assembly.
 * Details, check results, electronics layout and technical drawings: [dual motor setup](cad/dual_motor/readme.md). More views: [renders](renders).
@@ -43,7 +43,7 @@ Dual motor variant of the 1:10 onroad speedrun chassis of the repository [protot
 ## Open points
 * **Gearing:** spur gear and pinions are to be planned (owner). The centre shaft support needs motor axes of at least 29.50 mm from the pinion axis (spur gear plus pinion at least 112 teeth 48DP); the mount allows 24.60 to 33.85 mm (93 to 127 teeth).
 * **Critical speed of the centre driveshaft:** with the bearing between the motors approx. 33,500 rpm (beam model, support stiffness 85 N/mm, estimate). The shaft reaches it at approx. 164 km/h; with the speedrun support at mid-span at approx. 183 km/h.
-* **Chassis plate 3.0 mm:** 1.0 mm less ground clearance than with the speedrun plate at the same ride height; the screws from below are 1.0 mm longer (battery trays M3x8, front splitter M3x10, centre shaft support M3x12 with 9.0 mm of thread).
+* **Chassis plate 3.0 mm:** 1.0 mm less ground clearance than with the speedrun plate at the same ride height; the screws from below are 1.0 mm longer (battery trays M3x8, front splitter M3x10, centre shaft support M3x10 with 7.0 mm of thread).
 * **Checks:** the assembly is the one of the speedrun chassis, with its own bulkheads, wishbones and running gear instead of the Carten stock parts.
 * **Drive:** 2 sensorless motors on one spur gear (synchronisation of the ESCs); the torque on the spur gear and the drive line doubles.
 

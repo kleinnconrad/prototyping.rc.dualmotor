@@ -7,14 +7,17 @@ cad/dual_motor/shaft_support/shaft_support_dual_motor_parameters.json.
 
 * The speedrun support at mid-span overlaps with the ESCs of the dual motor setup (crosswise behind the motors, only
   19 mm apart). The support stands between the 2 motors (27.8 mm apart): the upright directly behind the ESCs
-  (parameter bearing_y; the speedrun script places the bearing in the middle between the 2 holes), the bar below the
-  shaft between the ESCs, fixed with 2 countersunk screws M3x12 from below through H13 and H16.
+  (parameter bearing_y), the bar below the shaft between the ends of the motors and the ESCs, fixed with 2
+  countersunk screws M3x10 from below
+  through the holes H46 and H47 of the chassis plate, 8.0 mm in front of and behind the bearing (the speedrun script
+  places the bearing in the middle between the 2 holes). The blind holes lie below the trough of the bearing path.
 * The bearing is 0.28 of the span away from the rear pin instead of at mid-span: the critical speed of the shaft is
   calculated with the beam model of the speedrun script.
 
 Checks: no overlap of the support, the bearing and the sleeve with the parts of the assembly and with the bodies of
 the electronics layout (ESCs); clearances to the motors, the ESCs, the cup joint, the top brace and the shaft; wall of
-the ring, thread of the screws; critical speed for the support stiffnesses of the parameters.
+the ring, thread of the screws, material between the blind holes and the trough; critical speed for the support
+stiffnesses of the parameters.
 
 Usage (from the root directory of the repository, after generate_dual_motor.py and generate_battery_trays_dual_motor.py):
     python scripts/dual_motor/generate_shaft_support_dual_motor.py [--root <folder>] [--no-check]
@@ -41,7 +44,7 @@ import generate_battery_tray as BT  # noqa: E402
 from generate_bulkhead_lower import load_params  # noqa: E402
 import paths as PA  # noqa: E402
 
-PLATE_THICKNESS = 3.0          # carbon chassis plate of the dual motor setup: the screws M3x12 reach 9.0 into the support
+PLATE_THICKNESS = 3.0          # carbon chassis plate of the dual motor setup: the screws M3x10 reach 7.0 into the support
 MOTOR_GAP = 0.5               # clearance of the motors to the upright (smallest motor axis, see check)
 SERIES_STIFFNESS = 85.0        # N/mm: support in series with its O-ring seat (speedrun support, estimate of the speedrun repository)
 OWN = ("centre shaft support", "bearing of the centre shaft support", "split sleeve of the centre shaft support")
@@ -121,6 +124,20 @@ def check(own, p, assembly, plate_geom):
           f"the ring {ring:.2f} mm; thread M3 in the support {thread:.1f} mm")
     if ring < SS.MIN_RING or thread < SS.MIN_THREAD:
         errors.append("wall of the ring or thread too short")
+    # blind holes below the trough of the bearing path: material between the end of the hole and the trough
+    hd, depth = p["screw_hole"]
+    rt = od / 2 + p["bore_clearance"] + p["insertion_clearance"][0]
+    il, hl = p["insertion_clearance"][1], p["housing"][0]
+    troughs = ((g["yc"] - hl / 2 - il, g["yc"] - hl / 2), (g["yc"] + hl / 2, g["yc"] + hl / 2 + il))
+    for (hx, hy), name in zip(g["hs"], p["mount_holes"]):
+        under = any(ya < hy + hd / 2 and hy - hd / 2 < yb for ya, yb in troughs)
+        xe = max(0.0, abs(hx) - hd / 2)                                      # edge of the hole nearest to the shaft axis
+        top = g["za"] - math.sqrt(rt ** 2 - xe ** 2) if under and xe < rt else g["zb"]
+        rest = top - (g["z0"] + depth)
+        print(f"  {name} (x = {hx:.2f}, y = {hy:.2f} mm, {hy - g['yc']:+.2f} mm from the bearing): blind hole "
+              f"{hd:g} x {depth:g}, {rest:.2f} mm of material to {'the trough' if under else 'the top face of the bar'}")
+        if rest < SS.MIN_WALL:
+            errors.append(f"material above the hole {name} {rest:.2f} mm")
     # the upright overlaps the ends of the motors along the car: it limits the centre distance of spur gear and pinion
     x_min = p["housing"][1] + MOTOR_GAP + E.MOTOR_R
     teeth = math.ceil(x_min * 2 * 48 / 25.4)
