@@ -8,7 +8,8 @@ The study is not part of the build: the parts of the speedrun chassis and the as
   cap unchanged. Threads M3 from below on H09, H10 and a new hole H37 (H09 mirrored).
 * Study chassis plate: speedrun chassis plate (wide) with the longer motor window, plus the mirrored motor window
   on the left side (-x) and the new hole H37. The holes H12 and H15 lie in the new window; the holes H11 and H14
-  keep a thin wall only and their countersinks open into the window: these 4 holes are closed.
+  keep a thin wall only and their countersinks open into the window: these 4 holes are closed. New holes H38 to H45
+  for the 2 battery trays on the outer parts of the plate (generate_battery_trays_dual_motor.py).
 * 2 motors 3660 (simple bodies: can 36 x 60 mm, shaft 5 mm) with pinions 48T 48DP (simplified tooth profile as the
   spur gear) on the spur gear 72T: standard centre distance plus a backlash of 0.15 mm, motor axes on the height of
   the pinion axis.
@@ -60,6 +61,12 @@ BACKLASH = 0.15                         # centre distance above the standard val
 MOTOR_D, MOTOR_L, MOTOR_SHAFT = 36.0, 60.0, 5.0       # 3660 motor (spec_brushless_combo.yaml)
 NEW_HOLE = {"id": "H37", "x": -45.333, "y": 62.475}   # H09 mirrored
 CLOSED_HOLES = ("H11", "H12", "H14", "H15")
+# holes of the 2 battery trays on the outer parts (battery_tray_dual_motor_parameters.json): left tray H38 to H41,
+# right tray H42 to H45 (mirrored); under the end stops of the trays
+BATTERY_HOLES = [{"id": f"H{38 + 4 * k + j}", "x": sx * xh, "y": yh}
+                 for k, sx in enumerate((-1, 1)) for j, (xh, yh) in enumerate(((71.5, 91.1), (87.5, 91.1), (71.5, 194.9),
+                                                                              (87.5, 194.9)))]
+NEW_IDS = {"H37"} | {h["id"] for h in BATTERY_HOLES}
 DENSITY = {"6082": 2.70, "7075": 2.81}
 COLOURS = {"dualmount": P.rgb("study"), "motor": P.rgb("motor"), "motorshaft": (0.75, 0.76, 0.78),   # palette.py
            "pinion": P.rgb("gear")}
@@ -129,15 +136,16 @@ def mirrored_contour(contour):
 
 
 def study_plate_geometry():
-    """Geometry data of the chassis plate with the longer motor window, the mirrored window, H37 and without the
-    closed holes. Returns (study geometry, original geometry)."""
+    """Geometry data of the chassis plate with the longer motor window, the mirrored window, H37, the holes of the
+    battery trays and without the closed holes. Returns (study geometry, original geometry)."""
     with open(PLATE_GEOM, encoding="utf-8") as f:
         g0 = json.load(f)
     g = json.loads(json.dumps(g0))
     g["basis"] = ("study: " + g0["basis"] + "; second motor window on the left side (mirrored), new hole H37 (H09 "
-                  "mirrored), holes H11, H12, H14, H15 closed")
+                  "mirrored), holes H11, H12, H14, H15 closed; holes H38 to H45 of the 2 battery trays on the outer parts")
     g["cutouts"]["window_left"] = mirrored_contour(g0["cutouts"]["window"])
-    g["holes"] = [h for h in g0["holes"] if h["id"] not in CLOSED_HOLES] + [dict(NEW_HOLE)]
+    g["holes"] = ([h for h in g0["holes"] if h["id"] not in CLOSED_HOLES] + [dict(NEW_HOLE)]
+                  + [dict(h) for h in BATTERY_HOLES])
     return g, g0
 
 
@@ -407,7 +415,7 @@ def drawing(path, r):
                        ec="#1d2025", lw=0.6, alpha=0.45, zorder=1))
     ax.text(bb.xmax + 1.5, m0 - 1.0, "dual motor\nmount", ha="left", va="top", fontsize=7)
     ids = {h["id"] for h in geom["holes"]}
-    for h in g0["holes"] + [dict(NEW_HOLE)]:
+    for h in g0["holes"] + [dict(NEW_HOLE)] + [dict(q) for q in BATTERY_HOLES]:
         if h["y"] > 236:
             continue
         x, y = h["x"], h["y"]
@@ -418,10 +426,13 @@ def drawing(path, r):
             ax.text(x - 3.0 if left else x + 3.0, y, h["id"] + "\nclosed", ha="right" if left else "left", va="center",
                     fontsize=7, color="#c0392b", zorder=5)
             continue
-        new = h["id"] == NEW_HOLE["id"]
+        new = h["id"] in NEW_IDS
         ax.add_patch(Circle((x, y), geom["hole_d"] / 2, fc="white", ec="#1e8449" if new else "#1d2025",
                             lw=1.2 if new else 0.7))
         ax.add_patch(Circle((x, y), geom["csk_d"] / 2, fill=False, ec="#888", lw=0.5, ls="--"))
+        if abs(x) > 60:                                     # holes of the battery trays: label above the hole
+            ax.text(x, y + 4.2, h["id"], fontsize=6.5, ha="center", va="center", color="#1e8449", zorder=5)
+            continue
         ax.text(x + 3.6, y + (2.6 if abs(y - NEW_HOLE["y"]) < 1 else 0), h["id"] + (" (new)" if new else ""),
                 fontsize=7, va="center", color="#1e8449" if new else "#1d2025", zorder=5)
     for sx in (1, -1):
@@ -434,7 +445,7 @@ def drawing(path, r):
     ax.annotate("new motor window\n(window of the right\nside mirrored)",
                 (min(q[0] for q in wl), (min(q[1] for q in wl) + max(q[1] for q in wl)) / 2 + 20),
                 (-98, 160), fontsize=7.5, color="#c0392b", arrowprops=dict(arrowstyle="-", lw=0.6, color="#c0392b"))
-    ax.text(-98, 236, "left side: battery on the car (photo),\nholes H11 to H23", fontsize=7.5, va="top")
+    ax.text(-98, 236, "outer parts: 2 battery trays,\nholes H38 to H45 (new)", fontsize=7.5, va="top", color="#1e8449")
     ax.set_xlim(-102, 102)
     ax.set_ylim(-4, 238)
     ax.set_aspect("equal")
@@ -555,7 +566,8 @@ def build_and_check(out):
         f"* Chassis plate (study): left motor window = right window mirrored (x = {wx0:.2f} to {wx1:.2f} mm, y = "
         f"{wy0:.2f} to {wy1:.2f} mm). {closed.replace(', ', ' and ')} lie in the window; {thin} keep walls of "
         f"{' and '.join(f'{w:.2f}' for w in walls.values())} mm and their countersinks open into the window: these {len(CLOSED_HOLES)} holes "
-        f"are closed.",
+        f"are closed. New holes H38 to H45 for the 2 battery trays on the outer parts (x = +-71.5 and +-87.5 mm, y = "
+        f"91.1 and 194.9 mm).",
         "Checks",
         f"* No overlap of the new or changed parts (plate, mount, 2 motors, 2 shafts, 2 pinions) with the "
         f"{len(parts) - len(new)} other parts of the assembly (largest {worst:.4f} mm3).",
@@ -568,8 +580,8 @@ def build_and_check(out):
         f"chassis plate {vol_p * DENSITY['6082']:.0f} g in 6082 (plate with one window "
         f"{vol_p0 * DENSITY['6082']:.0f} g).",
         "Open points",
-        "* Battery: on the car the battery lies on the left side (photo); the left motor takes this place. A new "
-        "battery position is needed.",
+        "* Batteries: 2 shorty packs on edge in 2 trays on the outer parts (generate_battery_trays_dual_motor.py); "
+        "the left motor takes the place of the battery of the speedrun car.",
         "* 2 ESCs (or one ESC for 2 motors) with the same throttle signal; torque on the spur gear, the pinion shaft "
         "and the drive line doubles (not evaluated).",
         f"* The motor axes are fixed by the spur gear: x = +-{x0:.2f} to {x1:.2f} mm, so the left window cannot be "

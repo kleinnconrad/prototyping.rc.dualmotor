@@ -1,0 +1,110 @@
+{
+  "part": "Battery tray of the dual motor setup for a shorty LiPo hardcase (2S or 3S) on edge, 2 pieces: left tray, right tray = left tray mirrored. Own part of this repository, derived from the speedrun battery tray (repository prototyping.rc.speedrun). MJF 3D print in nylon PA12 (as the speedrun battery tray).",
+  "units": "mm",
+  "coordinate_system": "Chassis plate coordinates (assembly): x across the car (+x right side seen toward End A), y along the car (End B at y = 0, End A front), z = 0 bottom face of the chassis plate.",
+  "design": "One tray on each outer part of the chassis plate (dual motor study), outside the motors and the ESCs, fixed with 4 countersunk screws M3x6 from below through H38, H39, H40 and H41 (left) or H42, H43, H44 and H45 (right) into blind holes in the end stops. The battery stands on its narrow side (on edge) on the floor between 2 end stops and 2 side walls. 2 velcro straps 20 mm hold the battery from the inner to the outer side: each strap runs over the battery, down through a slot beside the battery on each side and through a channel under the floor, so it wraps battery and floor. The same design as the speedrun battery tray; the geometry is generated with its script (scripts/cad/generate_battery_tray.py).",
+  "source_codes": {
+    "owner": "Answer of the owner",
+    "speedrun": "Value of the speedrun battery tray (battery_tray_parameters.json of the repository prototyping.rc.speedrun)",
+    "plate": "Hole pattern of the chassis plate of the dual motor study (chassis_plate_dual_motor_study_geometry.json)",
+    "design": "Design choice for the function (own design, not measured)",
+    "derived": "Calculated from the parts of the assembly of the dual motor study"
+  },
+  "parameters": {
+    "mount_holes": {
+      "value": [
+        "H38",
+        "H39",
+        "H40",
+        "H41"
+      ],
+      "source": "plate",
+      "note": "Holes of the chassis plate under the end stops of the left tray: H38 (-71.5, 91.1), H39 (-87.5, 91.1), H40 (-71.5, 194.9), H41 (-87.5, 194.9). The right tray sits on the mirrored holes H42 (71.5, 91.1), H43 (87.5, 91.1), H44 (71.5, 194.9), H45 (87.5, 194.9). Countersunk screws M3x6 from below: 4.0 of thread in the tray."
+    },
+    "battery": {
+      "value": [
+        96.0,
+        25.0,
+        47.0,
+        2.0
+      ],
+      "source": "owner",
+      "note": "Shorty LiPo hardcase, 2S or 3S (owner: shorty packs), on edge: length (along the car), thickness (across the car), width (vertical, on edge), radius of the vertical edges (assumed). Largest pack for the tray: 96 x 47 x 25 mm; the study pack 3S 95.7 x 46.8 x 24.7 mm (for example Reedy Wolfpack 3S 3000 mAh) fits. Thicker packs (3S shorty approx. 37 mm) do not fit on the right side (servo mount). Leads (XT60, balancer) at the end face toward End B, above the end stop."
+    },
+    "battery_x_inner": {
+      "value": -67.0,
+      "source": "derived",
+      "note": "Inner side of the battery of the left tray (toward the middle of the car). Inner wall of the tray at -64.5: 2.2 to the ESC (crosswise behind the motor, x up to -62.3) and, on the right tray, 1.1 to the floating post of the servo mount (x up to 63.4). Outer wall at -94.5, 5.5 inside the edge of the chassis plate (-99.99)."
+    },
+    "clearance": {
+      "value": 0.5,
+      "source": "speedrun",
+      "note": "Gap between the battery and the walls and end stops on each side."
+    },
+    "floor_t": {
+      "value": 4.0,
+      "source": "speedrun",
+      "note": "Thickness of the floor on the chassis plate (1.5 above the strap channels). The battery stands 6.0 above the bottom face of the chassis plate, its top at 53.0."
+    },
+    "wall": {
+      "value": [
+        2.0,
+        15.0
+      ],
+      "source": "design",
+      "note": "Side walls along the battery: thickness, height above the floor; interrupted at the straps. Higher than on the speedrun tray (6.0), because the battery stands on edge."
+    },
+    "stop_h": {
+      "value": 8.0,
+      "source": "speedrun",
+      "note": "Height of the end stops above the floor; they hold the battery along the car and contain the blind holes. The leads at the end face of the battery stay free above them."
+    },
+    "stop_margin": {
+      "value": 4.0,
+      "source": "speedrun",
+      "note": "Material of the end stops around the holes, along the car (from the hole centre to the end of the tray)."
+    },
+    "strap": {
+      "value": [
+        20.0,
+        24.0,
+        3.0,
+        2.5,
+        50.0,
+        1.5
+      ],
+      "source": "owner, design",
+      "note": "Velcro straps 20 mm (as the speedrun battery tray): width of the strap, length of the slots and width of the channels (along the car), width of the slots (across the car, from 0.5 inside the battery outline), depth of the channels under the floor, distance between the 2 straps (symmetric to the middle of the battery; 80.0 on the speedrun tray for a battery of 138 mm), thickness of the strap (model). Slots 3.0 wide across the car (speedrun tray: 4.5), twice the thickness of the strap: with 4.5 the ears of the floor at the inner slots reach the ESCs."
+    },
+    "slot_flange": {
+      "value": 1.0,
+      "source": "design",
+      "note": "Floor material beyond the slots (ears of the floor at the straps); 1.5 on the speedrun tray. The inner ears end at x = -63.5 (left tray), 1.2 from the ESC."
+    },
+    "screw_hole": {
+      "value": [
+        2.5,
+        4.5
+      ],
+      "source": "speedrun",
+      "note": "Blind holes from below for the countersunk screws M3x6: diameter (thread M3 formed by the screw or tapped), depth from the bottom face of the tray."
+    },
+    "windows": {
+      "value": [
+        6.0,
+        4.0,
+        3.0
+      ],
+      "source": "speedrun",
+      "note": "Windows in the floor between the straps and the end stops (mass): distance to the side walls (inside), distance to the strap channels and the end stops, corner radius."
+    },
+    "edge_chamfer": {
+      "value": [
+        0.3,
+        120.0
+      ],
+      "source": "speedrun",
+      "note": "Chamfer on each sharp outer edge of the tray (owner, 2026-11-22: chamfers only, no radii, as the bellcranks, the steering bridge and the servo mount): size 0.3 x 45 deg; sharp: the faces meet at an angle of up to 120 deg. Script edge_treatment.py; the chamfers 0.8 at the tops of the strap slots stay as they are (not sharp)."
+    }
+  }
+}

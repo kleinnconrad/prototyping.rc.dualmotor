@@ -3,9 +3,9 @@
 Adds the electronics to the assembly of the dual motor study (dual_motor_study_assembly.step):
 * 2 ESCs (Hobbywing QuicRun WP 10BL120 G2, 52.8 x 39.8 x 38.2 mm, manufacturer data), one behind each motor,
   crosswise as on the car: between the end of the motor and the servo mount there are 43 mm along the car.
-* 2 batteries 3S shorty hardcase (95.7 x 46.8 x 24.7 mm, for example Reedy Wolfpack 3S 3000 mAh), one on the outer
-  side of each ESC, on edge: flat (46.8 mm wide) the battery does not fit beside the ESC within the chassis plate.
-  Each battery feeds the ESC on its side (battery leads with an XT60 connector pair).
+* 2 batteries shorty hardcase 2S or 3S (up to 96 x 47 x 25 mm), on edge in the 2 battery trays on the outer parts of
+  the chassis plate (generate_battery_trays_dual_motor.py), outside the ESC and the motor of each side. Each battery
+  feeds the ESC on its side (battery leads with an XT60 connector pair).
 * Motor wires A, B, C from each ESC to its motor.
 * Receiver (Konect RG4CHWP, 4 channels; size 36 x 24 x 14 mm assumed) on the top plate of the servo mount.
 * Signal cables of both ESCs joined in a Y junction on the top brace, to channel 2 (throttle) of the receiver; servo
@@ -17,6 +17,7 @@ dual_motor_study_electronics.png.
 
 Usage (from the root directory of the repository, after generate_dual_motor_study.py):
     python cad/studies/dual_motor/generate_dual_motor_electronics.py [--assembly <step file>] [--out <png file>]
+        [--plate-geom <json>]
 
 Requires the packages cadquery and matplotlib.
 """
@@ -33,6 +34,7 @@ sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.abspath("scripts/cad"))
 import palette as P  # noqa: E402
 from generate_dual_motor_study import mesh, read_assembly, srgb, view  # noqa: E402
+import generate_battery_trays_dual_motor as BTD  # noqa: E402
 
 ASSEMBLY = os.path.join(HERE, "dual_motor_study_assembly.step")
 OUT_PNG = os.path.join(HERE, "dual_motor_study_electronics.png")
@@ -40,8 +42,6 @@ PLATE_TOP = 2.0
 MOTOR_X, MOTOR_Z, MOTOR_R, MOTOR_END = 31.90, 19.20, 18.0, 125.48    # motors of the dual motor study
 ESC = (52.8, 39.8, 38.2)               # Hobbywing QuicRun WP 10BL120 G2: length, width, height (manufacturer)
 ESC_X0, ESC_Y0 = 9.5, 129.4            # inner end (beside the top brace) and face toward the motor
-BATTERY = (95.7, 46.8, 24.7)           # 3S shorty hardcase: length, width, height (Reedy Wolfpack 3S 3000 mAh)
-BAT_X0, BAT_Y0 = 66.0, 100.0           # inner face (battery on edge) and end with the leads (toward End B)
 XT60 = (8.0, 24.0, 15.5)               # XT60 pair, plugged: thickness (x), length (y), width (z)
 XT60_X0, XT60_Y0, XT60_Z0 = 52.5, 99.0, 22.0
 RECEIVER = (24.0, 36.0, 14.0)          # receiver (x, y, z), assumed
@@ -52,10 +52,12 @@ CH_Y = {1: 200.0, 2: 194.0}            # channel 1 steering, channel 2 throttle 
 JUNCTION = (9.0, 12.0, 4.8)            # Y junction (heat shrink) on the top brace
 JUNCTION_Y0, BRACE_TOP = 154.0, 36.6
 COLOURS = {"esc": P.rgb("esc"), "escfan": (0.22, 0.22, 0.24), "battery": P.rgb("battery"),           # palette.py
+           "tray": P.rgb("battery_tray"), "strap": P.rgb("strap"),
            "xt60": P.rgb("link"), "receiver": P.rgb("receiver"), "plug": (0.15, 0.15, 0.16),
            "junction": P.rgb("ghost"), "motorwire": P.rgb("wire"), "red": (0.85, 0.08, 0.08),
            "black": (0.08, 0.08, 0.09), "signal": P.rgb("signal"), "servocable": P.rgb("swaybar")}
-LABELS = {"esc": "ESC (2 x Hobbywing QuicRun WP 10BL120 G2)", "battery": "battery 3S shorty hardcase (2 x, on edge)",
+LABELS = {"esc": "ESC (2 x Hobbywing QuicRun WP 10BL120 G2)", "battery": "battery shorty 2S or 3S (2 x, on edge)",
+          "tray": "battery tray (2 x)", "strap": "velcro straps 20 mm",
           "xt60": "XT60 connector pair", "receiver": "receiver (4 channels) on the servo plate",
           "junction": "Y junction of the ESC signal cables", "motorwire": "motor wires A, B, C",
           "red": "battery lead +", "black": "battery lead -", "signal": "ESC signal cables, Y cable to channel 2",
@@ -85,13 +87,6 @@ def esc(sx):
     return body, fan
 
 
-def battery(sx):
-    """Battery on edge on the outer side of the ESC."""
-    lb, wb, hb = BATTERY
-    x0, x1 = span(sx, BAT_X0, BAT_X0 + hb)
-    return rbox(x0, x1, BAT_Y0, BAT_Y0 + lb, PLATE_TOP, PLATE_TOP + wb, 2.0)
-
-
 def xt60(sx):
     t, ln, w = XT60
     x0, x1 = span(sx, XT60_X0, XT60_X0 + t)
@@ -111,13 +106,17 @@ def mirror_pts(points, sx):
     return [(sx * x, y, z) for x, y, z in points]
 
 
-def electronics():
+def electronics(plate_geom=BTD.PLATE_GEOM):
     """New parts: list of (name, key, solid, names of the parts the wire may touch at its ends)."""
+    g = BTD.layout(BTD.params(plate_geom))
+    bat_y0 = g["ym"] - g["L"] / 2                          # end of the battery with the leads (toward End B)
+    trays = {n: (k, s) for n, k, s in BTD.car_parts(plate_geom)}
     parts = []
     for sx, side in ((1, "right"), (-1, "left")):
         body, fan = esc(sx)
         parts += [(f"ESC {side}", "esc", body, ()), (f"fan of the ESC {side}", "escfan", fan, (f"ESC {side}",)),
-                  (f"battery {side}", "battery", battery(sx), ()), (f"XT60 {side}", "xt60", xt60(sx), ())]
+                  (f"XT60 {side}", "xt60", xt60(sx), ())]
+        parts += [(n, k, s, ()) for n, (k, s) in trays.items() if n.endswith(side)]
         motor = f"motor 3660 {side}"
         # motor wires A, B, C: from the face of the ESC toward the motor, over the gap to the top of the motor
         for k, d in enumerate((-5.0, 0.0, 5.0)):
@@ -129,8 +128,8 @@ def electronics():
                           (f"ESC {side}", motor)))
         # battery leads: from the end of the battery to the XT60 pair, from the XT60 pair to the ESC
         xm = XT60_X0 + XT60[0] / 2
-        for colour, xb, zl, zb, ym in (("red", 70.0, 33.5, 43.0, 94.0), ("black", 75.0, 26.0, 43.0, 88.5)):
-            pts = [(xb, BAT_Y0, zb), (xb, ym + 2.5, zb), (63.0, ym, (zb + zl) / 2), (xm, ym + 1.5, zl), (xm, XT60_Y0, zl)]
+        for colour, xb, zl, zb, ym in (("red", 70.0, 33.5, 43.0, bat_y0 - 6.0), ("black", 75.0, 26.0, 43.0, bat_y0 - 11.5)):
+            pts = [(xb, bat_y0, zb), (xb, ym + 2.5, zb), (63.0, ym, (zb + zl) / 2), (xm, ym + 1.5, zl), (xm, XT60_Y0, zl)]
             parts.append((f"battery lead {colour} {side} (battery - XT60)", colour, tube(mirror_pts(pts, sx), 1.65),
                           (f"battery {side}", f"XT60 {side}")))
             pts = [(xm, XT60_Y0 + XT60[1], zl), (xm, 126.2, zl), (xm, ESC_Y0, zl)]
@@ -187,10 +186,10 @@ def callouts(ax, basis, items, lo, hi, margin=50.0, fontsize=8):
 def schematic(ax):
     """Wiring diagram of the electronics."""
     from matplotlib.patches import FancyBboxPatch
-    boxes = {"bat_l": (0.02, 0.70, "battery left\n3S shorty", COLOURS["battery"]),
+    boxes = {"bat_l": (0.02, 0.70, "battery left\nshorty 2S/3S", COLOURS["battery"]),
              "esc_l": (0.30, 0.70, "ESC left", COLOURS["esc"]),
              "mot_l": (0.58, 0.70, "motor left\n3660", P.rgb("motor")),
-             "bat_r": (0.02, 0.10, "battery right\n3S shorty", COLOURS["battery"]),
+             "bat_r": (0.02, 0.10, "battery right\nshorty 2S/3S", COLOURS["battery"]),
              "esc_r": (0.30, 0.10, "ESC right", COLOURS["esc"]),
              "mot_r": (0.58, 0.10, "motor right\n3660", P.rgb("motor")),
              "y": (0.32, 0.42, "Y junction", COLOURS["junction"]),
@@ -245,21 +244,21 @@ def picture(parts, new, out_png=OUT_PNG):
     from mesh_views import iso_basis
     allp = parts + [(n, k, s, COLOURS[k]) for n, k, s, _ in new]
     fig = plt.figure(figsize=(16, 14))
-    fig.suptitle("Study: dual motor setup with 2 ESCs, 2 batteries 3S shorty and the receiver on the servo plate "
+    fig.suptitle("Study: dual motor setup with 2 ESCs, 2 batteries shorty in 2 trays and the receiver on the servo plate "
                  "(not part of the build)", fontsize=13, y=0.985)
     # overview from End B, right side
     tris, cols = mesh(allp)
     basis = iso_basis(-62, 32)
     ax = fig.add_axes([0.0, 0.44, 0.6, 0.47])
     lo, hi = view(ax, tris, cols, basis, "Overview from End B, right side")
-    callouts(ax, basis, [((-90.7, 120, 40), "battery left (on edge)", "l"),
+    callouts(ax, basis, [((-92.0, 120, 40), "battery left (in tray)", "l"),
                          ((-36, 140, 40.2), "ESC left", "l"),
                          ((-XT60_X0 - 4, 105, XT60_Z0 + XT60[2]), "XT60, battery leads", "l"),
                          ((-31.9, 125.0, 42.3), "motor wires A, B, C", "l"),
                          ((44, 196, 43.2), "receiver (servo plate)", "r"),
                          ((0, 160, 41.6), "Y junction", "r"),
                          ((48, 140, 40.2), "ESC right", "r"),
-                         ((90.7, 150, 40), "battery right (on edge)", "r")], lo, hi, margin=66)
+                         ((92.0, 150, 40), "battery right (in tray)", "r")], lo, hi, margin=66)
     # top view of the middle section
     top = tuple(np.asarray(v, float) for v in ((0, 0, -1), (1, 0, 0), (0, 1, 0)))
     tb, cb = mesh(allp, (-101, 40, -5, 202, 190, 90), edge=1.5, tol=0.03)
@@ -276,7 +275,8 @@ def picture(parts, new, out_png=OUT_PNG):
     lo, hi = view(ax, tc, cc, basis_c, "Close-up of the right side from End B (section at y = 88 mm): battery, XT60, "
                                        "ESC, motor wires,\nreceiver with the servo cable (CH1) and the Y cable (CH2)")
     callouts(ax, basis_c, [((XT60_X0 + 8, 99, XT60_Z0 + 12), "XT60 pair", "r"),
-                           ((90.7, 105, 30), "battery right (on edge)", "r"),
+                           ((92.0, 105, 30), "battery right (on edge)", "r"),
+                           ((94.5, 100, 12), "battery tray right", "r"),
                            ((70, 99, 43), "battery leads + and -", "r"),
                            ((61, 140, 40.2), "ESC right", "r"),
                            ((31.9, 125.0, 42.3), "motor wires A, B, C", "l"),
@@ -290,14 +290,15 @@ def picture(parts, new, out_png=OUT_PNG):
     schematic(ax)
     notes = ("Each battery feeds the ESC on its side; both ESCs get the same throttle signal from channel 2 through the "
              "Y junction.\nRemove the red wire (BEC +) of one ESC at the Y junction: 2 BEC outputs must not work in "
-             "parallel.\nESC 52.8 x 39.8 x 38.2 mm (manufacturer); battery 3S shorty 95.7 x 46.8 x 24.7 mm (Reedy "
-             "Wolfpack 3000 mAh); receiver size assumed.\nBattery on edge: flat (46.8 mm) it does not fit beside the "
-             "ESC within the plate; on edge its top is 48.8 mm above the plate.\nNot modelled: body (190 mm wide), "
-             "battery straps, switches of the ESCs, antenna; the wires are simple bodies.")
+             "parallel.\nESC 52.8 x 39.8 x 38.2 mm (manufacturer); battery shorty 2S or 3S up to 96 x 47 x 25 mm; "
+             "receiver size assumed.\nBatteries on edge in 2 trays on the outer parts of the plate (holes H38 to "
+             "H45); top 53.0 mm above the plate.\nNot modelled: body (190 mm wide), switches of the ESCs, antenna; "
+             "the wires are simple bodies.")
     fig.text(0.52, 0.15, notes, fontsize=8.3, va="top", linespacing=1.5)
-    keys = ["esc", "battery", "xt60", "receiver", "junction", "motorwire", "red", "black", "signal", "servocable"]
+    keys = ["esc", "battery", "tray", "strap", "xt60", "receiver", "junction", "motorwire", "red", "black", "signal",
+            "servocable"]
     handles = [Patch(color=COLOURS[k], label=LABELS[k]) for k in keys]
-    fig.legend(handles=handles, loc="upper left", bbox_to_anchor=(0.01, 0.968), fontsize=8.5, frameon=False, ncol=5)
+    fig.legend(handles=handles, loc="upper left", bbox_to_anchor=(0.01, 0.968), fontsize=8.5, frameon=False, ncol=6)
     fig.savefig(out_png, dpi=100)
     plt.close(fig)
 
@@ -307,6 +308,8 @@ def main():
     parser.add_argument("--assembly", default=ASSEMBLY, help="assembly of the study (default: the file in the directory "
                         "of this script)")
     parser.add_argument("--out", default=OUT_PNG, help="picture (default: the file in the directory of this script)")
+    parser.add_argument("--plate-geom", default=BTD.PLATE_GEOM, help="geometry data of the chassis plate (holes of the "
+                        "battery trays)")
     args = parser.parse_args()
     t0 = time.time()
     base = read_assembly(args.assembly)
@@ -314,7 +317,7 @@ def main():
     for nm, s, col in base:
         name = nm.replace("_", " ").rsplit(" ", 1)[0]          # name without the index of the study assembly
         parts.append((name, "base", s, srgb(col)))
-    new = electronics()
+    new = electronics(args.plate_geom)
     print(f"read {len(parts)} parts and built {len(new)} new parts ({time.time() - t0:.0f} s)")
     # interference: new parts with the parts of the assembly and with each other (wires may touch their end parts)
     names = [q[0] for q in parts] + [q[0] for q in new]
@@ -339,8 +342,8 @@ def main():
     print(f"interference check of the {len(new)} new parts: largest {worst:.4f} mm3")
     by = {q[0]: q[2] for q in parts + [(n, k, s, None) for n, k, s, _ in new]}
     for a, b in (("ESC right", "running gear servo mount top plate"), ("ESC right", "speedrun top brace"),
-                 ("ESC right", "motor shaft right"), ("battery right", "running gear servo mount floating post"),
-                 ("battery right", "ESC right"), ("XT60 right", "motor 3660 right"), ("receiver", "speedrun top brace"),
+                 ("ESC right", "motor shaft right"), ("battery tray right", "running gear servo mount floating post"),
+                 ("battery tray right", "ESC right"), ("battery tray left", "ESC left"), ("battery right", "ESC right"), ("XT60 right", "motor 3660 right"), ("receiver", "speedrun top brace"),
                  ("Y junction", "speedrun top brace")):
         print(f"  clearance {a} / {b}: {by[a].distance(by[b]):.2f} mm")
     os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)

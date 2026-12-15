@@ -1,5 +1,5 @@
 {
- "basis": "study: speedrun wide (outline from chassis_plate_T410R_speedrun_wide.step; holes, cutouts and thickness from the chassis plate, caliper-corrected: sx=1.00522, sy=1.00609) + motor window +10 mm toward End A; second motor window on the left side (mirrored), new hole H37 (H09 mirrored), holes H11, H12, H14, H15 closed",
+ "basis": "study: speedrun wide (outline from chassis_plate_T410R_speedrun_wide.step; holes, cutouts and thickness from the chassis plate, caliper-corrected: sx=1.00522, sy=1.00609) + motor window +10 mm toward End A; second motor window on the left side (mirrored), new hole H37 (H09 mirrored), holes H11, H12, H14, H15 closed; holes H38 to H45 of the 2 battery trays on the outer parts",
  "units": "mm",
  "thickness": 2.0,
  "hole_d": 3.2,
@@ -1235,6 +1235,46 @@
    "id": "H37",
    "x": -45.333,
    "y": 62.475
+  },
+  {
+   "id": "H38",
+   "x": -71.5,
+   "y": 91.1
+  },
+  {
+   "id": "H39",
+   "x": -87.5,
+   "y": 91.1
+  },
+  {
+   "id": "H40",
+   "x": -71.5,
+   "y": 194.9
+  },
+  {
+   "id": "H41",
+   "x": -87.5,
+   "y": 194.9
+  },
+  {
+   "id": "H42",
+   "x": 71.5,
+   "y": 91.1
+  },
+  {
+   "id": "H43",
+   "x": 87.5,
+   "y": 91.1
+  },
+  {
+   "id": "H44",
+   "x": 71.5,
+   "y": 194.9
+  },
+  {
+   "id": "H45",
+   "x": 87.5,
+   "y": 194.9
   }
  ]
 }

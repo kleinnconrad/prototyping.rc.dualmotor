@@ -45,15 +45,30 @@ timeout = 900
 "out/dual_motor/dual_motor_study_assembly.*" = "cad/studies/dual_motor/"
 "out/dual_motor/dual_motor_study_drawing.png" = "cad/studies/dual_motor/"
 
-# Electronics layout (picture only) on the assembly of the study in out/dual_motor/. The run fails if a new part
-# overlaps with a part of the assembly.
+# Battery trays (2 pieces, left and right mirrored) for shorty packs on edge on the outer parts of the chassis plate:
+# geometry from scripts/cad/generate_battery_tray.py with battery_tray_dual_motor_parameters.json, holes from the
+# plate of out/dual_motor/. Fails on an overlap with the assembly of the study or a clearance below 0.5 mm.
+[targets.dual-motor-battery-trays]
+cmd = "uv run python cad/studies/dual_motor/generate_battery_trays_dual_motor.py --plate-geom out/dual_motor/chassis_plate_dual_motor_study_geometry.json --assembly out/dual_motor/dual_motor_study_assembly.step --out out/dual_motor"
+requires = ["dual-motor-study"]
+success = "checks: passed"
+summary = ["valid", "interference", "clearance", "battery:", "checks:"]
+inputs = ["cad/studies/dual_motor/battery_tray_dual_motor_parameters.json", "cad/studies/dual_motor/generate_dual_motor_study.py"]
+timeout = 900
+
+[targets.dual-motor-battery-trays.publish]
+"out/dual_motor/battery_tray_dual_motor_left.*" = "cad/studies/dual_motor/"
+"out/dual_motor/battery_tray_dual_motor_right.*" = "cad/studies/dual_motor/"
+
+# Electronics layout (picture only) on the assembly of the study in out/dual_motor/, with the batteries in the trays.
+# The run fails if a new part overlaps with a part of the assembly.
 # State 2026-12-15: it fails, the 2 ESCs overlap with the centre shaft support (readme.md, "Status").
 [targets.dual-motor-electronics]
-cmd = "uv run python cad/studies/dual_motor/generate_dual_motor_electronics.py --assembly out/dual_motor/dual_motor_study_assembly.step --out out/dual_motor/dual_motor_study_electronics.png"
-requires = ["dual-motor-study"]
+cmd = "uv run python cad/studies/dual_motor/generate_dual_motor_electronics.py --assembly out/dual_motor/dual_motor_study_assembly.step --plate-geom out/dual_motor/chassis_plate_dual_motor_study_geometry.json --out out/dual_motor/dual_motor_study_electronics.png"
+requires = ["dual-motor-study", "dual-motor-battery-trays"]
 success = "interference check of the \\d+ new parts: largest 0\\.0000 mm3"
 summary = ["read \\d+ parts", "interference", "clearance", "wrote"]
-inputs = ["cad/studies/dual_motor/generate_dual_motor_study.py"]
+inputs = ["cad/studies/dual_motor/generate_dual_motor_study.py", "cad/studies/dual_motor/battery_tray_dual_motor_parameters.json"]
 timeout = 900
 
 [targets.dual-motor-electronics.publish]
