@@ -1,4 +1,4 @@
-# Dual motor variant of the Carten T410R
+# Dual motor 1:10 onroad RC car
 
 Dual motor variant of the 1:10 onroad speedrun chassis of the repository [prototyping.rc.speedrun](https://github.com/kleinnconrad/prototyping.rc.speedrun) (based on the Carten T410R): 2 motors 3660 on the spur gear, one battery (2S or 3S shorty) on each outer part of the chassis plate, motors and ESCs on the inner part. State: designed, no part is manufactured yet. The whole project is work in progress.
 
