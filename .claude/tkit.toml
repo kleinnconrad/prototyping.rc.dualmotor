@@ -39,6 +39,7 @@ inputs = [
     "cad/speedrun_parts/bulkhead/bulkhead_upper_parameters.json",
     "cad/speedrun_parts/chassis/chassis_plate_speedrun_wide_motor10/chassis_plate_speedrun_wide_motor10_geometry.json",
     "cad/dual_motor/front_splitter/front_splitter_dual_motor_parameters.json",
+    "cad/dual_motor/shaft_support/shaft_support_dual_motor_parameters.json",
 ]
 timeout = 900
 
@@ -80,9 +81,24 @@ timeout = 900
 "out/dual_motor/front_splitter/front_splitter_dual_motor_plate*" = "cad/dual_motor/front_splitter/"
 "out/dual_motor/front_splitter/front_splitter_dual_motor_mounting_plate*" = "cad/dual_motor/front_splitter/"
 
+# Centre shaft support between the motors (geometry from scripts/cad/generate_shaft_support.py with the parameters in
+# cad/dual_motor/shaft_support). generate_dual_motor.py builds the same parts into the assembly. Fails on an overlap
+# with the assembly or the ESCs, a clearance below 0.25 mm, a thin ring or a short thread.
+[targets.dual-motor-shaft-support]
+cmd = "uv run python scripts/dual_motor/generate_shaft_support_dual_motor.py --root out/dual_motor"
+requires = ["dual-motor"]
+success = "checks: passed"
+summary = ["interference", "clearance", "bearing:", "support:", "critical speed, support 85", "smallest motor axis", "checks:"]
+inputs = ["cad/dual_motor/shaft_support/shaft_support_dual_motor_parameters.json",
+          "cad/dual_motor/battery_tray/battery_tray_dual_motor_parameters.json"]
+timeout = 900
+
+[targets.dual-motor-shaft-support.publish]
+"out/dual_motor/shaft_support/shaft_support_dual_motor.*" = "cad/dual_motor/shaft_support/"
+"out/dual_motor/shaft_support/shaft_support_dual_motor_sleeve_half.*" = "cad/dual_motor/shaft_support/"
+
 # Electronics layout (simple bodies) on the assembly in out/dual_motor, with the batteries in the trays; wiring diagram.
 # The run fails if a new part overlaps with a part of the assembly.
-# State 2026-12-15: it fails, the 2 ESCs overlap with the centre shaft support (new design open).
 [targets.dual-motor-electronics]
 cmd = "uv run python scripts/dual_motor/generate_dual_motor_electronics.py --root out/dual_motor"
 requires = ["dual-motor", "dual-motor-battery-trays"]

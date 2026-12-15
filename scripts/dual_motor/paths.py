@@ -11,11 +11,13 @@ PLATE = "chassis_plate/chassis_plate_dual_motor"                 # + .step, .stl
 MOUNT = "motor_mount/dual_motor_mount"                            # + .step, .stl
 TRAY = "battery_tray/battery_tray_dual_motor"                     # + _left / _right .step, .stl
 SPLITTER = "front_splitter/front_splitter_dual_motor"             # + _plate / _mounting_plate .step, .stl, .dxf
+SUPPORT = "shaft_support/shaft_support_dual_motor"               # + .step, .stl; _sleeve_half .step, .stl
 ASSEMBLY = "assembly/dual_motor_assembly.step"
 DRAWING = "assembly/dual_motor_drawing.png"
 ELECTRONICS = "electronics/dual_motor_electronics.png"
 TRAY_PARAMS = os.path.join(ROOT, "battery_tray", "battery_tray_dual_motor_parameters.json")
 SPLITTER_PARAMS = os.path.join(ROOT, "front_splitter", "front_splitter_dual_motor_parameters.json")
+SUPPORT_PARAMS = os.path.join(ROOT, "shaft_support", "shaft_support_dual_motor_parameters.json")
 
 
 def path(root, rel):

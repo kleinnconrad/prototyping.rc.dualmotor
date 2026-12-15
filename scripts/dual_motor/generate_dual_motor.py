@@ -21,7 +21,9 @@ Outputs (below cad/dual_motor, or the root folder given with --root; paths.py):
   coordinates of the chassis plate
 * assembly/dual_motor_assembly.step: assembly of the speedrun chassis (cad/assembly/speedrun_chassis_T410R.step) with
   the chassis plate, the dual motor mount instead of the motor mount, the 2 motors, motor shafts and pinions and the
-  front splitter of the dual motor setup (generate_front_splitter_dual_motor.py) instead of the speedrun splitter
+  front splitter of the dual motor setup (generate_front_splitter_dual_motor.py) instead of the speedrun splitter and
+  the centre shaft support of the dual motor setup (generate_shaft_support_dual_motor.py) instead of the speedrun
+  support
 * assembly/dual_motor_drawing.png: dual motor mount and chassis plate with the check results (renders of the car:
   render_dual_motor.py)
 
@@ -478,12 +480,16 @@ def build_and_check(out):
     # assembly: chassis plate and dual motor mount instead of the parts of the speedrun chassis, motors added
     parts = []
     import generate_front_splitter_dual_motor as FSD
+    import generate_shaft_support_dual_motor as SSD
     splitter = FSD.car_parts(PA.plate_geom(out))
+    support = SSD.car_parts(PA.plate_geom(out))
     for nm, s, col in read_assembly(ASSEMBLY):
         if nm.startswith(BUILD_BATTERY):
             continue                       # battery trays of the dual motor setup instead of the speedrun tray
         if nm.startswith(FSD.FS.OWN_PREFIXES):
             continue                       # replaced by the front splitter of the dual motor setup (3.0 mm carbon)
+        if nm.replace("_", " ").startswith(SSD.OWN):
+            continue                       # replaced by the centre shaft support of the dual motor setup
         if nm == "chassis_plate":
             parts.append(("chassis plate (2 motor windows)", "plate", plate, srgb(col)))
         elif nm == "motor_mount":
@@ -491,7 +497,7 @@ def build_and_check(out):
         else:
             parts.append((nm.replace("_", " "), "base", s, srgb(col)))
     parts += [(n, k, s, COLOURS[k]) for n, k, s in motors]
-    parts += [(n, k, s, P.rgb(k)) for n, k, s in splitter]                   # colours of palette.py (sRGB)
+    parts += [(n, k, s, P.rgb(k)) for n, k, s in splitter + support]         # colours of palette.py (sRGB)
     # interference: the new and changed parts with all parts
     new = [q for q in parts if q[1] != "base"]
     boxes = [q[2].BoundingBox() for q in parts]
@@ -545,7 +551,8 @@ def build_and_check(out):
         f"are closed. New holes H38 to H45 for the 2 battery trays on the outer parts (x = +-{TRAY_HOLES_X[0]:g} and "
         f"+-{TRAY_HOLES_X[1]:g} mm, y = {TRAY_HOLES_Y[0]:g} and {TRAY_HOLES_Y[1]:g} mm).",
         "Checks",
-        f"* No overlap of the new or changed parts (plate, mount, 2 motors, 2 shafts, 2 pinions, front splitter) with the "
+        f"* No overlap of the new or changed parts (plate, mount, 2 motors, 2 shafts, 2 pinions, front splitter, centre "
+        f"shaft support) with the "
         f"{len(parts) - len(new)} other parts of the assembly (largest {worst:.4f} mm3).",
         f"* Clearances: motor to chassis plate {cl[(ml, pt)]:.2f} mm (between the mount face and the window, as with "
         f"the single mount), motor to top brace {cl[(ml, 'speedrun top brace')]:.2f} mm, motor to cup joint End B "

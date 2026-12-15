@@ -1,12 +1,13 @@
 # Dual motor setup
 
-Parts of the dual motor setup on the speedrun chassis (wide): a dual motor mount for 2 motors on the spur gear, a carbon chassis plate (3.0 mm) with a second motor window on the left side, 2 battery trays for shorty packs on edge on the outer parts of the chassis plate and a front splitter from carbon 3.0 mm. Every part has its own folder. The parts of the speedrun chassis in the assembly `cad/assembly/speedrun_chassis_T410R.step` are not changed. Renders: [renders](../../renders).
+Parts of the dual motor setup on the speedrun chassis (wide): a dual motor mount for 2 motors on the spur gear, a carbon chassis plate (3.0 mm) with a second motor window on the left side, 2 battery trays for shorty packs on edge on the outer parts of the chassis plate, a front splitter from carbon 3.0 mm and a centre shaft support between the motors. Every part has its own folder. The parts of the speedrun chassis in the assembly `cad/assembly/speedrun_chassis_T410R.step` are not changed. Renders: [renders](../../renders).
 
 ## Table of contents
 * [Design](#design)
 * [Checks](#checks)
 * [Battery trays](#battery-trays)
 * [Front splitter](#front-splitter)
+* [Centre shaft support](#centre-shaft-support)
 * [Electronics layout](#electronics-layout)
 * [Open points](#open-points)
 * [Technical drawings](#technical-drawings)
@@ -14,7 +15,7 @@ Parts of the dual motor setup on the speedrun chassis (wide): a dual motor mount
 * [Regenerating the files](#regenerating-the-files)
 
 ## Design
-![Dual motor setup: dual motor mount with the 2 motors, the pinions and the spur gear, view from the middle of the car](../../renders/5_dual_motor.png)
+![Dual motor setup: complete build without the wheels, view from the front right](../../renders/1_car_no_tyres.png)
 
 ![Dual motor mount from the motor side and the chassis plate with 2 motor windows](assembly/dual_motor_drawing.png)
 
@@ -25,8 +26,8 @@ Coordinates as for the speedrun chassis plate (x across the car, + right side; y
 | Dual motor mount | The verified motor mount (see [centre driveshaft and drive line](https://github.com/kleinnconrad/prototyping.rc.speedrun/blob/main/cad/docs/drive_line.md) in the speedrun repository) with the tall part mirrored to the left side instead of the hook beside the bearing seat. Aluminium 7075 (owner). Plate 6.0 mm, y = 59.48 to 65.48 mm, 99.0 mm wide (single mount 59.1 mm), 33.0 mm above the chassis plate. Long holes of the motor shaft and of the motor screws on both sides, as on the verified mount: the upper and the lower long hole of the motor screws cover the same range of the motor axis (owner, 2026-12-15), centres of the end radii x = ±19.05 to ±28.30 mm above and ±30.15 to ±39.40 mm below the motor axis. Bearing seat, cap and the 2 screws M3x18 of the cap unchanged. | Verified motor mount, mirrored |
 | Fixing of the mount | 3 screws M3 from below: H09, H10 and the new hole H37 at x = -45.33 mm, y = 62.48 mm (H09 mirrored) | Derived |
 | Motors | 2 x 3660 (simple bodies: can 36 x 60 mm, shaft 5 mm), face on the mount, motor axes at x = ±31.90 mm, z = 19.20 mm (height of the pinion axis) | `spec_brushless_combo.yaml` |
-| Pinions | 48T 48DP, 6.0 mm face width, centred on the spur gear 72T; ratio 1.50, the same as 45T on 68T (over 130 km/h, `spec_gearing.yaml`); centre distance 31.75 mm plus 0.15 mm backlash; teeth with the simplified profile of the spur gear | Spec, assumed (face width, hub) |
-| Usable range of the motor axis | 24.60 to 33.85 mm per side (spur gear plus pinion 93 to 127 teeth), as the verified mount | Verified motor mount |
+| Spur gear and pinions | Not fixed yet (owner: to be planned). Assumed for the layout: pinions 48T 48DP, 6.0 mm face width, centred on the spur gear 72T; ratio 1.50, the same as 45T on 68T (over 130 km/h, `spec_gearing.yaml`); centre distance 31.75 mm plus 0.15 mm backlash; teeth with the simplified profile of the spur gear | Assumption |
+| Usable range of the motor axis | 24.60 to 33.85 mm per side (spur gear plus pinion 93 to 127 teeth), as the verified mount; with the centre shaft support from 29.50 mm (at least 112 teeth, see [centre shaft support](#centre-shaft-support)) | Verified motor mount, derived |
 | Direction of rotation | Both pinions mesh with the same spur gear on opposite sides and both motors face End A: both motors turn in the same direction | Derived |
 | Chassis plate | Carbon plate 3.0 mm (owner), 2D milling (DXF file). Outline and holes of the speedrun chassis plate (wide) with the longer motor window, plus the right motor window mirrored to the left side: x = -40.06 to -16.59 mm, y = 65.63 to 128.90 mm, corner radius 3.0 mm; new hole H37; new holes H38 to H45 of the 2 battery trays on the outer parts (see [battery trays](#battery-trays)). Countersinks 6.2 mm on the bottom face. | Owner (material, thickness), mirrored, derived (holes of the trays) |
 | Closed holes | H12 and H15 lie in the new window. H11 and H14 keep walls of 0.94 mm and 0.85 mm, and their countersinks (6.2 mm on the bottom face) open into the window. These 4 holes are closed in the chassis plate of the dual motor setup. | Derived |
@@ -37,7 +38,7 @@ Results of `generate_dual_motor.py`:
 
 | Check | Result |
 |:---|:---|
-| Interference of the 13 new and changed parts (chassis plate, dual motor mount, 2 motors, 2 motor shafts, 2 pinions, front splitter with screws and body posts) with the 189 other parts of the assembly | 0 mm³ |
+| Interference of the 16 new and changed parts (chassis plate, dual motor mount, 2 motors, 2 motor shafts, 2 pinions, front splitter with screws and body posts, centre shaft support with bearing and sleeve) with the 186 other parts of the assembly | 0 mm³ |
 | Motor to chassis plate | 0.04 mm (between the face of the mount and the start of the window, the same as with the single mount) |
 | Motor to top brace | 4.85 mm |
 | Motor to cup joint End B | 9.05 mm |
@@ -93,6 +94,46 @@ Front splitter of the dual motor setup (owner, 2026-12-15): carbon 3.0 mm, so th
 * Check of `generate_front_splitter_dual_motor.py`: no overlap of the plates, the screws and the body posts with each other, with the chassis plate and with the 30 parts of the assembly at End A; the bottom and top faces of the splitter plate and of the chassis plate are flush; the edge of the body lies 9.9 mm inside the outline on the centre line, 5.5 mm at the rear end of the sides and 9.9 to 22.8 mm around the front corners.
 * DXF files for the order: in the frame of each plate (lower left corner of the outline at 0, 0), as for the speedrun front splitter.
 
+## Centre shaft support
+![Dual motor mount, motors and centre shaft support between the motors, view from the middle of the car](../../renders/5_dual_motor.png)
+
+The centre driveshaft needs a bearing on its span: without it, its first bending critical speed (25,300 rpm) lies in the range of the shaft speed at 130 km/h (26,600 rpm); the [speedrun centre shaft support](https://github.com/kleinnconrad/prototyping.rc.speedrun/blob/main/cad/docs/shaft_support.md) solved this at mid-span (verified in the car). In the dual motor setup the ESCs lie crosswise behind the motors and leave only 19 mm across the car at mid-span; the upright with the bearing in its O-ring needs 22 mm. In front of the ESCs the fixed post of the servo mount and the servo take the space beside the shaft. The new support therefore stands between the 2 motors (27.8 mm apart), with the upright directly behind the ESCs. Generated by `generate_shaft_support_dual_motor.py` with the script of the speedrun support (`scripts/cad/generate_shaft_support.py`, copy, unchanged) and the parameters `shaft_support/shaft_support_dual_motor_parameters.json`; `generate_dual_motor.py` builds the same parts into the assembly instead of the speedrun support.
+
+| Item | Model | Source |
+|:---|:---|:---|
+| Fixing | 2 countersunk screws M3x12 from below through H13 (-4.51, 101.39) and H16 (-4.46, 142.83), free holes of the chassis plate, into blind holes 2.5 x 11.0 mm (9.0 mm of thread with the plate of 3.0 mm) | Chassis plate |
+| Bearing | 6700ZZ, 10 x 15 x 4 mm, at y = 125.90 mm (0.28 of the span from the rear pin; mid-span y = 162.47 mm), on the shaft axis (z = 19.20 mm); in an O-ring 15 x 1 mm in the bore 15.2 mm of the upright | Speedrun support, derived (position) |
+| Upright | 6.0 mm long, 22.0 mm wide, round top (radius 11.0 mm), top 30.2 mm above z = 0; wall of the ring 3.4 mm outside the bore; it ends 0.5 mm before the ESCs | Speedrun support |
+| Bar | On the chassis plate below the shaft between the ESCs, x = -8.5 to 4.0 mm, 12.0 mm high (2.2 mm below the shaft), from 4.0 mm behind H13 to 4.0 mm in front of H16; a trough in its top face on both sides of the upright keeps the path of the bearing free | Speedrun support |
+| Split sleeve | 10 x 6 x 12 mm in 2 halves between the shaft and the bearing, with 2 O-rings 7 x 1.5 mm | Speedrun support |
+| Material | MJF 3D print in nylon PA12 (as the speedrun support; the support in the speedrun car is an FDM print in PETG), 8.2 g (8.13 cm³) | Speedrun support |
+
+Results of `generate_shaft_support_dual_motor.py`:
+
+| Check | Result |
+|:---|:---|
+| Interference of the support, the bearing and the sleeve with the parts of the assembly and the bodies of the electronics layout | 0 mm³ |
+| Support to motors | 2.90 mm |
+| Support to ESCs | 0.62 mm |
+| Support to top brace | 4.40 mm |
+| Bar to centre driveshaft | 2.20 mm |
+| Support to cup joint End B | 13.13 mm |
+| Smallest motor axis beside the upright (radius of the motor 18.0 mm, clearance 0.5 mm) | x = ±29.50 mm: spur gear plus pinion at least 112 teeth 48DP |
+
+Critical speed of the centre driveshaft (beam model of the speedrun script: shaft 6.0 mm on 2 joints 168.0 mm apart, spring at the bearing; estimate):
+
+| Stiffness of the support | Bearing between the motors | Ratio to the shaft speed at 130 km/h | Speedrun support at mid-span |
+|:---|---:|---:|---:|
+| None | 25,321 rpm | 0.95 | 25,321 rpm |
+| 50 N/mm | 29,924 rpm | 1.12 | 32,063 rpm |
+| 85 N/mm (support in series with the O-ring, estimate of the speedrun repository) | 33,526 rpm | 1.26 | 37,412 rpm |
+| 100 N/mm | 34,876 rpm | 1.31 | 39,463 rpm |
+| 300 N/mm | 46,558 rpm | 1.75 | 59,744 rpm |
+| Rigid | 65,687 rpm | 2.47 | 101,285 rpm |
+
+* The bearing between the motors raises the critical speed less than at mid-span: approx. 10 % lower at the estimated stiffness. The shaft speed is set by the speed of the car and the diff ratio, not by the motor gearing: the shaft reaches 33,500 rpm at approx. 164 km/h (speedrun support: 37,400 rpm at approx. 183 km/h).
+* The upright overlaps the ends of the motors (2.6 mm along the car): the motor axes must stay at least 29.50 mm from the pinion axis.
+
 ## Electronics layout
 ![Dual motor setup with the electronics layout: ESCs behind the motors, batteries on edge in the trays on the outer parts, receiver on the servo plate](../../renders/7_electronics.png)
 
@@ -109,16 +150,15 @@ One battery and one ESC per motor; both ESCs get the same throttle signal. The E
 | Receiver | Konect RG4CHWP (4 channels), size 36 x 24 x 14 mm assumed, on the top plate of the servo mount; plugs of channel 1 and 2 on its inner face | Spec (model), assumed (size) |
 | Signal cables | Signal cables of both ESCs joined in a Y junction on the top brace, Y cable to channel 2 (throttle); servo cable to channel 1 (steering) | Simple bodies |
 
-* Interference check: the 2 ESCs overlap with the centre shaft support of the speedrun chassis (right ESC 186.5 mm³, left ESC 79.2 mm³), which gets a new design (see [open points](#open-points)). Apart from this, the new parts do not overlap with the parts of the assembly and with each other (each wire touches only the parts at its ends).
-* Clearances: ESC to servo mount 1.45 mm, ESC to motor shaft 0.92 mm, ESC to top brace 3.57 mm, ESC to battery tray 1.80 mm, battery to ESC 5.30 mm, battery tray to servo mount 1.70 mm, XT60 to motor 2.79 mm.
+* Interference check: the new parts do not overlap with the parts of the assembly and with each other (each wire touches only the parts at its ends).
+* Clearances: ESC to centre shaft support 0.62 mm, ESC to servo mount 1.45 mm, ESC to motor shaft 0.92 mm, ESC to top brace 3.57 mm, ESC to battery tray 1.80 mm, battery to ESC 5.30 mm, battery tray to servo mount 1.70 mm, XT60 to motor 2.79 mm.
 * BEC: both ESCs have a BEC output. At the Y junction the red wire (BEC +) of one ESC is removed, so that the 2 BEC outputs do not work in parallel.
 * Not modelled: body (190 mm wide), switches of the ESCs, antenna.
 
 ## Open points
-* Centre shaft support: the 2 ESCs of the electronics layout overlap with the centre shaft support of the speedrun chassis (right ESC 186.5 mm³, left ESC 79.2 mm³). The dual motor setup gets a new design of the centre shaft support (owner); the drive parts are free of interference.
-* Body: the batteries stand on edge with their top 53.0 mm above z = 0 and their outer side at |x| = 92.6 mm (trays up to 96.1 mm). The body (190 mm wide) is not modelled; the fit under the body is open.
+* Gearing: spur gear and pinions are to be planned (owner); the layout assumes 72T and 48T. The centre shaft support needs at least 112 teeth (spur gear plus pinion, 48DP).
+* Centre shaft support: the bearing between the motors gives a critical speed approx. 10 % lower than the speedrun support at mid-span (see [centre shaft support](#centre-shaft-support)); not printed and not tested.
 * Chassis plate 3.0 mm: its bottom face lies 1.0 mm lower than the one of the speedrun plate, so the ground clearance is 1.0 mm less at the same ride height. The screws from below through the plate are 1.0 mm longer than on the speedrun chassis (battery trays M3x8, front splitter M3x10, other parts: length of the speedrun screw plus 1.0 mm).
-* Front splitter: the clearance to the front tyres is not checked in this repository (rear edge of the speedrun front splitter: 3.95 mm at 45 degrees and 4 mm droop there; the bottom face lies 1.0 mm lower).
 * Battery trays: not printed and not tested. The slots of the straps are narrower than on the speedrun tray (3.0 mm instead of 4.5 mm). Thicker packs (3S shorty approx. 37 mm) and standard packs (138 mm) do not fit (see [battery trays](#battery-trays)). The check of the front tyre neglects the caster of the kingpin and the droop.
 * Electronics layout: the gap of 3.9 mm between the motor and the ESC leaves little room for the motor wires and their connectors.
 * The motor axes are fixed by the spur gear (x = ±24.60 to 33.85 mm). The left motor window can therefore not be moved clear of the holes H11, H12, H14 and H15.
@@ -141,7 +181,7 @@ Technical drawings of the dual motor mount and the chassis plate for the order (
 
 ![Chassis plate for the dual motor setup, technical drawing, sheet 2](chassis_plate/chassis_plate_dual_motor_technical_drawing_sheet_2.png)
 
-**Battery trays**: no technical drawing; the STL files are for the 3D print, the STEP files are the master geometry. **Front splitter**: no technical drawing; the DXF files are for the order (2D milling).
+**Battery trays and centre shaft support**: no technical drawing; the STL files are for the 3D print, the STEP files are the master geometry. **Front splitter**: no technical drawing; the DXF files are for the order (2D milling).
 
 ## Folders and files
 | Folder | Files |
@@ -151,9 +191,10 @@ Technical drawings of the dual motor mount and the chassis plate for the order (
 | `battery_tray` | `battery_tray_dual_motor_left.step`, `.stl` and `battery_tray_dual_motor_right.step`, `.stl` in the coordinates of the chassis plate (position in the car); parameters `battery_tray_dual_motor_parameters.json` with their sources (left tray; the right tray is mirrored) |
 | `front_splitter` | `front_splitter_dual_motor_plate.step`, `.stl`, `.dxf`, `_geometry.json` and `front_splitter_dual_motor_mounting_plate.step`, `.stl`, `.dxf`, `_geometry.json` (STEP, STL and geometry data in the position in the car, DXF for the order); parameters `front_splitter_dual_motor_parameters.json` with their sources |
 | `assembly` | `dual_motor_assembly.step`: assembly of the speedrun chassis with the chassis plate, the dual motor mount instead of the motor mount, the 2 motors, motor shafts and pinions and the front splitter of the dual motor setup (STEP AP214, one solid per part, 202 parts; the battery trays are not in the assembly file); `dual_motor_drawing.png`: dual motor mount from the motor side, chassis plate with the closed holes and the new holes, check results |
+| `shaft_support` | `shaft_support_dual_motor.step`, `.stl` in the coordinates of the chassis plate and `shaft_support_dual_motor_sleeve_half.step`, `.stl` (one half of the split sleeve, axis along y from y = 0); parameters `shaft_support_dual_motor_parameters.json` with their sources |
 | `electronics` | `dual_motor_electronics.png`: wiring diagram of the electronics layout and notes |
 
-Scripts (`scripts/dual_motor`): `generate_dual_motor.py` (dual motor mount, chassis plate, assembly, drawing picture), `generate_battery_trays_dual_motor.py`, `generate_front_splitter_dual_motor.py`, `generate_dual_motor_electronics.py` (checks of the electronics layout, wiring diagram), `render_dual_motor.py` (renders in `renders`), `paths.py` (folders and file names).
+Scripts (`scripts/dual_motor`): `generate_dual_motor.py` (dual motor mount, chassis plate, assembly, drawing picture), `generate_battery_trays_dual_motor.py`, `generate_front_splitter_dual_motor.py`, `generate_shaft_support_dual_motor.py`, `generate_dual_motor_electronics.py` (checks of the electronics layout, wiring diagram), `render_dual_motor.py` (renders in `renders`), `paths.py` (folders and file names).
 
 ## Regenerating the files
 The scripts read the parameters of the drive line, the geometry data of the speedrun chassis plate with the longer motor window and the assembly `cad/assembly/speedrun_chassis_T410R.step`. These are copies from the speedrun repository, where `scripts/cad/generate_speedrun_assembly.py` generates the assembly (see [generating the files](../../readme.md#generating-the-files)). Run the scripts from the root directory of the repository:
@@ -162,12 +203,13 @@ The scripts read the parameters of the drive line, the geometry data of the spee
 python scripts/dual_motor/generate_dual_motor.py
 python scripts/dual_motor/generate_battery_trays_dual_motor.py
 python scripts/dual_motor/generate_front_splitter_dual_motor.py
+python scripts/dual_motor/generate_shaft_support_dual_motor.py
 python scripts/dual_motor/generate_dual_motor_electronics.py
 python scripts/cad/generate_technical_drawings.py
 uv run --with bpy python scripts/dual_motor/render_dual_motor.py
 ```
 
 * All scripts write below `cad/dual_motor`; the option `--root <folder>` sets another root folder with the same part folders (the tkit targets build into `out/dual_motor`). The parameter files are always read from `cad/dual_motor`.
-* `generate_dual_motor.py --no-picture` skips the drawing picture; `generate_battery_trays_dual_motor.py` and `generate_front_splitter_dual_motor.py --no-check` skip the checks.
+* `generate_dual_motor.py --no-picture` skips the drawing picture; `--no-check` of the scripts of the battery trays, the front splitter and the centre shaft support skips their checks.
 * `render_dual_motor.py`: options `--views`, `--size`, `--samples`, `--reuse` (STL files of the last run in `out/render_dual_motor/stl`).
-* Run time: approx. 30 s for the dual motor mount, the chassis plate and the assembly, 1 min for the battery trays (with the tyre check), 15 s for the front splitter and for the electronics layout, 15 s for the technical drawings, approx. 15 min for the renders. Requires the packages cadquery and matplotlib, for the renders bpy.
+* Run time: approx. 30 s for the dual motor mount, the chassis plate and the assembly, 1 min for the battery trays (with the tyre check), 15 s for the front splitter, the centre shaft support and the electronics layout, 15 s for the technical drawings, approx. 15 min for the renders. Requires the packages cadquery and matplotlib, for the renders bpy.
