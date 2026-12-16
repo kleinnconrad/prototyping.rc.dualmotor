@@ -38,7 +38,7 @@ The directory of each part contains its STEP and STL files (the plates also DXF 
 | Topic | Document |
 |:---|:---|
 | Dual motor mount, motors, pinions and spur gear | [Dual motor mount and drive](docs/motor_mount.md) |
-| Chassis plate with 2 motor windows, closed and new holes | [Chassis plate with 2 motor windows](docs/chassis_plate.md) |
+| Chassis plate with 2 motor windows, outline between the axles, wheel clearance, closed and new holes | [Chassis plate with 2 motor windows](docs/chassis_plate.md) |
 | Assembly file, interference check and clearances | [Assembly and checks](docs/assembly.md) |
 | Battery trays, fit of other battery sizes | [Battery trays](docs/battery_tray.md) |
 | Front splitter | [Front splitter](docs/front_splitter.md) |

@@ -9,7 +9,8 @@ cad/dual_motor/battery_tray/battery_tray_dual_motor_parameters.json.
 * The battery (up to 96 x 47 x 25 mm) stands on its narrow side between 2 end stops and 2 side walls, outside the
   motor and the ESC of its side; 2 velcro straps 20 mm wrap battery and floor.
 * Position (owner, 2026-12-15): as far toward End A as possible without touching the steering; the slanted front edge
-  of the chassis plate limits the trays (EDGE_MIN).
+  of the earlier outline of the chassis plate limited the trays. The larger outline (2026-12-16) leaves them in place;
+  the distance to the edge of the plate is checked (EDGE_MIN).
 
 Checks: the holes of the trays are holes of the chassis plate (right tray: mirrored), the trays lie on the chassis
 plate (distance to its edge), no overlap of the trays, the batteries and the straps with the parts of the assembly,

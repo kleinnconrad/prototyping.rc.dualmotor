@@ -79,8 +79,9 @@ UNUSED_HOLES = ("H13", "H16", "H20")               # not used in the dual motor 
 # holes of the 2 battery trays on the outer parts (battery_tray_dual_motor_parameters.json): left tray H38 to H41,
 # right tray H42 to H45 (mirrored); under the end stops of the trays
 # Owner (2026-12-15): the trays as far toward End A as possible without touching the steering. The slanted front edge
-# of the chassis plate limits them first (outer front corner of the tray 1.0 mm from the edge); 0.6 mm further out
-# than centred between the ESC and the plate edge, so the strap ear of the right tray clears the servo mount.
+# of the earlier outline (that of the speedrun plate) limited them first (outer front corner of the tray 1.0 mm from
+# the edge); the larger outline (2026-12-16) leaves the trays in place. 0.6 mm further out than centred between the ESC
+# and the plate edge, so the strap ear of the right tray clears the servo mount.
 TRAY_HOLES_X, TRAY_HOLES_Y = (72.1, 88.1), (101.9, 205.7)
 BATTERY_HOLES = [{"id": f"H{38 + 4 * k + j}", "x": sx * xh, "y": yh}
                  for k, sx in enumerate((-1, 1))
@@ -94,6 +95,29 @@ BATTERY_HOLES = [{"id": f"H{38 + 4 * k + j}", "x": sx * xh, "y": yh}
 SUPPORT_HOLES = [{"id": "H46", "x": -4.5, "y": 112.0}, {"id": "H47", "x": -4.5, "y": 128.0},
                  {"id": "H48", "x": -4.5, "y": 159.0}, {"id": "H49", "x": -4.5, "y": 175.0}]
 NEW_IDS = {"H37"} | {h["id"] for h in BATTERY_HOLES + SUPPORT_HOLES}
+# Outline (owner, 2026-12-16: the plate covers more of the space between the axles and keeps enough clearance to the
+# wheels; in doubt more clearance). The narrow parts at both ends (bulkheads, pivot blocks) are those of the speedrun
+# plate; its 4 slanted edges are replaced by 2 edges per corner (right side, the left side is the mirror image):
+# * rear: from the narrow part (x = 32.61, y = REAR_CORNER_Y) to the inner end of the edge across the car (REAR_EDGE),
+#   5 mm in front of the drop link of the rear sway bar; the edge across the car runs 5 mm in front of the rear tyre to
+#   the side of the plate (x = 99.99);
+# * front: the edge across the car (FRONT_EDGE) runs 5 mm behind the front tyre turned up to 45 degrees about the
+#   kingpin; from its inner end an edge at 45 degrees (x + y = FRONT_SLANT), 5 mm from the rear edge of the tyre turned
+#   by 45 degrees and from the drop link of the front sway bar, to the narrow part (x = 32.57).
+# The values are taken from the plan view of the assembly; wheel_clearance checks them (TYRE_CLEAR, PART_CLEAR).
+REAR_CORNER_Y = 45.1
+REAR_EDGE = (60.5, 64.0)                # inner end (x) and position (y) of the edge across the car at End B
+FRONT_EDGE = (62.5, 234.5)              # inner end (x) and position (y) of the edge across the car at End A
+FRONT_SLANT = 297.0                     # edge at 45 degrees from the inner end of FRONT_EDGE to the narrow part
+OUTLINE_RADII = (5.0, 3.0, 3.0, 3.0, 3.0, 3.0)   # corners from the rear narrow part to the front narrow part
+# plan view check of the outline against the wheels (wheels are not in the assembly)
+TYRE = (64.0, 30.0)                     # tyres front and rear: diameter, width (spec_tires of the speedrun repository)
+HUB_TO_CENTRE = 6.35                    # wheel centre plane inside the outer face of the hex hub (as the battery trays)
+STEER = 45.0                            # front tyres turned both ways about the kingpin (as the trays, the front splitter)
+TYRE_CLEAR = 5.0                        # plate to the tyres (owner: rather more clearance; trays and splitter: 3.0)
+PART_CLEAR = 5.0                        # changed edges to the parts that move with the wheels (speedrun plate: 4.82)
+FIXED_AT_CORNER = ("sway bar holder", "inner hinge pin", "body post")   # parts of a corner fixed to the chassis
+STEERED = ("steering knuckle", "ball stud of the steering arm", "hex hub", "axle with joint cup", "wheel bearings", "axle pin")
 DENSITY = {"6082": 2.70, "7075": 2.81, "carbon": 1.6}       # chassis plate: carbon (owner, 2026-12-15)
 # chassis plate: carbon plate 3.0 mm (owner, 2026-12-15). Its top face stays where the top face of the speedrun
 # plate (2.0 mm) is, so all parts on the plate keep their positions; the bottom face lies 1.0 mm lower (z = -1.0).
@@ -165,6 +189,50 @@ def mirrored_contour(contour):
     return out
 
 
+def fillet_chain(pts, radii):
+    """Lines through the points with a fillet of the given radius at each inner point: list of primitives from the
+    first to the last point (both kept)."""
+    prims, cur = [], np.array(pts[0], float)
+    for (a, v, b), r in zip(zip(pts, pts[1:], pts[2:]), radii):
+        a, v, b = (np.array(q, float) for q in (a, v, b))
+        u1, u2 = (a - v) / np.linalg.norm(a - v), (b - v) / np.linalg.norm(b - v)
+        half = math.acos(float(np.clip(u1 @ u2, -1.0, 1.0))) / 2
+        t1, t2 = v + u1 * r / math.tan(half), v + u2 * r / math.tan(half)
+        c = v + (u1 + u2) / np.linalg.norm(u1 + u2) * r / math.sin(half)
+        mid = c + (v - c) / np.linalg.norm(v - c) * r
+        prims.append({"type": "line", "start": cur.tolist(), "end": t1.tolist()})
+        prims.append({"type": "arc", "start": t1.tolist(), "mid": mid.tolist(), "end": t2.tolist(), "center": c.tolist(),
+                      "r": r})
+        cur = t2
+    prims.append({"type": "line", "start": cur.tolist(), "end": [float(q) for q in pts[-1]]})
+    return prims
+
+
+def mirrored_chain(prims):
+    """Mirror image (x -> -x) of a chain of primitives, in the opposite direction."""
+    out = []
+    for q in reversed(prims):
+        m = {"type": q["type"], "start": [-q["end"][0], q["end"][1]], "end": [-q["start"][0], q["start"][1]]}
+        if q["type"] == "arc":
+            m.update(mid=[-q["mid"][0], q["mid"][1]], center=[-q["center"][0], q["center"][1]], r=q["r"])
+        out.append(m)
+    return out
+
+
+def plate_outline(g0):
+    """Outline of the chassis plate: the narrow parts of the speedrun plate at both ends, the corners between the axles
+    after REAR_CORNER_Y, REAR_EDGE, FRONT_EDGE and FRONT_SLANT (right side, the left side mirrored)."""
+    o = g0["outline"]
+    assert abs(FRONT_SLANT - FRONT_EDGE[1] - FRONT_EDGE[0]) < 1e-9, "FRONT_EDGE does not lie on FRONT_SLANT"
+    rear0, front0 = o[15]["start"], o[23]["end"]           # right side: start of the rear and end of the front narrow edge
+    side = o[19]["start"][0]
+    xr, xf = rear0[0], front0[0]
+    chain = [rear0, (xr, REAR_CORNER_Y), REAR_EDGE, (side, REAR_EDGE[1]), (side, FRONT_EDGE[1]), FRONT_EDGE,
+             (xf, FRONT_SLANT - xf), front0]
+    right = fillet_chain(chain, OUTLINE_RADII)
+    return o[4:15] + right + o[24:39] + mirrored_chain(right)
+
+
 def dual_plate_geometry():
     """Geometry data of the chassis plate with the longer motor window, the mirrored window, H37, the holes of the
     battery trays and without the closed holes. Returns (geometry of the dual motor setup, original geometry)."""
@@ -174,7 +242,9 @@ def dual_plate_geometry():
     g["basis"] = ("dual motor setup: " + g0["basis"] + "; second motor window on the left side (mirrored), new hole H37 (H09 "
                   "mirrored), holes H11, H12, H14, H15 closed (motor window), holes H13, H16, H20 closed (not used); holes H38 to H45 of the 2 battery trays on the outer parts; holes H46 "
                   "to H49 of the 2 centre shaft supports; carbon "
-                  "plate 3.0 mm, bottom face 1.0 mm below the bottom face of the speedrun plate")
+                  "plate 3.0 mm, bottom face 1.0 mm below the bottom face of the speedrun plate; outline between the "
+                  f"axles extended: full width from y = {REAR_EDGE[1]:g} to {FRONT_EDGE[1]:g} (5 mm to the tyres)")
+    g["outline"] = plate_outline(g0)
     g["cutouts"]["window_left"] = mirrored_contour(g0["cutouts"]["window"])
     g["thickness"] = PLATE_THICKNESS
     g["holes"] = ([h for h in g0["holes"] if h["id"] not in CLOSED_HOLES + UNUSED_HOLES] + [dict(NEW_HOLE)]
@@ -469,6 +539,88 @@ def drawing(path, r):
     plt.close(fig)
 
 
+# ------------------------------------------------------------------ plan view check of the outline
+def outline_polyline(prims):
+    """Closed polyline of an outline (lines exact, arcs with 48 segments)."""
+    pts = []
+    for q in prims:
+        pts += [tuple(pt) for pt, _ in contour_samples(q, 2 if q["type"] == "line" else 49)][:-1]
+    return np.array(pts)
+
+
+def segment_distance(pts, a, b):
+    """Smallest distance of each point to the segments a[i]-b[i]."""
+    ab = b - a
+    l2 = np.maximum((ab * ab).sum(1), 1e-12)
+    d = np.empty(len(pts))
+    for i in range(0, len(pts), 1000):
+        q = pts[i:i + 1000, None, :]
+        t = np.clip(((q - a) * ab).sum(2) / l2, 0.0, 1.0)
+        d[i:i + 1000] = np.linalg.norm(a + ab * t[..., None] - q, axis=2).min(axis=1)
+    return d
+
+
+def wheel_clearance(by, geom, geom0):
+    """Plan view clearance of the outline of the chassis plate (both sides):
+    * to the tyres (TYRE as a rectangle in the plan view, at any height of the wheel): rear tyres fixed, front tyres
+      turned from -STEER to +STEER degrees about the kingpin (vertical axis, the caster is neglected); whole outline;
+    * to the parts that move with the wheels (wishbones, hub carriers, C-hubs, knuckles turned with the steering,
+      dampers, sway bar links, drive shafts, camber links): edges that differ from the speedrun plate only (the parts
+      above the narrow parts are those of the speedrun chassis). Negative: the part lies over the plate.
+    Returns (results, errors); results: list of (item, side, distance, required, where)."""
+    from matplotlib.path import Path
+    poly, poly0 = outline_polyline(geom["outline"]), outline_polyline(geom0["outline"])
+    a, b = poly, np.roll(poly, -1, axis=0)
+    a0, b0 = poly0, np.roll(poly0, -1, axis=0)
+    same = (segment_distance(a, a0, b0) < 1e-3) & (segment_distance(b, a0, b0) < 1e-3)
+    ca, cb = a[~same], b[~same]                                    # changed edges
+    inside, inside0 = Path(poly).contains_points, Path(poly0).contains_points
+    r, w = TYRE[0] / 2, TYRE[1] / 2
+    res, errors = [], []
+
+    def turn(q, centre, ang):
+        c, s = math.cos(math.radians(ang)), math.sin(math.radians(ang))
+        d = q - centre
+        return np.c_[centre[0] + c * d[:, 0] - s * d[:, 1], centre[1] + s * d[:, 0] + c * d[:, 1]]
+
+    def report(item, side, pts, d, need):
+        i = int(np.argmin(d))
+        res.append((item, side, float(d[i]), need, tuple(pts[i])))
+        if d[i] < need:
+            errors.append(f"{item} {side}: {d[i]:.2f} mm in the plan view (required {need:g} mm)")
+
+    for side in ("right", "left"):
+        sx = 1 if side == "right" else -1
+        kp = by[f"running gear kingpins End A {side}"].BoundingBox().center
+        kp = np.array([kp.x, kp.y])
+        angles = np.arange(-STEER, STEER + 0.01, 1.0)
+        for end in ("B", "A"):
+            hub = by[f"running gear hex hub 12 End {end} {side}"].BoundingBox()
+            xc = hub.xmax - HUB_TO_CENTRE if side == "right" else hub.xmin + HUB_TO_CENTRE
+            yc = by[f"running gear wheel bearings 5x10x4 End {end} {side}"].BoundingBox().center.y
+            t = np.linspace(-1.0, 1.0, 241)
+            rect = np.r_[np.c_[xc + w * t, yc - r + 0 * t], np.c_[xc + w + 0 * t, yc + r * t],
+                         np.c_[xc + w * t, yc + r + 0 * t], np.c_[xc - w + 0 * t, yc + r * t]]
+            tyre = rect if end == "B" else np.vstack([turn(rect, kp, ang) for ang in angles])
+            d = segment_distance(tyre, a, b)
+            report(f"tyre End {end}" + (f" (turned +-{STEER:g} deg)" if end == "A" else ""), side, tyre,
+                   np.where(inside(tyre), -d, d), TYRE_CLEAR)
+            moving = []
+            for nm, s in by.items():
+                if f"End {end} {side}" not in nm or any(k in nm for k in FIXED_AT_CORNER):
+                    continue
+                v, _ = s.tessellate(0.2)
+                q = np.array([[p.x, p.y] for p in v])
+                if end == "A" and any(k in nm for k in STEERED):
+                    q = np.vstack([turn(q, kp, ang) for ang in angles[::3]])
+                moving.append(q[sx * q[:, 0] > 0])
+            q = np.vstack(moving)
+            q = q[~inside0(q)]                                         # parts over the speedrun plate: unchanged
+            d = segment_distance(q, ca, cb)
+            report(f"moving parts End {end}", side, q, np.where(inside(q), -d, d), PART_CLEAR)
+    return res, errors
+
+
 # ------------------------------------------------------------------ main
 def build_and_check(out):
     t0 = time.time()
@@ -554,6 +706,17 @@ def build_and_check(out):
     print(f"interference check of the {len(new)} new or changed parts with all {len(parts)} parts: largest "
           f"{worst:.4f} mm3")
     names = {q[0]: q[2] for q in parts}
+    errors = [f"interference {worst:.4f} mm3"] if worst > 1e-4 else []
+    wheel, wheel_errors = wheel_clearance(names, geom, geom0)
+    errors += wheel_errors
+    for item, side, d, need, (wx, wy) in wheel:
+        print(f"  wheel clearance (plan view) of the chassis plate, {item} {side}: {d:.2f} mm at x = {wx:.1f}, y = {wy:.1f} "
+              f"(required {need:g} mm)")
+    tyre_min = min(d for item, _, d, _, _ in wheel if item.startswith("tyre"))
+    part_min = min(d for item, _, d, _, _ in wheel if item.startswith("moving parts"))
+    print(f"wheel clearance of the chassis plate: smallest {tyre_min:.2f} mm to the tyres, {part_min:.2f} mm to the "
+          f"moving parts")
+    side0 = geom0["outline"][19]
     ml, mr, pl, pt = f"{MOTOR_NAME} left", "dual motor mount", f"pinion {PINION_TEETH}T left", "chassis plate (2 motor windows)"
     cl = {}
     for a, b in ((ml, pt), (ml, "speedrun top brace"), (ml, "cup joint End B"), (ml, f"{MOTOR_NAME} right"),
@@ -585,11 +748,16 @@ def build_and_check(out):
         f"{' and '.join(f'{w:.2f}' for w in walls.values())} mm and their countersinks open into the window: these {len(CLOSED_HOLES)} holes "
         f"are closed. {', '.join(UNUSED_HOLES[:-1])} and {UNUSED_HOLES[-1]} are not used and closed. New holes H38 to H45 for the 2 battery trays on the outer parts (x = +-{TRAY_HOLES_X[0]:g} and "
         f"+-{TRAY_HOLES_X[1]:g} mm, y = {TRAY_HOLES_Y[0]:g} and {TRAY_HOLES_Y[1]:g} mm), H46 to H49 for the 2 centre "
-        f"shaft supports (x = {SUPPORT_HOLES[0]['x']:g} mm, y = " + ", ".join(f"{h['y']:g}" for h in SUPPORT_HOLES) + " mm).",
+        f"shaft supports (x = {SUPPORT_HOLES[0]['x']:g} mm, y = " + ", ".join(f"{h['y']:g}" for h in SUPPORT_HOLES) + " mm). "
+        f"Outline: the corners between the axles are extended, full width from y = {REAR_EDGE[1]:g} to "
+        f"{FRONT_EDGE[1]:g} mm (speedrun plate: {side0['start'][1]:.1f} to {side0['end'][1]:.1f} mm).",
         "Checks",
         f"* No overlap of the new or changed parts (plate, mount, spur gear, 2 motors, 2 shafts, 2 pinions, front "
         f"splitter, 2 centre shaft supports) with the "
         f"{len(parts) - len(new)} other parts of the assembly (largest {worst:.4f} mm3).",
+        f"* Wheel clearance of the chassis plate (plan view): {tyre_min:.2f} mm to the tyres (front tyres turned "
+        f"+-{STEER:g} deg; required {TYRE_CLEAR:g} mm), {part_min:.2f} mm from the changed edges to the parts that move "
+        f"with the wheels (required {PART_CLEAR:g} mm).",
         f"* Clearances: motor to chassis plate {cl[(ml, pt)]:.2f} mm (between the mount face and the window, as with "
         f"the single mount), motor to top brace {cl[(ml, 'speedrun top brace')]:.2f} mm, motor to cup joint End B "
         f"{cl[(ml, 'cup joint End B')]:.2f} mm, between the motors {cl[(ml, f'{MOTOR_NAME} right')]:.1f} mm, pinion to "
@@ -607,7 +775,7 @@ def build_and_check(out):
         f"moved clear of H11 to H15.",
     ]
     return {"parts": parts, "p": p, "lay": lay, "centre": centre, "range": (x0, x1), "dual": dual, "single": single,
-            "cap": cap, "geom": geom, "geom0": geom0, "notes": notes}
+            "cap": cap, "geom": geom, "geom0": geom0, "notes": notes, "errors": errors}
 
 
 def main():
@@ -621,6 +789,10 @@ def main():
         png = PA.out(args.docs, PA.DRAWING)
         drawing(png, r)
         print(f"wrote {png}")
+    if r["errors"]:
+        print("checks: FAILED - " + "; ".join(r["errors"]))
+        sys.exit(1)
+    print("checks: passed")
 
 
 if __name__ == "__main__":
