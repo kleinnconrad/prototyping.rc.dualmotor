@@ -12,7 +12,8 @@
   z = -1.0, so all parts on the plate keep their positions. Holes H38 to H45 for the 2 battery trays on the outer
   parts of the plate (generate_battery_trays_dual_motor.py), holes H46 to H49 for the 2 centre shaft supports
   (generate_shaft_support_dual_motor.py).
-* 2 motors Castle 1406 4600KV (simple bodies: can 36 x 49.5 mm, shaft 3.175 mm; specs/electronics/brushless_combo)
+* 2 motors Hobbywing QuicRun 3652SL G2 4000KV (simple bodies: can 36 x 52 mm, shaft 3.175 mm;
+  specs/electronics/brushless_combo)
   with pinions 45T 48DP (simplified tooth profile as the spur gear) on the steel spur gear 68T (the spur gear 72T of the
   speedrun assembly is replaced; specs/mechanics/carten_t410r/drivetrain/spec_gearing.yaml): standard centre distance
   plus a backlash of 0.15 mm, motor axes on the height of the pinion axis.
@@ -69,9 +70,9 @@ PINION_TEETH = 45                       # 45T on 68T, ratio 1.51 (owner, 2026-12
 PINION_FACE = 6.0                       # face width of the pinion (assumed)
 PINION_HUB = (14.0, 1.8)                # hub of the pinion with the set screw: diameter, length (assumed)
 BACKLASH = 0.15                         # centre distance above the standard value (the simplified teeth are clear)
-MOTOR_D, MOTOR_L, MOTOR_SHAFT = 36.0, 49.5, 3.175     # Castle 1406 4600KV (spec_brushless_combo.yaml)
-MOTOR_SHAFT_LEN = 15.0                  # length of the motor shaft from the face of the motor (Castle 1406)
-MOTOR_NAME = "motor 1406"
+MOTOR_D, MOTOR_L, MOTOR_SHAFT = 36.0, 52.0, 3.175     # Hobbywing QuicRun 3652SL G2 4000KV (spec_brushless_combo.yaml)
+MOTOR_SHAFT_LEN = 15.0                  # length of the motor shaft from the face of the motor (3652SL G2)
+MOTOR_NAME = "motor 3652SL"
 NEW_HOLE = {"id": "H37", "x": -45.333, "y": 62.475}   # H09 mirrored
 CLOSED_HOLES = ("H11", "H12", "H14", "H15")       # in or beside the new motor window
 UNUSED_HOLES = ("H13", "H16", "H20")               # not used in the dual motor setup: closed (owner, 2026-12-15)
@@ -86,10 +87,11 @@ BATTERY_HOLES = [{"id": f"H{38 + 4 * k + j}", "x": sx * xh, "y": yh}
                  for j, (yh, xh) in enumerate((y, x) for y in TRAY_HOLES_Y for x in TRAY_HOLES_X)]
 # holes of the 2 centre shaft supports (shaft_support_dual_motor_parameters.json, supports): on the line of the closed
 # holes H13 and H16 (x = -4.5), 8.0 mm in front of and behind each bearing, so that the bearing lies in the middle
-# between its holes, as on the speedrun support. Support 1 behind the motors (bearing y = 119.5), support 2 at
-# mid-span of the centre driveshaft (bearing y = 162.5); layout B of the study (owner, 2026-12-16).
+# between its holes, as on the speedrun support. Support 1 behind the motors (bearing y = 119.5), support 2 between
+# the ESCs and the servo mount (bearing y = 166.5, 4.0 mm beyond mid-span: the ESCs of the QuicRun combos take
+# 39.8 mm along the car; owner, 2026-12-16).
 SUPPORT_HOLES = [{"id": "H46", "x": -4.5, "y": 111.5}, {"id": "H47", "x": -4.5, "y": 127.5},
-                 {"id": "H48", "x": -4.5, "y": 154.5}, {"id": "H49", "x": -4.5, "y": 170.5}]
+                 {"id": "H48", "x": -4.5, "y": 158.5}, {"id": "H49", "x": -4.5, "y": 174.5}]
 NEW_IDS = {"H37"} | {h["id"] for h in BATTERY_HOLES + SUPPORT_HOLES}
 DENSITY = {"6082": 2.70, "7075": 2.81, "carbon": 1.6}       # chassis plate: carbon (owner, 2026-12-15)
 # chassis plate: carbon plate 3.0 mm (owner, 2026-12-15). Its top face stays where the top face of the speedrun
@@ -379,7 +381,7 @@ def drawing(path, r):
     ax.text(0, 4.0, "bearing in\nthe U notch", ha="center", va="center", fontsize=7)
     ax.annotate("cap (unchanged, 2 x M3x18 from the top brace)", (-p["cap_w"] / 2 + 1, p["mount_low_top"] + 6),
                 (-58, 41), fontsize=7.5, ha="left", va="center", arrowprops=dict(arrowstyle="-", lw=0.5))
-    ax.text(centre + 12, z + 21, f"motors 1406 (dotted),\npinions {PINION_TEETH}T (dashed)", fontsize=7.5, ha="left")
+    ax.text(centre + 12, z + 21, f"motors 3652SL (dotted),\npinions {PINION_TEETH}T (dashed)", fontsize=7.5, ha="left")
     ax.text(0, z + spur_od / 2 + 0.5, f"spur gear {SPUR_TEETH}T (dashed)", ha="center", va="bottom",
             fontsize=7)
     ax.axhline(PLATE_T, color="#666", lw=0.6)
@@ -404,6 +406,7 @@ def drawing(path, r):
                        ec="#1d2025", lw=0.6, alpha=0.45, zorder=1))
     ax.text(bb.xmax + 1.5, m0 - 1.0, "dual motor\nmount", ha="left", va="top", fontsize=7)
     ids = {h["id"] for h in geom["holes"]}
+    drawn = [(q["x"], q["y"]) for q in geom["holes"] if q["y"] <= 236]
     for h in g0["holes"] + [dict(NEW_HOLE)] + [dict(q) for q in BATTERY_HOLES + SUPPORT_HOLES]:
         if h["y"] > 236:
             continue
@@ -422,13 +425,16 @@ def drawing(path, r):
         if abs(x) > 60:                                     # holes of the battery trays: label above the hole
             ax.text(x, y + 4.2, h["id"], fontsize=6.5, ha="center", va="center", color="#1e8449", zorder=5)
             continue
-        ax.text(x + 3.6, y + (2.6 if abs(y - NEW_HOLE["y"]) < 1 else 0), h["id"] + (" (new)" if new else ""),
+        # label on the left side if another hole lies just right of this one (H49 beside H17)
+        busy = any(0 < ox - x < 16 and abs(oy - y) < 4 for ox, oy in drawn)
+        ax.text(x - 3.6 if busy else x + 3.6, y + (2.6 if abs(y - NEW_HOLE["y"]) < 1 else 0),
+                h["id"] + (" (new)" if new else ""), ha="right" if busy else "left",
                 fontsize=7, va="center", color="#1e8449" if new else "#1d2025", zorder=5)
     for sx in (1, -1):
         xm = sx * centre
         ax.add_patch(MPoly([(xm - MOTOR_D / 2, m1), (xm + MOTOR_D / 2, m1), (xm + MOTOR_D / 2, m1 + MOTOR_L),
                             (xm - MOTOR_D / 2, m1 + MOTOR_L)], closed=True, fill=False, ec="#2c5d8a", lw=0.9, ls=":"))
-        ax.text(xm + sx * 3.5, m1 + MOTOR_L / 2 + 3, "motor 1406 (dotted)", ha="center", va="center", fontsize=7,
+        ax.text(xm + sx * 3.5, m1 + MOTOR_L / 2 + 3, "motor 3652SL (dotted)", ha="center", va="center", fontsize=7,
                 color="#2c5d8a", rotation=90)
     wl = prims_polyline(geom["cutouts"]["window_left"])
     ax.annotate("new motor window\n(window of the right\nside mirrored)",
@@ -563,7 +569,7 @@ def build_and_check(out):
         f"hook; plate {p['mount_t']:g} mm (y = {lay['mount'][0]:.2f} to {lay['mount'][1]:.2f} mm), "
         f"{bb.xmax - bb.xmin:.1f} mm wide, {bb.zmax - PLATE_T:.1f} mm above the chassis plate. Bearing seat, cap and "
         f"screws of the cap unchanged. 3 screws M3 from below: H09, H10 and the new hole H37 (H09 mirrored).",
-        f"* Motors: 2 x Castle 1406 4600KV (simple bodies {MOTOR_D:g} x {MOTOR_L:g} mm, shaft {MOTOR_SHAFT:g} mm) at x = "
+        f"* Motors: 2 x Hobbywing QuicRun 3652SL G2 4000KV (simple bodies {MOTOR_D:g} x {MOTOR_L:g} mm, shaft {MOTOR_SHAFT:g} mm) at x = "
         f"+-{centre:.2f} mm, z = {lay['z']:.2f} mm (pinion axis); pinions {PINION_TEETH}T on the steel spur gear "
         f"{SPUR_TEETH}T (ratio {SPUR_TEETH / PINION_TEETH:.2f}), centre distance {centre - BACKLASH:.2f} mm + "
         f"{BACKLASH:.2f} mm backlash. Usable range of the long holes per side: {x0:.2f} to {x1:.2f} mm. Both motors "

@@ -1,8 +1,8 @@
 {
-  "part": "Centre shaft supports of the dual motor setup: 2 bridges, each with one ball bearing on the centre driveshaft (support 1 behind the motors, support 2 at mid-span). Own parts of the dual motor setup, derived from the speedrun centre shaft support (repository prototyping.rc.speedrun, verified in the car): the same bearing seat, upright, bar and split sleeve, generated with its script (scripts/cad/generate_shaft_support.py). MJF 3D print in nylon PA12.",
+  "part": "Centre shaft supports of the dual motor setup: 2 bridges, each with one ball bearing on the centre driveshaft (support 1 behind the motors, support 2 between the ESCs and the servo mount). Own parts of the dual motor setup, derived from the speedrun centre shaft support (repository prototyping.rc.speedrun, verified in the car): the same bearing seat, upright, bar and split sleeve, generated with its script (scripts/cad/generate_shaft_support.py). MJF 3D print in nylon PA12.",
   "units": "mm",
   "coordinate_system": "Chassis plate coordinates (assembly): x across the car (+x right side seen toward End A), y along the car (End B at y = 0, End A front), z = 0 bottom face of the speedrun chassis plate (the carbon plate of the dual motor setup lies at z = -1.0 to 2.0).",
-  "design": "Layout B of the study scripts/dual_motor/study_second_shaft_bearing.py (owner, 2026-12-16: Castle combos 1406 4600KV with 45T on 68T, approx. 165 km/h at 11.1 V; with one bearing between the motors the centre driveshaft reaches its critical speed). In front of the ESCs there is no space for a bearing (fixed post of the servo mount 2.5 mm beside the shaft, servo, servo link, steering bridge). The Castle motors (49.5 mm long) and the Mamba X ESCs (35.2 mm along the car, crosswise) free the space: support 1 stands directly behind the motors, the ESCs follow toward End A, support 2 stands at mid-span between the ESCs and the servo mount. Each support: bar below the shaft between the ESCs, fixed with 2 countersunk screws M3x10 from below through 2 holes of the chassis plate, 8.0 in front of and behind its bearing (the bearing lies in the middle between the holes, as on the speedrun support); bar 24.0 long. Bearing seat, upright, bar profile and split sleeve as on the speedrun support. Before (2026-12-15): one support at y = 125.9 on H46 and H47 (y = 117.9 and 133.9).",
+  "design": "Layout B of the study scripts/dual_motor/study_second_shaft_bearing.py (owner, 2026-12-16: Castle combos 1406 4600KV with 45T on 68T, approx. 165 km/h at 11.1 V; with one bearing between the motors the centre driveshaft reaches its critical speed). In front of the ESCs there is no space for a bearing (fixed post of the servo mount 2.5 mm beside the shaft, servo, servo link, steering bridge). Support 1 stands directly behind the motors, the ESCs (crosswise) follow toward End A, support 2 stands between the ESCs and the servo mount. Combos (owner, 2026-12-16, for the costs): Hobbywing QuicRun 3652SL G2 4000KV (52 mm long) with QuicRun WP 10BL120 G2 (39.8 mm along the car, Castle Mamba X 35.2 mm): support 2 4.0 mm toward End A (bearing y = 166.5 instead of 162.5 at mid-span), approx. 143.5 km/h at 11.1 V. Each support: bar below the shaft between the ESCs, fixed with 2 countersunk screws M3x10 from below through 2 holes of the chassis plate, 8.0 in front of and behind its bearing (the bearing lies in the middle between the holes, as on the speedrun support); bar 24.0 long. Bearing seat, upright, bar profile and split sleeve as on the speedrun support. Before (2026-12-15): one support at y = 125.9 on H46 and H47 (y = 117.9 and 133.9).",
   "source_codes": {
     "owner": "Answer of the owner",
     "plate": "Hole pattern of the speedrun chassis plate (chassis_plate_speedrun_wide_motor10_geometry.json)",
@@ -25,7 +25,7 @@
         },
         {
           "name": "2",
-          "bearing_y": 162.5,
+          "bearing_y": 166.5,
           "mount_holes": [
             "H48",
             "H49"
@@ -33,7 +33,7 @@
         }
       ],
       "source": "derived",
-      "note": "Bearing axis along the car and holes of the chassis plate of each support (new holes, generate_dual_motor.py; on the line of the closed holes H13 and H16, x = -4.5; 8.0 in front of and behind the bearing; countersunk on the bottom face). Support 1: bearing at y = 119.5 (0.24 of the span from the rear pin), the upright 1.5 behind the ends of the motors (y = 114.98), the ESCs 0.5 in front of it; holes H46 (-4.5, 111.5) between the motors and H47 (-4.5, 127.5) between the ESCs. Support 2: bearing at y = 162.5, mid-span of the shaft (y = 162.47); holes H48 (-4.5, 154.5) between the ESCs and H49 (-4.5, 170.5) beside the fixed post of the servo mount."
+      "note": "Bearing axis along the car and holes of the chassis plate of each support (new holes, generate_dual_motor.py; on the line of the closed holes H13 and H16, x = -4.5; 8.0 in front of and behind the bearing; countersunk on the bottom face). Support 1: bearing at y = 119.5 (0.24 of the span from the rear pin), the upright (y = 116.5 to 122.5) beside the ends of the motors (y = 117.48; 1.09 to the motors), the ESCs 0.5 in front of it; holes H46 (-4.5, 111.5) between the motors and H47 (-4.5, 127.5) between the ESCs. Support 2: bearing at y = 166.5 (0.52 of the span; mid-span y = 162.47), the upright 0.5 in front of the ESCs (y = 162.8) and 1.15 behind the fixed post of the servo mount (y = 170.65); holes H48 (-4.5, 158.5) between the ESCs and H49 (-4.5, 174.5) beside the fixed post of the servo mount. Before (2026-12-16, Castle Mamba X): support 2 at y = 162.5 on H48 (-4.5, 154.5) and H49 (-4.5, 170.5)."
     },
     "bearing_name": {
       "value": "6700ZZ",
@@ -104,7 +104,7 @@
         4.0
       ],
       "source": "design",
-      "note": "Bar on the chassis plate between the two holes, below the shaft (as the speedrun support): left face, right face (1.0 and 5.5 clearance to the ESCs at x = -9.5 and 9.5), height above the chassis plate (top face 2.2 below the shaft; below the shaft the trough of the bearing path, 4.6 from the shaft), length beyond the hole centres."
+      "note": "Bar on the chassis plate between the two holes, below the shaft (as the speedrun support): left face, right face (0.5 and 5.0 clearance to the ESCs at x = -9.0 and 9.0), height above the chassis plate (top face 2.2 below the shaft; below the shaft the trough of the bearing path, 4.6 from the shaft), length beyond the hole centres."
     },
     "screw_hole": {
       "value": [

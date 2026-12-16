@@ -1,64 +1,75 @@
 spec:
   meta:
-    brand: Castle Creations
-    model: Mamba X 25.2V WP ESC with 1406 4600KV sensored motor (combo 010-0155-01), 2 pieces
-    type: Brushless combo (sensored), one combo per motor
+    brand: Hobbywing
+    model: QuicRun WP 10BL120 G2 ESC with QuicRun 3652SL G2 4000KV sensorless motor (combo 38030208), 2 pieces
+    type: Brushless combo (sensorless), one combo per motor
     description: Specification of the brushless powertrain of the dual motor setup on 3S (2 motors on one spur gear,
       one 3S LiPo per combo).
-    decision_status: 'Owner, 2026-12-16: Castle combo with high KV, pinion 45T on the spur gear 68T. 4600KV is the
-      highest KV of the Castle 1406 that is rated for 3S (6900KV: 2S only; 5700KV: voltage rating not confirmed).'
+    decision_status: 'Owner, 2026-12-16: Hobbywing QuicRun combo instead of the Castle combo, for the costs: EUR 87 to
+      99 per combo (EUR 174 to 198 for 2) against approx. USD 300 per Castle combo (approx. USD 600 for 2). Pinion 45T
+      on the spur gear 68T. Theoretical top speed approx. 143.5 km/h instead of 165 km/h at 11.1 V. Alternative: Castle
+      combo (spec_brushless_combo_alternative_castle.yaml).'
+    selection_note: 'Survey of combos with high KV on 3S (2026-12-16). Within the limits of the manufacturers on 3S:
+      Castle 1406 4600KV with Mamba X (approx. USD 300 per combo), Hobbywing EZRun 3652SD G3 4100KV with EZRun MAX10 G2
+      80A (max. 4200KV on 3S; EUR 124 to 142 per combo; motor 37 mm over the cooling fins: the motor windows of
+      the chassis plate have 0.04 mm clearance to a 36 mm motor) and this combo (ESC max. 4000KV on 3S). Not on 3S: Robitronic Razer ten 3652 4600KV
+      (2S only; its ESC Razer ten G2 60A max. 3500KV on 3S), Tekin Pro4 4600KV (2S only), Hobbywing 3652 motors with
+      5400KV (2S only), Castle 1406 5700KV (3S only for limited runs).'
   properties:
     electronic_speed_controller_esc:
-      type: Brushless ESC (sensored and sensorless), data logging
-      ampere_continuous: Not published by Castle
-      lipo_support: 2S - 6S (25.2 V); with the 1406 4600KV motor max. 3S
-      bec_voltage: '5.25 V - 8.0 V adjustable, 8 A peak (CAUTION: set to 6.0 V, the Savöx SC-1252MG+ servo is rated
-        for 4.8 V - 6.0 V; at the Y junction the red wire of one ESC is removed, so that the 2 BEC outputs do not work
-        in parallel)'
-      connector_system_battery: None from the factory (solder XT60, as the batteries of the dual motor setup)
+      type: Brushless ESC (sensorless), waterproof
+      ampere_continuous: 120A
+      lipo_support: 2S - 3S; motor limit on 3S max. 4000KV (36 mm motors, retailer data)
+      bec_voltage: '6.0 V or 7.4 V (switchable - CAUTION: leave at 6.0 V, the Savöx SC-1252MG+ servo is rated for
+        4.8 V - 6.0 V; at the Y junction the red wire of one ESC is removed, so that the 2 BEC outputs do not work in
+        parallel)'
+      connector_system_battery: XT60 (soldered from the factory for the G2 combo, as the batteries of the dual motor
+        setup)
       connector_system_motor: 4.0mm bullet
-      dimensions: 54.4 x 35.2 x 30.0 mm (with the removable 30 mm fan), 101 g with wires (retailer data)
-      reference_model: Castle Creations Mamba X (010-0155-00)
-      packaging_note: Crosswise behind the motors (electronics layout of the CAD model, layout B), x = +-9.0 to +-63.4
-        mm, y = 123.0 to 158.2 mm; 35.2 mm along the car (the Hobbywing WP10BL120 G2 of the earlier layout 39.8 mm), so
-        that the 2 centre shaft supports stand before and behind the ESCs. Clearances 0.50 mm to the supports, 0.70 mm
-        to the battery trays.
-      data_logging: Current, voltage, rpm and temperature per ESC (Castle Link). Use it to compare the load and the
-        temperature of the 2 motors and to read the motor rpm at top speed.
+      dimensions: 52.8 x 39.8 x 38.2 mm with the fan shroud, 119 g with wires (manufacturer data)
+      reference_model: Hobbywing QuicRun WP 10BL120 G2 (the ESC of the speedrun car)
+      packaging_note: Crosswise behind the motors (electronics layout of the CAD model, layout B), x = +-9.0 to +-61.8
+        mm, y = 123.0 to 162.8 mm. 39.8 mm along the car (Castle Mamba X 35.2 mm), so centre shaft support 2 stands
+        4.0 mm beyond mid-span of the centre driveshaft (bearing y = 166.5 mm, 1.15 mm to the fixed post of the servo
+        mount). Clearances 0.50 mm to the supports, 2.30 mm to the battery trays, 3.25 mm to the top brace.
       synchronisation: Both ESCs get the same throttle signal (Y cable on channel 2). Identical settings and throttle
-        calibration on both ESCs; the sensored motors start in step.
+        calibration on both ESCs. Sensorless motors - each ESC finds the position of its rotor from the voltage of the
+        turning motor; the start from standstill is less smooth than with sensored motors. To be tested with the 2
+        motors on one spur gear.
+      temperature_check: No data logging. Check the temperature of the ESCs and the motors after each run (infrared
+        thermometer); keep the motors below 80 degC.
       shopping_item:
         add_to_list: true
         quantity: 2
-        item_name: Castle Creations Mamba X Sensored 25.2V WP ESC + 1406 4600KV combo (010-0155-01)
+        item_name: Hobbywing QuicRun combo WP 10BL120 G2 with 3652SL G2 4000KV (38030208)
         category: Drivetrain & Electronics
-        reference_link: https://amainhobbies.com/castle-creations-mamba-x-1-10-brushless-combo-w-1406-sensored-motor-cse010-0155-01/p578315
-        estimated_price_eur: null
-        price_note: Approx. USD 300 per combo (new, eBay listing, 2026-12-16); EUR price not checked
+        reference_link: https://shop.robitronic.com/en/hobbywing-combo-wp10bl120g2-hw38030208
+        estimated_price_eur: 87.0
+        price_note: EUR 86.90 to 99.00 per combo (Robitronic, RC-Modelshop, Racerc.gr; 2026-12-16)
     brushless_motor:
-      size: 1406 (36 mm diameter, 49.5 mm length)
-      kv_rating: 4600KV
+      size: 3652 (36 mm diameter, 52 mm length)
+      kv_rating: 4000KV
       lipo_support: 2S - 3S
-      shaft_diameter: 3.17 mm (1/8 inch), 15 mm long (requires 48dp pinions with 1/8 inch bore)
-      pole_count: 4-Pole, sensored
-      weight: approx. 197 g with wires
-      motor_rpm: 51,060 RPM at 11.1 V, 57,960 RPM at 12.6 V (no load; Castle lists max. 100,000 RPM)
-      reference_model: Castle Creations 1406-4600KV sensored (060-0056-00)
+      shaft_diameter: 3.175 mm (1/8 inch), 15 mm long (requires 48dp pinions with 1/8 inch bore)
+      pole_count: 4-Pole, sensorless
+      weight: approx. 224 g (manufacturer data)
+      no_load_current: 5.3 A (manufacturer manual)
+      motor_rpm: 44,400 RPM at 11.1 V, 50,400 RPM at 12.6 V (no load; no maximum rpm published)
+      reference_model: Hobbywing QuicRun 3652SL G2 4000KV (30404401)
       thermal_tolerance: 'Estimate: 2 motors share the load, wheel load per motor approx. 13.4 % (100 / (2 x 3.73)).
-        At their top speed (approx. 165 km/h instead of 127 km/h) the drag is approx. 1.7 times higher; each 1406
-        carries approx. 10 % more current than the single 3660 of the speedrun car at its top speed, with 30 % less
-        mass. Not verified: check the
-        temperature (data logging) after each run, keep the motor below 80 degC.'
+        Current per ESC at 143.5 km/h approx. 30 to 40 A (drag area 0.012 to 0.016 m2, 72 % efficiency in total),
+        within the 120 A of the ESC. Not verified: check the temperature after each run, keep the motor below 80 degC.'
       mounting_note: 'Shaft length 15 mm: 14.35 mm are needed from the motor face to the far face of a pinion 6.0 mm
-        wide centred on the spur gear (CAD model; check with the real pinion). To be checked: screw pattern of the motor
-        against the long holes of the dual motor mount (25 mm, M3).'
+        wide centred on the spur gear (CAD model; check with the real pinion). Clearance 1.09 mm between the motors and
+        the upright of centre shaft support 1 (CAD check). To be checked: screw pattern of the motor against the long
+        holes of the dual motor mount (25 mm, M3).'
       shopping_item:
         add_to_list: false
     motor_pinion:
       type: Pinion gear, 1/8 inch bore
       pitch_profile: 48dp
       tooth_count: 45T
-      bore: 3.175 mm (1/8 inch, for the shaft of the Castle 1406)
+      bore: 3.175 mm (1/8 inch, for the shaft of the Hobbywing 3652SL G2)
       material: Hard coated aluminium
       material_note: No hardened steel 45T 48dp pinion with 1/8 inch bore was found (2026-12-16; the steel 45T
         RRP2045 has a 5 mm bore). The steel spur gear 68T requires a hardened steel pinion (spec_spur_gear of the

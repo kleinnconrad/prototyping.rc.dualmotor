@@ -185,7 +185,7 @@ def parts():
                                   ((ss_h[1], ss_b[1], 0), (ss_h[1], ss_b[1], ss_depth), "v", 8, f"{ss_depth:.2f} (depth)")])],
              notes=["2 identical supports of the centre driveshaft of the dual motor setup (the speedrun centre shaft support, "
                     f"drawing RC-SR-SS): support 1 behind the motors on {ss_n[0]} and {ss_n[1]} (bearing at y = {ssg['yc']:.1f}), "
-                    f"support 2 at mid-span on {ss_n2[0]} and {ss_n2[1]} (bearing at y = {ss_y2:.1f}); STEP files "
+                    f"support 2 between the ESCs and the servo mount on {ss_n2[0]} and {ss_n2[1]} (bearing at y = {ss_y2:.1f}); STEP files "
                     "shaft_support_dual_motor_1.step and _2.step in the assembly positions. Fixing of each support: 2 "
                     f"countersunk screws M3x{ss_sl:g} from below through the chassis plate ({ss_t:.1f} mm) into the blind holes "
                     f"Ø{ss_hd:g} x {ss_depth:g} (tapped M3, {ss_reach:.1f} of the screw in the hole). The bearing lies in the "
@@ -711,7 +711,7 @@ FOLDER_EXTRA = {
         "| `front_splitter_dual_motor_parameters.json` | Parameters of the front splitter with their sources |"],
     "cad/dual_motor/shaft_support": [
         "| `shaft_support_dual_motor_1.stl` | Mesh of the support (3D print, 2 pieces) |",
-        "| `shaft_support_dual_motor_2.step`, `.stl` | Support 2: the same part at mid-span (assembly position) |",
+        "| `shaft_support_dual_motor_2.step`, `.stl` | Support 2: the same part between the ESCs and the servo mount (assembly position) |",
         "| `shaft_support_dual_motor_sleeve_half.step`, `.stl` | One half of the split sleeve (4 halves for 2 supports) |",
         "| `shaft_support_dual_motor_parameters.json` | Parameters of the supports with their sources |"],
 }

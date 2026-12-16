@@ -1,13 +1,14 @@
 """Electronics layout of the dual motor setup: simple bodies for the checks, the wiring diagram and the renders.
 
 Adds the electronics to the assembly of the dual motor setup (assembly/dual_motor_assembly.step):
-* 2 ESCs (Castle Mamba X, 54.4 x 35.2 x 30.0 mm with the fan, retailer data; specs/electronics/brushless_combo), one
-  behind each motor (Castle 1406, 49.5 mm long), crosswise; layout B of the study study_second_shaft_bearing.py:
-  centre shaft support 1 between the motors and the ESCs, support 2 between the ESCs and the servo mount.
+* 2 ESCs (Hobbywing QuicRun WP 10BL120 G2, 52.8 x 39.8 x 38.2 mm with the fan shroud, manufacturer data;
+  specs/electronics/brushless_combo), one behind each motor (Hobbywing QuicRun 3652SL G2, 52 mm long), crosswise;
+  layout B of the study study_second_shaft_bearing.py: centre shaft support 1 between the motors and the ESCs,
+  support 2 between the ESCs and the servo mount.
 * 2 batteries shorty hardcase 3S (owner, 2026-12-16; up to 96 x 47 x 25 mm), on edge in the 2 battery trays on the outer parts of
   the chassis plate (generate_battery_trays_dual_motor.py), outside the ESC and the motor of each side. Each battery
   feeds the ESC on its side (battery leads with an XT60 connector pair).
-* Motor wires A, B, C from each ESC to its motor (the sensor cables of the Castle motors are not modelled).
+* Motor wires A, B, C from each ESC to its motor (sensorless motors: no sensor cables).
 * Receiver (Konect RG4CHWP, 4 channels; size 36 x 24 x 14 mm assumed) on the top plate of the servo mount.
 * Signal cables of both ESCs joined in a Y junction on the top brace, to channel 2 (throttle) of the receiver; servo
   cable to channel 1 (steering).
@@ -45,8 +46,8 @@ _DP = load_params(D.PARAMS)
 _LAY = D.layout(_DP, load_params(D.LOWER))
 MOTOR_X = (G.SPUR_TEETH + G.PINION_TEETH) / 2 * D.INCH / _DP["spur_dp"] + G.BACKLASH   # motor axes (45T on 68T): 30.05
 MOTOR_Z, MOTOR_R, MOTOR_END = _LAY["z"], G.MOTOR_D / 2, _LAY["mount"][1] + G.MOTOR_L   # end of the motors: y = 114.98
-ESC = (54.4, 35.2, 30.0)               # Castle Mamba X: length, width, height with the fan (retailer data)
-ESC_FAN = (30.0, 7.0)                  # fan on the top: size, height (assumed, within the total height)
+ESC = (52.8, 39.8, 38.2)               # Hobbywing QuicRun WP 10BL120 G2: length, width, height with the fan shroud
+ESC_FAN = (36.0, 8.2)                  # fan shroud on the top: size, height (assumed, within the total height)
 ESC_X0, ESC_Y0 = 9.0, 123.0            # inner end (beside the bar of the supports) and face toward the motor
 XT60 = (8.0, 24.0, 15.5)               # XT60 pair, plugged: thickness (x), length (y), width (z)
 XT60_X0, XT60_Y0, XT60_Z0 = 52.5, 92.6, 22.0   # beside the motor, 6.4 mm before the ESC
@@ -62,7 +63,7 @@ COLOURS = {"esc": P.rgb("esc"), "escfan": (0.22, 0.22, 0.24), "battery": P.rgb("
            "xt60": P.rgb("link"), "receiver": P.rgb("receiver"), "plug": (0.15, 0.15, 0.16),
            "junction": P.rgb("ghost"), "motorwire": P.rgb("wire"), "red": (0.85, 0.08, 0.08),
            "black": (0.08, 0.08, 0.09), "signal": P.rgb("signal"), "servocable": P.rgb("swaybar")}
-LABELS = {"esc": "ESC (2 x Castle Mamba X)", "battery": "battery shorty 3S (2 x, on edge)",
+LABELS = {"esc": "ESC (2 x Hobbywing QuicRun WP 10BL120 G2)", "battery": "battery shorty 3S (2 x, on edge)",
           "tray": "battery tray (2 x)", "strap": "velcro straps 20 mm",
           "xt60": "XT60 connector pair", "receiver": "receiver (4 channels) on the servo plate",
           "junction": "Y junction of the ESC signal cables", "motorwire": "motor wires A, B, C",
@@ -126,12 +127,14 @@ def electronics(plate_geom=None):
         parts += [(n, k, s, ()) for n, (k, s) in trays.items() if n.endswith(side)]
         motor = f"{G.MOTOR_NAME} {side}"
         # motor wires A, B, C: from the face of the ESC toward the motor, over the gap to the top of the motor
+        gap = ESC_Y0 - MOTOR_END                                   # 5.5 mm (motors 52 mm long)
+        zt = MOTOR_Z + MOTOR_R + 2.8                               # top of the arc over the end of the motor
         for k, d in enumerate((-5.0, 0.0, 5.0)):
             x = MOTOR_X + d
             zs = MOTOR_Z + np.sqrt(MOTOR_R ** 2 - d ** 2) + 1.35
             ye, ze = ESC_Y0, PLATE_TOP + ESC[2] - ESC_FAN[1] - 2.0        # face of the ESC, below its top
-            pts = [(x, ye, ze), (x, ye - 2.0, ze + 4.5), (x, ye - 3.8, ze + 11.0), (x, MOTOR_END + 2.0, ze + 15.0),
-                   (x, MOTOR_END - 1.5, ze + 15.3), (x, MOTOR_END - 4.0, zs)]
+            pts = [(x, ye, ze), (x, ye - 0.25 * gap, ze + 0.45 * (zt - ze)), (x, ye - 0.47 * gap, ze + 0.85 * (zt - ze)),
+                   (x, MOTOR_END + 0.25 * gap, zt), (x, MOTOR_END - 1.5, zt), (x, MOTOR_END - 4.0, zs)]
             parts.append((f"motor wire {'ABC'[k]} {side}", "motorwire", tube(mirror_pts(pts, sx), 1.3),
                           (f"ESC {side}", motor)))
         # battery leads: from the end of the battery to the XT60 pair, from the XT60 pair to the ESC
@@ -146,8 +149,9 @@ def electronics(plate_geom=None):
                           (f"XT60 {side}", f"ESC {side}")))
         # signal cable of the ESC to the Y junction on the top brace
         ys, zs0 = ESC_Y0 + ESC[1] - 2.5, PLATE_TOP + ESC[2] - ESC_FAN[1] - 1.5   # inner end of the ESC, at the front
-        pts = [(ESC_X0, ys, zs0), (ESC_X0 - 0.3, ys, zs0 + 6.0), (ESC_X0 - 0.4, ys, 38.3), (7.4, ys, 39.3),
-               (JUNCTION[0] / 2, ys, 39.3)]
+        # along the inner face of the ESC up to above the top brace (x = +-7.55 at this point), then to the junction
+        pts = [(ESC_X0, ys, zs0), (ESC_X0, ys, zs0 + 3.0), (ESC_X0 - 0.1, ys, BRACE_TOP + 0.4),
+               (ESC_X0 - 0.6, ys, BRACE_TOP + 2.2), (7.0, ys, BRACE_TOP + 2.8), (JUNCTION[0] / 2, ys, 39.3)]
         parts.append((f"signal cable ESC {side}", "signal", tube(mirror_pts(pts, sx), 1.0),
                       (f"ESC {side}", "Y junction", f"fan of the ESC {side}")))
     zj0 = BRACE_TOP + 0.2
@@ -176,11 +180,11 @@ def schematic(ax):
     """Wiring diagram of the electronics."""
     from matplotlib.patches import FancyBboxPatch
     boxes = {"bat_l": (0.02, 0.70, "battery left\nshorty 3S", COLOURS["battery"]),
-             "esc_l": (0.30, 0.70, "ESC left\nMamba X", COLOURS["esc"]),
-             "mot_l": (0.58, 0.70, "motor left\nCastle 1406", P.rgb("motor")),
+             "esc_l": (0.30, 0.70, "ESC left\nQuicRun 10BL120", COLOURS["esc"]),
+             "mot_l": (0.58, 0.70, "motor left\n3652SL 4000KV", P.rgb("motor")),
              "bat_r": (0.02, 0.10, "battery right\nshorty 3S", COLOURS["battery"]),
-             "esc_r": (0.30, 0.10, "ESC right\nMamba X", COLOURS["esc"]),
-             "mot_r": (0.58, 0.10, "motor right\nCastle 1406", P.rgb("motor")),
+             "esc_r": (0.30, 0.10, "ESC right\nQuicRun 10BL120", COLOURS["esc"]),
+             "mot_r": (0.58, 0.10, "motor right\n3652SL 4000KV", P.rgb("motor")),
              "y": (0.32, 0.42, "Y junction", COLOURS["junction"]),
              "rx": (0.62, 0.42, "receiver", COLOURS["receiver"]),
              "servo": (0.84, 0.42, "servo", (0.2, 0.2, 0.22))}
@@ -238,8 +242,8 @@ def picture(out_png):
     schematic(ax)
     notes = ("Each battery feeds the ESC on its side; both ESCs get the same throttle signal from channel 2 through the "
              "Y junction.\nRemove the red wire (BEC +) of one ESC at the Y junction: 2 BEC outputs must not work in "
-             "parallel.\nESC Castle Mamba X 54.4 x 35.2 x 30.0 mm (retailer data), crosswise behind each motor (Castle 1406 4600KV, sensored; "
-             "sensor cables not shown);\nbattery shorty 3S "
+             "parallel.\nESC Hobbywing QuicRun WP 10BL120 G2 52.8 x 39.8 x 38.2 mm (manufacturer data), crosswise behind each motor "
+             "(Hobbywing QuicRun 3652SL G2 4000KV, sensorless);\nbattery shorty 3S "
              "up to 96 x 47 x 25 mm, on edge in a tray on each outer part of the chassis plate (holes H38 to H45), top "
              "53.0 mm above the bottom face of the speedrun plate.\nBattery leads with an XT60 connector pair beside each "
              "motor; receiver (size assumed) on the top plate of the servo mount.\nNot modelled: body (190 mm wide), "

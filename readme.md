@@ -1,6 +1,6 @@
 # Dual motor 1:10 onroad RC car
 
-Dual motor variant of the 1:10 onroad speedrun chassis of the repository [prototyping.rc.speedrun](https://github.com/kleinnconrad/prototyping.rc.speedrun) (based on the Carten T410R): 2 motors Castle 1406 4600KV on the spur gear, one 3S shorty battery on each outer part of the chassis plate, motors and ESCs on the inner part. State: designed, no part is manufactured yet. The whole project is work in progress.
+Dual motor variant of the 1:10 onroad speedrun chassis of the repository [prototyping.rc.speedrun](https://github.com/kleinnconrad/prototyping.rc.speedrun) (based on the Carten T410R): 2 motors QuicRun 3652SL G2 4000KV on the spur gear, one 3S shorty battery on each outer part of the chassis plate, motors and ESCs on the inner part. State: designed, no part is manufactured yet. The whole project is work in progress.
 
 **Warning:** Always make a test print yourself and check it on your car before you order the manufacturing of a part.
 
@@ -20,11 +20,11 @@ Dual motor variant of the 1:10 onroad speedrun chassis of the repository [protot
 <img src="renders/6_battery_trays.png" alt="Battery tray on the right outer part of the chassis plate" width="49%">
 </p>
 
-* **Drive:** 2 motors on one spur gear; both motors turn in the same direction. 2 Castle combos (Mamba X with 1406 4600KV sensored, one 3S pack each), pinions 45T on the steel spur gear 68T (ratio 1.51, FDR 3.73, theoretical top speed approx. 165 km/h at 11.1 V); specs in [`specs`](specs). In the CAD model the motor axes are at x = ±30.05 mm. The mount allows motor axes from 24.60 to 33.85 mm from the pinion axis.
+* **Drive:** 2 motors on one spur gear; both motors turn in the same direction. 2 Hobbywing QuicRun combos 38030208 (ESC QuicRun WP 10BL120 G2 with motor QuicRun 3652SL G2 4000KV, sensorless, one 3S pack each), pinions 45T on the steel spur gear 68T (ratio 1.51, FDR 3.73, theoretical top speed approx. 143.5 km/h at 11.1 V and approx. 162.9 km/h at 12.6 V without load); specs in [`specs`](specs). The QuicRun combos are selected for the costs: EUR 87 to 99 per combo against approx. USD 300 per Castle combo. The alternative (kept, not built) is the Castle combo (Mamba X with 1406 4600KV sensored), spec `specs/electronics/brushless_combo/spec_brushless_combo_alternative_castle.yaml`. In the CAD model the motor axes are at x = ±30.05 mm. The mount allows motor axes from 24.60 to 33.85 mm from the pinion axis.
 * **Dual motor mount:** the verified motor mount of the speedrun chassis with the tall part mirrored to the left side, aluminium 7075.
 * **Chassis plate:** carbon 3.0 mm, the speedrun chassis plate (wide) with a second motor window on the left side and the holes of the battery trays and of the 2 centre shaft supports. Its top face lies at the height of the top face of the speedrun plate, so all other parts keep their positions.
 * **Batteries:** one shorty pack 3S (owner; the trays also take 2S; up to 96 x 47 x 25 mm) on its narrow side in a tray on each outer part, as far toward the front as the chassis plate allows; the steering and the front tyres stay clear. The ESCs lie crosswise behind the motors.
-* **Centre shaft support:** 2 identical speedrun supports (bearing 10 x 15 x 4 mm in an O-ring), screwed through the new holes H46 to H49 of the chassis plate: support 1 directly behind the motors (bearing at y = 119.5 mm, 0.24 of the shaft length), support 2 at mid-span between the ESCs and the servo mount (y = 162.5 mm, 0.50). Critical speed of the shaft with 2 bearings approx. 40,500 rpm (estimate, 85 N/mm), 1.20 times the shaft speed at 165 km/h (see [centre shaft support](cad/dual_motor/readme.md#centre-shaft-support)); sensitive to the stiffness (50 N/mm: 1.01 times).
+* **Centre shaft support:** 2 identical speedrun supports (bearing 10 x 15 x 4 mm in an O-ring), screwed through the new holes H46 to H49 of the chassis plate: support 1 directly behind the motors (bearing at y = 119.5 mm, 0.24 of the shaft length), support 2 between the ESCs and the servo mount, 4.0 mm beyond mid-span (y = 166.5 mm, 0.52). Critical speed of the shaft with 2 bearings approx. 40,583 rpm (estimate, 85 N/mm), 1.38 times the shaft speed at 143.5 km/h and 1.22 times at 162.9 km/h (see [centre shaft support](cad/dual_motor/readme.md#centre-shaft-support)); sensitive to the stiffness (50 N/mm: 1.16 and 1.02 times).
 * **Front splitter:** shape of the splitter of the repository [prototyping.rc.leanbuild](https://github.com/kleinnconrad/prototyping.rc.leanbuild) (straight sides, the outer front corners cut off at an angle), carbon 3.0 mm, flush with the chassis plate.
 * **Checks:** the new parts and the bodies of the electronics layout do not overlap with the parts of the assembly.
 * Details, check results, electronics layout and technical drawings: [dual motor setup](cad/dual_motor/readme.md). More views: [renders](renders).
@@ -47,11 +47,11 @@ Main dimensions and the PDF file: [assembly drawing](cad/dual_motor/assembly/rea
 | All other parts | | Carten stock or hop-up parts | | Purchased | |
 
 ## Open points
-* **Gearing:** 45T on 68T (owner), in the CAD model. No hardened steel 45T pinion with 1/8 inch bore (shaft of the Castle 1406) was found: aluminium pinions (RRP1345) as wear parts on the steel spur gear.
-* **Critical speed of the centre driveshaft:** with the 2 bearings (0.24 and 0.50 of the span) approx. 40,500 rpm (beam model, support stiffness 85 N/mm, estimate), 1.20 times the shaft speed at 165 km/h and 1.06 times at 187 km/h. The result is sensitive to the stiffness (50 N/mm: 1.01 times); not tested.
+* **Gearing:** 45T on 68T (owner), in the CAD model. No hardened steel 45T pinion with 1/8 inch bore (shaft of the motor 3652SL, 3.175 mm) was found: aluminium pinions (RRP1345) as wear parts on the steel spur gear.
+* **Critical speed of the centre driveshaft:** with the 2 bearings (0.24 and 0.52 of the span) approx. 40,583 rpm (beam model, support stiffness 85 N/mm, estimate), 1.38 times the shaft speed at 143.5 km/h and 1.22 times at 162.9 km/h. The result is sensitive to the stiffness (50 N/mm: 1.16 and 1.02 times); not tested.
 * **Chassis plate 3.0 mm:** 1.0 mm less ground clearance than with the speedrun plate at the same ride height; the screws from below are 1.0 mm longer (battery trays M3x8, front splitter M3x10, centre shaft support M3x10 with 7.0 mm of thread).
 * **Checks:** the assembly is the one of the speedrun chassis, with its own bulkheads, wishbones and running gear instead of the Carten stock parts.
-* **Drive:** 2 motors on one spur gear (synchronisation of the ESCs; the Castle motors are sensored); the torque on the spur gear and the drive line doubles. Diffs and tyres are not evaluated above 130 km/h.
+* **Drive:** 2 motors on one spur gear (synchronisation of the ESCs; the QuicRun motors are sensorless, so the start from standstill is less smooth than with sensored motors, to be tested; no data logging, check the temperature by hand after each run); the torque on the spur gear and the drive line doubles. Diffs and tyres are not evaluated above 130 km/h.
 
 ## Generating the files
 From the root directory of the repository ([uv](https://docs.astral.sh/uv/), Python 3.12 or 3.13):

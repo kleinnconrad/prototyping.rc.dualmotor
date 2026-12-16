@@ -157,7 +157,7 @@ def check(own, p, geom, assembly):
     by.update({n: s for n, _, s in own})
     for a, b in (("battery tray right", "running gear servo mount floating post"), ("battery tray right", "running gear servo"),
                  ("battery right", "running gear servo mount top plate"), ("battery straps right", "running gear servo mount top plate"),
-                 ("battery tray left", "motor 1406 left"), ("battery tray right", "motor 1406 right")):
+                 ("battery tray left", "motor 3652SL left"), ("battery tray right", "motor 3652SL right")):
         if a in by and b in by:
             d = by[a].distance(by[b])
             print(f"  clearance {a} / {b}: {d:.2f} mm")

@@ -1,7 +1,7 @@
 spec:
   meta:
     brand: Carten (spur gear), Robinson Racing (pinions)
-    model: Spur gear 68T steel (NBA360) with 2 motor pinions 45T (RRP1345), 48dp
+    model: Spur gear 68T steel (NBA360) with 2 motor pinions 45T (RRP1345), 48dp, 2 Hobbywing QuicRun combos
     type: Gearing of the dual motor setup
     part_number: NBA360 (spur gear), RRP1345 (pinions)
   properties:
@@ -19,18 +19,25 @@ spec:
         internal_ratio: 2.47
         total_ratio: 3.73
         motor_axis: 30.05 mm from the pinion axis (113 teeth, centre distance 29.90 mm plus 0.15 mm backlash); within
-          the sliding range of the dual motor mount (24.60 to 33.85 mm); clearance of 2.73 mm between the motors and centre
+          the sliding range of the dual motor mount (24.60 to 33.85 mm); clearance of 1.09 mm between the motors and centre
           shaft support 1 (CAD check)
-        theoretical_top_speed: approx. 165 km/h at 11.1 V (4600KV, 51,060 RPM), approx. 187 km/h at 12.6 V without
-          load; tyres 64 mm
-        axle_speed: 13,680 RPM at 165 km/h
-        centre_driveshaft_speed: 33,770 RPM at 165 km/h, 38,330 RPM at 187 km/h
+        theoretical_top_speed: approx. 143.5 km/h at 11.1 V (Hobbywing QuicRun 3652SL G2 4000KV, 44,400 RPM), approx.
+          162.9 km/h at 12.6 V without load; tyres 64 mm. Under load the real top speed is lower (rule of thumb 10 to 20 %).
+        axle_speed: 11,896 RPM at 143.5 km/h
+        centre_driveshaft_speed: 29,370 RPM at 143.5 km/h, 33,340 RPM at 162.9 km/h
       drive_line_limits:
-        centre_driveshaft: 'Built with 2 bearings (y = 119.5 and 162.5 mm): critical speed approx. 40,500 RPM at 85 N/mm,
-          1.20 x the shaft speed at 165 km/h and 1.06 x at 187 km/h. Estimate, not tested; sensitive to the stiffness
-          (50 N/mm: 1.01 x).'
-        differentials: Rated > 100 km/h (approx. 8,300 RPM axle speed); not evaluated for 13,680 RPM
+        centre_driveshaft: 'Built with 2 bearings (y = 119.5 and 166.5 mm): critical speed approx. 40,600 RPM at 85 N/mm,
+          1.38 x the shaft speed at 143.5 km/h and 1.22 x at 162.9 km/h. Estimate, not tested; sensitive to the stiffness
+          (50 N/mm: 1.16 x and 1.02 x).'
+        differentials: Rated > 100 km/h (approx. 8,300 RPM axle speed); not evaluated for 11,896 RPM
           (spec_differentials of the speedrun repository).
         tyres: Foam rubber tyres 64 mm; not evaluated above 10,800 RPM (spec_tires of the speedrun repository).
-        motor_rpm: 57,960 RPM at 12.6 V, above the warning limit of 50,000 RPM of the speedrun gearing calculator
-          (Castle lists max. 100,000 RPM for the 1406).
+        motor_rpm: 50,400 RPM at 12.6 V, just above the warning limit of 50,000 RPM of the speedrun gearing calculator
+          (no maximum rpm published for the 3652SL G2).
+      alternative_castle_combo:
+        reference: Castle Creations 1406 4600KV with Mamba X (spec_brushless_combo_alternative_castle.yaml), the same
+          pinions 45T on the spur gear 68T
+        theoretical_top_speed: approx. 165 km/h at 11.1 V (51,060 RPM), approx. 187 km/h at 12.6 V without load
+        centre_driveshaft_speed: 33,770 RPM at 165 km/h, 38,330 RPM at 187 km/h; critical speed (bearings at y = 119.5
+          and 166.5 mm, 85 N/mm) 1.20 x and 1.06 x the shaft speed
+        motor_rpm: 57,960 RPM at 12.6 V (Castle lists max. 100,000 RPM for the 1406)

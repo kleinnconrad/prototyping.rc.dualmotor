@@ -35,7 +35,7 @@ Material: Nylon PA12 (MJF 3D print). Quantity: 2. Status: designed, not manufact
 | `shaft_support_dual_motor_technical_drawing_sheet_1.png`, `shaft_support_dual_motor_technical_drawing_sheet_2.png`, `shaft_support_dual_motor_technical_drawing_sheet_3.png` | The sheets as images (150 dpi) |
 | `shaft_support_dual_motor_1.step` | Master geometry of the part |
 | `shaft_support_dual_motor_1.stl` | Mesh of the support (3D print, 2 pieces) |
-| `shaft_support_dual_motor_2.step`, `.stl` | Support 2: the same part at mid-span (assembly position) |
+| `shaft_support_dual_motor_2.step`, `.stl` | Support 2: the same part between the ESCs and the servo mount (assembly position) |
 | `shaft_support_dual_motor_sleeve_half.step`, `.stl` | One half of the split sleeve (4 halves for 2 supports) |
 | `shaft_support_dual_motor_parameters.json` | Parameters of the supports with their sources |
 

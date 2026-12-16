@@ -5,10 +5,10 @@ the same bearing seat (bearing 10 x 15 x 4 in an O-ring), upright, bar and split
 scripts/cad/generate_shaft_support.py (copy, unchanged) and the parameters
 cad/dual_motor/shaft_support/shaft_support_dual_motor_parameters.json (one entry per support in "supports").
 
-* Layout B of the study scripts/dual_motor/study_second_shaft_bearing.py (owner, 2026-12-16): the Castle motors 1406
-  are 49.5 mm long and the ESCs (Castle Mamba X, crosswise) take 35.2 mm along the car. Support 1 stands behind the
-  motors, the ESCs follow toward End A, support 2 stands at mid-span of the shaft between the ESCs and the servo mount.
-  In front of the ESCs there is no space for a bearing (servo mount, servo, steering).
+* Layout B of the study scripts/dual_motor/study_second_shaft_bearing.py (owner, 2026-12-16): support 1 stands behind
+  the motors (Hobbywing QuicRun 3652SL G2, 52 mm long), the ESCs (Hobbywing QuicRun WP 10BL120 G2, crosswise, 39.8 mm
+  along the car) follow toward End A, support 2 stands between the ESCs and the servo mount, 4.0 mm beyond mid-span
+  of the shaft. In front of the ESCs there is no space for a bearing (servo mount, servo, steering).
 * Each support: bar below the shaft, fixed with 2 countersunk screws M3x10 from below through 2 holes of the chassis
   plate 8.0 mm in front of and behind the bearing (H46 and H47, H48 and H49; the speedrun script places the bearing in
   the middle between the holes). The blind holes lie below the trough of the bearing path.
@@ -51,7 +51,7 @@ import paths as PA  # noqa: E402
 
 PLATE_THICKNESS = 3.0          # carbon chassis plate of the dual motor setup: the screws M3x10 reach 7.0 into the support
 SERIES_STIFFNESS = 85.0        # N/mm: support in series with its O-ring seat (speedrun support, estimate of the speedrun repository)
-TOP_SPEED = 165.0              # km/h: theoretical top speed at 11.1 V (Castle 1406 4600KV, 45T on 68T; spec_gearing.yaml)
+TOP_SPEED = 143.5              # km/h: theoretical top speed at 11.1 V (3652SL G2 4000KV, 45T on 68T; spec_gearing.yaml)
 OWN = ("centre shaft support", "bearing of the centre shaft support", "split sleeve of the centre shaft support")
 TOUCHING = {("split sleeve of the centre shaft support", "centre driveshaft"),
             ("split sleeve of the centre shaft support", "bearing of the centre shaft support"),

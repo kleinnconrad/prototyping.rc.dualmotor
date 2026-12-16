@@ -13,8 +13,10 @@ between the motors (approx. 33,500 rpm, estimate with 85 N/mm). The study answer
 
 Result (2026-12-16, layout with one support at y = 125.9 and the Hobbywing ESCs): in front of the ESCs a bearing fits
 only directly behind the front cup joint (+1 %); layout B (Castle motors, Mamba X, bearings at y = 119.5 and 162.5)
-gives approx. 40,600 rpm and is built in the CAD model since then. Run on the present assembly, the space scan shows
-the present layout (the supports are not counted as obstacles).
+gives approx. 40,500 rpm and is built in the CAD model since then. With the Hobbywing QuicRun combos (owner,
+2026-12-16, for the costs; ESC 39.8 mm along the car) support 2 stands at y = 166.5 (approx. 40,600 rpm at 85 N/mm,
+generate_shaft_support_dual_motor.py). Run on the present assembly, the space scan shows the present layout (the
+supports are not counted as obstacles).
 
 Usage (from the root directory of the repository, after generate_dual_motor.py):
     python scripts/dual_motor/study_second_shaft_bearing.py [--root <folder>]
