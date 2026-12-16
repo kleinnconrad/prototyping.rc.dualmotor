@@ -14,7 +14,7 @@ Adds the electronics to the assembly of the dual motor setup (assembly/dual_moto
 
 The wires are tubes along splines through the given points (simple bodies). The script checks the new parts for
 interference with the parts of the assembly (each wire may touch the parts at its two ends) and draws the wiring
-diagram electronics/dual_motor_electronics.png (below cad/dual_motor or the root folder given with --root).
+diagram docs/dual_motor_electronics.png (in the root directory of the repository, or in the folder given with --docs).
 
 Usage (from the root directory of the repository, after generate_dual_motor.py and generate_battery_trays_dual_motor.py):
     python scripts/dual_motor/generate_dual_motor_electronics.py [--root <folder>]
@@ -252,6 +252,7 @@ def picture(out_png):
 def main():
     parser = argparse.ArgumentParser(description="Dual motor setup: electronics layout, checks and wiring diagram.")
     parser.add_argument("--root", default=PA.ROOT, help="root folder of the part folders (default: %(default)s)")
+    parser.add_argument("--docs", default=PA.DOCS, help="folder of the wiring diagram (default: %(default)s)")
     args = parser.parse_args()
     t0 = time.time()
     base = read_assembly(PA.assembly(args.root))
@@ -289,7 +290,7 @@ def main():
                  ("ESC right", f"{G.MOTOR_NAME} right"), ("receiver", "speedrun top brace"),
                  ("Y junction", "speedrun top brace")):
         print(f"  clearance {a} / {b}: {by[a].distance(by[b]):.2f} mm")
-    png = PA.out(args.root, PA.ELECTRONICS)
+    png = PA.out(args.docs, PA.ELECTRONICS)
     picture(png)
     print(f"wrote {png} ({time.time() - t0:.0f} s)")
 

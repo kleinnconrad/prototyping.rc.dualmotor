@@ -99,10 +99,11 @@ timeout = 900
 "out/dual_motor/shaft_support/shaft_support_dual_motor_2.*" = "cad/dual_motor/shaft_support/"
 "out/dual_motor/shaft_support/shaft_support_dual_motor_sleeve_half.*" = "cad/dual_motor/shaft_support/"
 
-# Electronics layout (simple bodies) on the assembly in out/dual_motor, with the batteries in the trays; wiring diagram.
+# Electronics layout (simple bodies) on the assembly in out/dual_motor, with the batteries in the trays; wiring diagram
+# (not a CAD model: out/docs, published into docs in the root directory).
 # The run fails if a new part overlaps with a part of the assembly.
 [targets.dual-motor-electronics]
-cmd = "uv run python scripts/dual_motor/generate_dual_motor_electronics.py --root out/dual_motor"
+cmd = "uv run python scripts/dual_motor/generate_dual_motor_electronics.py --root out/dual_motor --docs out/docs"
 requires = ["dual-motor", "dual-motor-battery-trays"]
 success = "interference check of the \\d+ new parts: largest 0\\.0000 mm3"
 summary = ["read \\d+ parts", "interference", "clearance", "wrote"]
@@ -110,7 +111,7 @@ inputs = ["cad/dual_motor/battery_tray/battery_tray_dual_motor_parameters.json"]
 timeout = 900
 
 [targets.dual-motor-electronics.publish]
-"out/dual_motor/electronics/*" = "cad/dual_motor/electronics/"
+"out/docs/dual_motor_electronics.png" = "docs/"
 
 # Technical drawings of the dual motor mount, the chassis plate and the centre shaft support, from the published
 # STEP files. They rewrite committed files in place, so they run only when asked: after `tkit publish dual-motor`

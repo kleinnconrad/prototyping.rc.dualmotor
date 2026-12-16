@@ -2,7 +2,8 @@
 
 The scripts write their files below a root folder: cad/dual_motor (default) or another folder with the same
 subfolders (the tkit targets build into out/dual_motor and publish into cad/dual_motor). The parameter files are
-inputs: they are always read from cad/dual_motor.
+inputs: they are always read from cad/dual_motor. Pictures that are not CAD models (wiring diagram) are written to
+the folder docs in the root directory of the repository (tkit: out/docs, published into docs).
 """
 import os
 
@@ -14,7 +15,8 @@ SPLITTER = "front_splitter/front_splitter_dual_motor"             # + _plate / _
 SUPPORT = "shaft_support/shaft_support_dual_motor"               # + _1, _2 (supports), _sleeve_half: .step, .stl
 ASSEMBLY = "assembly/dual_motor_assembly.step"
 DRAWING = "assembly/dual_motor_drawing.png"
-ELECTRONICS = "electronics/dual_motor_electronics.png"
+DOCS = "docs"                                                     # pictures that are not CAD models
+ELECTRONICS = "dual_motor_electronics.png"                        # wiring diagram, in DOCS
 TRAY_PARAMS = os.path.join(ROOT, "battery_tray", "battery_tray_dual_motor_parameters.json")
 SPLITTER_PARAMS = os.path.join(ROOT, "front_splitter", "front_splitter_dual_motor_parameters.json")
 SUPPORT_PARAMS = os.path.join(ROOT, "shaft_support", "shaft_support_dual_motor_parameters.json")
