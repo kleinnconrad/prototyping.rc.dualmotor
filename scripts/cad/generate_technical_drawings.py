@@ -56,10 +56,11 @@ def shaft_support_layout():
     axis along the car, top face of the chassis plate), frame maps."""
     sys.path.insert(0, os.path.abspath("scripts/dual_motor"))
     import generate_shaft_support_dual_motor as SSD
-    p = SSD.setup()
+    sups = SSD.supports(SSD.setup())                  # 2 identical supports; the drawing shows support 1
+    p = sups[0][1]
     g = SSD.SS.layout(p)
     o = np.array([(g["hs"][0][0] + g["hs"][1][0]) / 2, g["yc"], SSD.SS.PLATE_T])
-    return p, g, o, (lambda xc: -(xc - o[0])), (lambda yc: yc - o[1])
+    return p, g, o, (lambda xc: -(xc - o[0])), (lambda yc: yc - o[1]), sups
 
 
 # ------------------------------------------------------------------ part definitions
@@ -69,10 +70,11 @@ MJF_TOL = "process tolerance (MJF approx. ±0.3)"
 
 
 def parts():
-    ssp, ssg, sso, ssy, ssx = shaft_support_layout()                         # centre shaft support: params, layout, frame
+    ssp, ssg, sso, ssy, ssx, sss = shaft_support_layout()                    # centre shaft support 1: params, layout, frame
     ss_a, ss_z = ssy(0.0), ssg["za"] - sso[2]                                # bearing axis (frame y, height above the plate)
     ss_h = (ssx(ssg["hs"][0][1]), ssx(ssg["hs"][1][1]))                      # holes of the support (frame x)
     ss_n = ssp["mount_holes"]                                                # names of the holes in the chassis plate
+    ss_n2, ss_y2 = sss[1][1]["mount_holes"], sss[1][1]["bearing_y"]          # support 2
     ss_t = json.load(open("cad/dual_motor/chassis_plate/chassis_plate_dual_motor_geometry.json"))["thickness"]
     ss_sl = ssp["screw"][1]                                                  # countersunk screws M3 from below: length
     ss_reach = ss_sl - ss_t                                                  # length of the screw in the support
@@ -112,17 +114,17 @@ def parts():
                     "The holes H11, H12, H14 and H15 are closed (H12 and H15 lie in the new window, the countersinks of "
                     "H11 and H14 would open into it). The holes H13, H16 and H20 are closed (not used in the dual motor "
                     "setup). New holes H38 to H45 for the 2 battery trays on the outer parts and "
-                    "H46 and H47 for the centre shaft support.",
+                    "H46 to H49 for the 2 centre shaft supports.",
                     "Countersinks Ø6.2 x 90 deg on the bottom face for countersunk screws M3 (ISO 10642). Hole names as "
                     "in the geometry data of the plate."]),
-        dict(key="shaft_support", folder="cad/dual_motor/shaft_support", step="shaft_support_dual_motor.step",
+        dict(key="shaft_support", folder="cad/dual_motor/shaft_support", step="shaft_support_dual_motor_1.step",
              stem="shaft_support_dual_motor", title="Centre shaft support for the dual motor setup", number="SS-DM",
              frame=(np.column_stack([(0, 1, 0), (-1, 0, 0), (0, 0, 1)]), sso),
-             material="Nylon PA12 (MJF 3D print)", density=1.01, density_txt="PA12", quantity="1",
+             material="Nylon PA12 (MJF 3D print)", density=1.01, density_txt="PA12", quantity="2",
              tol=MJF_TOL, edges="chamfer 0.3 (modelled)", status="designed, not manufactured", section_gap=10,
              frame_note=f"Drawing frame: origin O on the top face of the chassis plate, in the middle between the holes {ss_n[0]} and "
                         f"{ss_n[1]} across the car and on the bearing axis along the car; x along the car (+x toward End A), y toward "
-                        f"the left side of the car, z up. The STEP file is in the assembly position: O = ({sso[0]:.2f}, "
+                        f"the left side of the car, z up. The STEP file of support 1 is in the assembly position: O = ({sso[0]:.2f}, "
                         f"{sso[1]:.2f}, {sso[2]:.2f}).",
              dims=[("F", (ss_h[0], 0, 0), (ss_h[1], 0, 0), "h", "below", f"{ss_h[1] - ss_h[0]:.2f} ({ss_n[0]} to {ss_n[1]})"),
                    ("F", (ss_h[0], 0, 0), (0, 0, 0), "h", "below", f"{-ss_h[0]:.2f}"),
@@ -150,11 +152,13 @@ def parts():
                             dims=[((ss_h[1], ss_b[0], 0), (ss_h[1], ss_b[1], 0), "h", -6, f"{ss_b[0] - ss_b[1]:.2f} (bar)"),
                                   ((ss_h[1], ss_b[0], 0), (ss_h[1], ss_b[0], ss_bh), "v", -14, f"{ss_bh:.2f}"),
                                   ((ss_h[1], ss_b[1], 0), (ss_h[1], ss_b[1], ss_depth), "v", 8, f"{ss_depth:.2f} (depth)")])],
-             notes=["Support of the centre driveshaft of the dual motor setup, between the 2 motors (the speedrun centre shaft "
-                    "support, drawing RC-SR-SS, with the bearing at 0.28 of the span instead of mid-span). Fixing: 2 countersunk "
-                    f"screws M3x{ss_sl:g} from below through {ss_n[0]} and {ss_n[1]} of the chassis plate ({ss_t:.1f} mm) into the "
-                    f"blind holes Ø{ss_hd:g} x {ss_depth:g} (tapped M3, {ss_reach:.1f} of the screw in the hole). The bearing lies "
-                    f"in the middle between the holes.",
+             notes=["2 identical supports of the centre driveshaft of the dual motor setup (the speedrun centre shaft support, "
+                    f"drawing RC-SR-SS): support 1 behind the motors on {ss_n[0]} and {ss_n[1]} (bearing at y = {ssg['yc']:.1f}), "
+                    f"support 2 at mid-span on {ss_n2[0]} and {ss_n2[1]} (bearing at y = {ss_y2:.1f}); STEP files "
+                    "shaft_support_dual_motor_1.step and _2.step in the assembly positions. Fixing of each support: 2 "
+                    f"countersunk screws M3x{ss_sl:g} from below through the chassis plate ({ss_t:.1f} mm) into the blind holes "
+                    f"Ø{ss_hd:g} x {ss_depth:g} (tapped M3, {ss_reach:.1f} of the screw in the hole). The bearing lies in the "
+                    "middle between the holes.",
                     f"Bearing seat: ball bearing {ssp['bearing_name']} ({ssp['bearing'][0]:g} x {ssp['bearing'][1]:g} x "
                     f"{ssp['bearing'][2]:g}) in an O-ring {ssp['o_ring'][0]:g} x {ssp['o_ring'][1]:g}. Bore Ø{2 * ss_rb:g}, groove "
                     f"Ø{ss_gd:g} x {ss_gw:g} in the middle of the upright. The bearing axis lies {ss_z:.2f} above the top face of "
@@ -215,7 +219,7 @@ def layout_flat(bb, rotate, edge_view):
 def title_rows(cfg, vol, scale, date):
     dens = cfg.get("density")
     mass = f"{vol * dens:.0f} g ({cfg.get('density_txt', 'material')}, {vol:.2f} cm³)" if dens else f"– ({vol:.2f} cm³)"
-    return {"title": cfg["title"], "subtitle": f"{cfg['stem']}.step (master geometry), {cfg['folder']}", "grid": [
+    return {"title": cfg["title"], "subtitle": f"{cfg['step']} (master geometry), {cfg['folder']}", "grid": [
         [("Drawn", TD.AUTHOR), ("Date", date), ("Drawing number", f"RC-SR-{cfg['number']}, revision A")],
         [("Material", cfg["material"]), ("Quantity", cfg["quantity"]), ("Scale", f"{scale_text(scale)} (A3)")],
         [("General tolerances", cfg["tol"]), ("Mass", mass), ("Units", "mm")],

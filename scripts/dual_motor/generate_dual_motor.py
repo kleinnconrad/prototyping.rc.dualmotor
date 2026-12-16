@@ -10,11 +10,12 @@
   used in the dual motor setup and are closed as well (owner, 2026-12-15). Carbon plate 3.0 mm (owner,
   2026-12-15; the speedrun plate is aluminium 6082, 2.0 mm): the top face stays at z = 2.0, the bottom face lies at
   z = -1.0, so all parts on the plate keep their positions. Holes H38 to H45 for the 2 battery trays on the outer
-  parts of the plate (generate_battery_trays_dual_motor.py), holes H46 and H47 for the centre shaft support between
-  the motors (generate_shaft_support_dual_motor.py).
-* 2 motors 3660 (simple bodies: can 36 x 60 mm, shaft 5 mm) with pinions 48T 48DP (simplified tooth profile as the
-  spur gear) on the spur gear 72T: standard centre distance plus a backlash of 0.15 mm, motor axes on the height of
-  the pinion axis.
+  parts of the plate (generate_battery_trays_dual_motor.py), holes H46 to H49 for the 2 centre shaft supports
+  (generate_shaft_support_dual_motor.py).
+* 2 motors Castle 1406 4600KV (simple bodies: can 36 x 49.5 mm, shaft 3.175 mm; specs/electronics/brushless_combo)
+  with pinions 45T 48DP (simplified tooth profile as the spur gear) on the steel spur gear 68T (the spur gear 72T of the
+  speedrun assembly is replaced; specs/mechanics/carten_t410r/drivetrain/spec_gearing.yaml): standard centre distance
+  plus a backlash of 0.15 mm, motor axes on the height of the pinion axis.
 
 Outputs (below cad/dual_motor, or the root folder given with --root; paths.py):
 * motor_mount/dual_motor_mount.step / .stl: dual motor mount in the part coordinates of the motor mount (x = 0 pinion
@@ -22,7 +23,8 @@ Outputs (below cad/dual_motor, or the root folder given with --root; paths.py):
 * chassis_plate/chassis_plate_dual_motor.step / .stl / .dxf (2D milling) and _geometry.json: chassis plate in the
   coordinates of the chassis plate
 * assembly/dual_motor_assembly.step: assembly of the speedrun chassis (cad/assembly/speedrun_chassis_T410R.step) with
-  the chassis plate, the dual motor mount instead of the motor mount, the 2 motors, motor shafts and pinions and the
+  the chassis plate, the dual motor mount instead of the motor mount, the spur gear 68T instead of the spur gear 72T,
+  the 2 motors, motor shafts and pinions and the
   front splitter of the dual motor setup (generate_front_splitter_dual_motor.py) instead of the speedrun splitter and
   the centre shaft support of the dual motor setup (generate_shaft_support_dual_motor.py) instead of the speedrun
   support
@@ -51,7 +53,8 @@ sys.path.insert(0, os.path.abspath("scripts/cad"))
 import palette as P  # noqa: E402
 from generate_bulkhead_lower import box, cyl_y, cyl_z, load_params  # noqa: E402
 from generate_driveshaft import (LOWER, PARAMS, PLATE_T, INCH, layout, motor_axis_range,  # noqa: E402
-                                 motor_mount_cap_solid, motor_mount_solid, mount_outline, section_polys)
+                                 motor_mount_cap_solid, motor_mount_solid, mount_outline, section_polys,
+                                 spur_gear_solid)
 from generate_solid import contour_samples, plate_solid  # noqa: E402
 from generate_dxf import build_dxf  # noqa: E402
 import paths as PA  # noqa: E402
@@ -61,11 +64,14 @@ ASSEMBLY = "cad/assembly/speedrun_chassis_T410R.step"
 # on the outer parts (generate_battery_trays_dual_motor.py)
 BUILD_BATTERY = ("battery", "speedrun_battery_tray", "velcro")
 PLATE_GEOM = "cad/speedrun_parts/chassis/chassis_plate_speedrun_wide_motor10/chassis_plate_speedrun_wide_motor10_geometry.json"
-PINION_TEETH = 48                       # 72T/48T = 1.50: same ratio as 68T/45T (over 130 km/h, spec_gearing.yaml)
+SPUR_TEETH = 68                         # steel spur gear 68T (owner, 2026-12-16; spec_gearing.yaml)
+PINION_TEETH = 45                       # 45T on 68T, ratio 1.51 (owner, 2026-12-16; spec_gearing.yaml)
 PINION_FACE = 6.0                       # face width of the pinion (assumed)
 PINION_HUB = (14.0, 1.8)                # hub of the pinion with the set screw: diameter, length (assumed)
 BACKLASH = 0.15                         # centre distance above the standard value (the simplified teeth are clear)
-MOTOR_D, MOTOR_L, MOTOR_SHAFT = 36.0, 60.0, 5.0       # 3660 motor (spec_brushless_combo.yaml)
+MOTOR_D, MOTOR_L, MOTOR_SHAFT = 36.0, 49.5, 3.175     # Castle 1406 4600KV (spec_brushless_combo.yaml)
+MOTOR_SHAFT_LEN = 15.0                  # length of the motor shaft from the face of the motor (Castle 1406)
+MOTOR_NAME = "motor 1406"
 NEW_HOLE = {"id": "H37", "x": -45.333, "y": 62.475}   # H09 mirrored
 CLOSED_HOLES = ("H11", "H12", "H14", "H15")       # in or beside the new motor window
 UNUSED_HOLES = ("H13", "H16", "H20")               # not used in the dual motor setup: closed (owner, 2026-12-15)
@@ -78,11 +84,12 @@ TRAY_HOLES_X, TRAY_HOLES_Y = (72.1, 88.1), (101.9, 205.7)
 BATTERY_HOLES = [{"id": f"H{38 + 4 * k + j}", "x": sx * xh, "y": yh}
                  for k, sx in enumerate((-1, 1))
                  for j, (yh, xh) in enumerate((y, x) for y in TRAY_HOLES_Y for x in TRAY_HOLES_X)]
-# holes of the centre shaft support (shaft_support_dual_motor_parameters.json, mount_holes). Owner (2026-12-15): bores
-# at the position of the support. On the line of the closed holes H13 and H16 (x = -4.5), 8.0 mm in front of and behind
-# the bearing (bearing_y = 125.9): the bearing lies in the middle between the holes, as on the speedrun support, and the
-# screws are close to the upright (bar 24.0 mm long).
-SUPPORT_HOLES = [{"id": "H46", "x": -4.5, "y": 117.9}, {"id": "H47", "x": -4.5, "y": 133.9}]
+# holes of the 2 centre shaft supports (shaft_support_dual_motor_parameters.json, supports): on the line of the closed
+# holes H13 and H16 (x = -4.5), 8.0 mm in front of and behind each bearing, so that the bearing lies in the middle
+# between its holes, as on the speedrun support. Support 1 behind the motors (bearing y = 119.5), support 2 at
+# mid-span of the centre driveshaft (bearing y = 162.5); layout B of the study (owner, 2026-12-16).
+SUPPORT_HOLES = [{"id": "H46", "x": -4.5, "y": 111.5}, {"id": "H47", "x": -4.5, "y": 127.5},
+                 {"id": "H48", "x": -4.5, "y": 154.5}, {"id": "H49", "x": -4.5, "y": 170.5}]
 NEW_IDS = {"H37"} | {h["id"] for h in BATTERY_HOLES + SUPPORT_HOLES}
 DENSITY = {"6082": 2.70, "7075": 2.81, "carbon": 1.6}       # chassis plate: carbon (owner, 2026-12-15)
 # chassis plate: carbon plate 3.0 mm (owner, 2026-12-15). Its top face stays where the top face of the speedrun
@@ -163,7 +170,7 @@ def dual_plate_geometry():
     g = json.loads(json.dumps(g0))
     g["basis"] = ("dual motor setup: " + g0["basis"] + "; second motor window on the left side (mirrored), new hole H37 (H09 "
                   "mirrored), holes H11, H12, H14, H15 closed (motor window), holes H13, H16, H20 closed (not used); holes H38 to H45 of the 2 battery trays on the outer parts; holes H46 "
-                  "and H47 of the centre shaft support; carbon "
+                  "to H49 of the 2 centre shaft supports; carbon "
                   "plate 3.0 mm, bottom face 1.0 mm below the bottom face of the speedrun plate")
     g["cutouts"]["window_left"] = mirrored_contour(g0["cutouts"]["window"])
     g["thickness"] = PLATE_THICKNESS
@@ -191,9 +198,9 @@ def gear_solid(n, m, face, phase, bore):
 
 
 def motor_parts(p, lay, sx, centre):
-    """Motor 3660 (simple body) with shaft and pinion at the side sx (+1 right, -1 left): list of (name, key, solid).
+    """Motor (simple body) with shaft and pinion at the side sx (+1 right, -1 left): list of (name, key, solid).
     The motor face lies on the mount; the pinion is centred on the spur gear. Pinion phase: a tooth gap faces the
-    spur gear (the spur gear has a tooth at +x and at -x)."""
+    spur gear (the spur gear has a tooth at +x and at -x); with an odd number of teeth the phase differs per side."""
     z, (m0, m1) = lay["z"], lay["mount"]
     xm = sx * centre
     side = "right" if sx > 0 else "left"
@@ -206,11 +213,12 @@ def motor_parts(p, lay, sx, centre):
     m = INCH / p["spur_dp"]
     yp0 = sum(lay["spur"]) / 2 - PINION_FACE / 2
     shaft = cyl_y(MOTOR_SHAFT / 2, yp0, m1, xm, z).fuse(cyl_y(MOTOR_SHAFT / 2, m1 + MOTOR_L, m1 + MOTOR_L + 3.0, xm, z))
-    pinion = gear_solid(PINION_TEETH, m, PINION_FACE, np.pi / PINION_TEETH, MOTOR_SHAFT)
+    toward_spur = np.pi if sx > 0 else 0.0                     # angle of the direction to the spur gear
+    pinion = gear_solid(PINION_TEETH, m, PINION_FACE, toward_spur + np.pi / PINION_TEETH, MOTOR_SHAFT)
     pinion = pinion.fuse(cyl_y(PINION_HUB[0] / 2, PINION_FACE, PINION_FACE + PINION_HUB[1], 0, 0)
                          .cut(cyl_y(MOTOR_SHAFT / 2, PINION_FACE - 1, PINION_FACE + PINION_HUB[1] + 1, 0, 0))).clean()
     pinion = pinion.translate(cq.Vector(xm, yp0, z))
-    return [(f"motor 3660 {side}", "motor", can.clean()), (f"motor shaft {side}", "motorshaft", shaft.clean()),
+    return [(f"{MOTOR_NAME} {side}", "motor", can.clean()), (f"motor shaft {side}", "motorshaft", shaft.clean()),
             (f"pinion {PINION_TEETH}T {side}", "pinion", pinion)]
 
 
@@ -324,7 +332,7 @@ def drawing(path, r):
     from matplotlib.patches import Circle, Polygon as MPoly
     p, lay, centre, dual, cap, geom, g0 = (r[k] for k in ("p", "lay", "centre", "dual", "cap", "geom", "geom0"))
     m = INCH / p["spur_dp"]
-    spur_od, pinion_od = (p["spur_teeth"] + 2) * m, (PINION_TEETH + 2) * m
+    spur_od, pinion_od = (SPUR_TEETH + 2) * m, (PINION_TEETH + 2) * m
     fig = plt.figure(figsize=(16, 11.3))
     fig.suptitle("Dual motor mount and chassis plate with 2 motor windows", fontsize=13,
                  y=0.985)
@@ -371,8 +379,8 @@ def drawing(path, r):
     ax.text(0, 4.0, "bearing in\nthe U notch", ha="center", va="center", fontsize=7)
     ax.annotate("cap (unchanged, 2 x M3x18 from the top brace)", (-p["cap_w"] / 2 + 1, p["mount_low_top"] + 6),
                 (-58, 41), fontsize=7.5, ha="left", va="center", arrowprops=dict(arrowstyle="-", lw=0.5))
-    ax.text(centre + 12, z + 21, f"motors 3660 (dotted),\npinions {PINION_TEETH}T (dashed)", fontsize=7.5, ha="left")
-    ax.text(0, z + spur_od / 2 + 0.5, f"spur gear {p['spur_teeth']:g}T (dashed)", ha="center", va="bottom",
+    ax.text(centre + 12, z + 21, f"motors 1406 (dotted),\npinions {PINION_TEETH}T (dashed)", fontsize=7.5, ha="left")
+    ax.text(0, z + spur_od / 2 + 0.5, f"spur gear {SPUR_TEETH}T (dashed)", ha="center", va="bottom",
             fontsize=7)
     ax.axhline(PLATE_T, color="#666", lw=0.6)
     ax.axhline(PLATE_T - PLATE_THICKNESS, color="#666", lw=0.6)
@@ -420,7 +428,7 @@ def drawing(path, r):
         xm = sx * centre
         ax.add_patch(MPoly([(xm - MOTOR_D / 2, m1), (xm + MOTOR_D / 2, m1), (xm + MOTOR_D / 2, m1 + MOTOR_L),
                             (xm - MOTOR_D / 2, m1 + MOTOR_L)], closed=True, fill=False, ec="#2c5d8a", lw=0.9, ls=":"))
-        ax.text(xm + sx * 3.5, m1 + MOTOR_L / 2 + 3, "motor 3660 (dotted)", ha="center", va="center", fontsize=7,
+        ax.text(xm + sx * 3.5, m1 + MOTOR_L / 2 + 3, "motor 1406 (dotted)", ha="center", va="center", fontsize=7,
                 color="#2c5d8a", rotation=90)
     wl = prims_polyline(geom["cutouts"]["window_left"])
     ax.annotate("new motor window\n(window of the right\nside mirrored)",
@@ -455,7 +463,7 @@ def build_and_check(out):
     p, lp = load_params(PARAMS), load_params(LOWER)
     lay = layout(p, lp)
     m = INCH / p["spur_dp"]
-    centre = (p["spur_teeth"] + PINION_TEETH) / 2 * m + BACKLASH
+    centre = (SPUR_TEETH + PINION_TEETH) / 2 * m + BACKLASH
     x0, x1 = motor_axis_range(p)
     assert x0 <= centre <= x1, f"motor axis {centre:.2f} outside the range {x0:.2f} to {x1:.2f}"
     single, dual, cap = motor_mount_solid(p, lay), dual_mount_solid(p, lay), motor_mount_cap_solid(p, lay)
@@ -464,6 +472,10 @@ def build_and_check(out):
     plate0 = plate_solid(geom0).val()
     motors = motor_parts(p, lay, 1, centre) + motor_parts(p, lay, -1, centre)
     print(f"motor axes x = +-{centre:.2f} mm, z = {lay['z']:.2f} mm; usable range of the mount {x0:.2f} to {x1:.2f} mm")
+    shaft_need = lay["mount"][1] - (sum(lay["spur"]) / 2 - PINION_FACE / 2)
+    print(f"motor shaft: {shaft_need:.2f} mm from the face of the motor to the far face of the pinion ({PINION_FACE:g} mm, "
+          f"centred on the spur gear); shaft of the motor {MOTOR_SHAFT_LEN:g} mm")
+    assert shaft_need <= MOTOR_SHAFT_LEN, "the motor shaft does not reach the far face of the pinion"
     # part files
     with open(PA.out(out, PA.PLATE + "_geometry.json"), "w", encoding="utf-8") as f:
         json.dump(geom, f, indent=1)
@@ -501,6 +513,8 @@ def build_and_check(out):
             continue                       # replaced by the centre shaft support of the dual motor setup
         if nm == "chassis_plate":
             parts.append(("chassis plate (2 motor windows)", "plate", plate, srgb(col)))
+        elif nm == "spur_gear":
+            parts.append(("spur gear", "spur", spur_gear_solid(dict(p, spur_teeth=SPUR_TEETH), lay), srgb(col)))
         elif nm == "motor_mount":
             parts.append(("dual motor mount", "dualmount", dual, COLOURS["dualmount"]))
         else:
@@ -528,9 +542,9 @@ def build_and_check(out):
     print(f"interference check of the {len(new)} new or changed parts with all {len(parts)} parts: largest "
           f"{worst:.4f} mm3")
     names = {q[0]: q[2] for q in parts}
-    ml, mr, pl, pt = "motor 3660 left", "dual motor mount", f"pinion {PINION_TEETH}T left", "chassis plate (2 motor windows)"
+    ml, mr, pl, pt = f"{MOTOR_NAME} left", "dual motor mount", f"pinion {PINION_TEETH}T left", "chassis plate (2 motor windows)"
     cl = {}
-    for a, b in ((ml, pt), (ml, "speedrun top brace"), (ml, "cup joint End B"), (ml, "motor 3660 right"),
+    for a, b in ((ml, pt), (ml, "speedrun top brace"), (ml, "cup joint End B"), (ml, f"{MOTOR_NAME} right"),
                  (pl, "spur gear"), (pl, mr), (pl, "lower bulkhead End B"), (pl, "upper bulkhead End B"),
                  (mr, "speedrun top brace"), (mr, "upper bulkhead End B")):
         cl[(a, b)] = names[a].distance(names[b])
@@ -549,24 +563,24 @@ def build_and_check(out):
         f"hook; plate {p['mount_t']:g} mm (y = {lay['mount'][0]:.2f} to {lay['mount'][1]:.2f} mm), "
         f"{bb.xmax - bb.xmin:.1f} mm wide, {bb.zmax - PLATE_T:.1f} mm above the chassis plate. Bearing seat, cap and "
         f"screws of the cap unchanged. 3 screws M3 from below: H09, H10 and the new hole H37 (H09 mirrored).",
-        f"* Motors: 2 x 3660 (simple bodies {MOTOR_D:g} x {MOTOR_L:g} mm) at x = +-{centre:.2f} mm, z = "
-        f"{lay['z']:.2f} mm (pinion axis); pinions {PINION_TEETH}T on the spur gear {p['spur_teeth']:g}T (ratio "
-        f"{p['spur_teeth'] / PINION_TEETH:.2f}, as 45T on 68T), centre distance {centre - BACKLASH:.2f} mm + "
+        f"* Motors: 2 x Castle 1406 4600KV (simple bodies {MOTOR_D:g} x {MOTOR_L:g} mm, shaft {MOTOR_SHAFT:g} mm) at x = "
+        f"+-{centre:.2f} mm, z = {lay['z']:.2f} mm (pinion axis); pinions {PINION_TEETH}T on the steel spur gear "
+        f"{SPUR_TEETH}T (ratio {SPUR_TEETH / PINION_TEETH:.2f}), centre distance {centre - BACKLASH:.2f} mm + "
         f"{BACKLASH:.2f} mm backlash. Usable range of the long holes per side: {x0:.2f} to {x1:.2f} mm. Both motors "
         f"turn in the same direction.",
         f"* Chassis plate (carbon 3.0 mm): left motor window = right window mirrored (x = {wx0:.2f} to {wx1:.2f} mm, y = "
         f"{wy0:.2f} to {wy1:.2f} mm). {closed.replace(', ', ' and ')} lie in the window; {thin} keep walls of "
         f"{' and '.join(f'{w:.2f}' for w in walls.values())} mm and their countersinks open into the window: these {len(CLOSED_HOLES)} holes "
         f"are closed. {', '.join(UNUSED_HOLES[:-1])} and {UNUSED_HOLES[-1]} are not used and closed. New holes H38 to H45 for the 2 battery trays on the outer parts (x = +-{TRAY_HOLES_X[0]:g} and "
-        f"+-{TRAY_HOLES_X[1]:g} mm, y = {TRAY_HOLES_Y[0]:g} and {TRAY_HOLES_Y[1]:g} mm), H46 and H47 for the centre "
-        f"shaft support (x = {SUPPORT_HOLES[0]['x']:g} mm, y = {SUPPORT_HOLES[0]['y']:g} and {SUPPORT_HOLES[1]['y']:g} mm).",
+        f"+-{TRAY_HOLES_X[1]:g} mm, y = {TRAY_HOLES_Y[0]:g} and {TRAY_HOLES_Y[1]:g} mm), H46 to H49 for the 2 centre "
+        f"shaft supports (x = {SUPPORT_HOLES[0]['x']:g} mm, y = " + ", ".join(f"{h['y']:g}" for h in SUPPORT_HOLES) + " mm).",
         "Checks",
-        f"* No overlap of the new or changed parts (plate, mount, 2 motors, 2 shafts, 2 pinions, front splitter, centre "
-        f"shaft support) with the "
+        f"* No overlap of the new or changed parts (plate, mount, spur gear, 2 motors, 2 shafts, 2 pinions, front "
+        f"splitter, 2 centre shaft supports) with the "
         f"{len(parts) - len(new)} other parts of the assembly (largest {worst:.4f} mm3).",
         f"* Clearances: motor to chassis plate {cl[(ml, pt)]:.2f} mm (between the mount face and the window, as with "
         f"the single mount), motor to top brace {cl[(ml, 'speedrun top brace')]:.2f} mm, motor to cup joint End B "
-        f"{cl[(ml, 'cup joint End B')]:.2f} mm, between the motors {cl[(ml, 'motor 3660 right')]:.1f} mm, pinion to "
+        f"{cl[(ml, 'cup joint End B')]:.2f} mm, between the motors {cl[(ml, f'{MOTOR_NAME} right')]:.1f} mm, pinion to "
         f"spur gear {cl[(pl, 'spur gear')]:.2f} mm, pinion to bulkheads {cl[(pl, 'lower bulkhead End B')]:.2f} mm, "
         f"pinion to mount {cl[(pl, mr)]:.2f} mm, mount to top brace {cl[(mr, 'speedrun top brace')]:.2f} mm.",
         f"* Mass: dual mount {vol_d * DENSITY['7075']:.1f} g in 7075 (single mount {vol_s * DENSITY['7075']:.1f} g); "

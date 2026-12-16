@@ -19,9 +19,10 @@ spec:
       connector_system_motor: 4.0mm bullet
       dimensions: 54.4 x 35.2 x 30.0 mm (with the removable 30 mm fan), 101 g with wires (retailer data)
       reference_model: Castle Creations Mamba X (010-0155-00)
-      packaging_note: Crosswise behind the motors, as the ESCs of the electronics layout. 35.2 mm along the car
-        (Hobbywing WP10BL120 G2 of the layout 39.8 mm), 54.4 mm across the car (Hobbywing 52.8 mm). Not yet checked in
-        the CAD model.
+      packaging_note: Crosswise behind the motors (electronics layout of the CAD model, layout B), x = +-9.0 to +-63.4
+        mm, y = 123.0 to 158.2 mm; 35.2 mm along the car (the Hobbywing WP10BL120 G2 of the earlier layout 39.8 mm), so
+        that the 2 centre shaft supports stand before and behind the ESCs. Clearances 0.50 mm to the supports, 0.70 mm
+        to the battery trays.
       data_logging: Current, voltage, rpm and temperature per ESC (Castle Link). Use it to compare the load and the
         temperature of the 2 motors and to read the motor rpm at top speed.
       synchronisation: Both ESCs get the same throttle signal (Y cable on channel 2). Identical settings and throttle
@@ -48,9 +49,9 @@ spec:
         carries approx. 10 % more current than the single 3660 of the speedrun car at its top speed, with 30 % less
         mass. Not verified: check the
         temperature (data logging) after each run, keep the motor below 80 degC.'
-      mounting_note: 'To be checked: screw pattern against the long holes of the dual motor mount; shaft length 15 mm
-        against the position of the pinion (the pinion must cover the face of the spur gear, y = 52.13 to 56.13 mm; motor
-        face on the mount at y = 65.48 mm).'
+      mounting_note: 'Shaft length 15 mm: 14.35 mm are needed from the motor face to the far face of a pinion 6.0 mm
+        wide centred on the spur gear (CAD model; check with the real pinion). To be checked: screw pattern of the motor
+        against the long holes of the dual motor mount (25 mm, M3).'
       shopping_item:
         add_to_list: false
     motor_pinion:

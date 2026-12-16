@@ -11,6 +11,11 @@ between the motors (approx. 33,500 rpm, estimate with 85 N/mm). The study answer
 * Effect: first bending critical speed of the shaft with 1 or 2 bearings (beam model of the speedrun script
   scripts/cad/generate_shaft_support.py, extended to several springs) for the layouts of the study.
 
+Result (2026-12-16, layout with one support at y = 125.9 and the Hobbywing ESCs): in front of the ESCs a bearing fits
+only directly behind the front cup joint (+1 %); layout B (Castle motors, Mamba X, bearings at y = 119.5 and 162.5)
+gives approx. 40,600 rpm and is built in the CAD model since then. Run on the present assembly, the space scan shows
+the present layout (the supports are not counted as obstacles).
+
 Usage (from the root directory of the repository, after generate_dual_motor.py):
     python scripts/dual_motor/study_second_shaft_bearing.py [--root <folder>]
 
@@ -34,35 +39,6 @@ HALF_WIDTH, LENGTH, GAP = 11.0, 6.0, 0.5         # upright of the centre shaft s
 SCAN = (165.0, 241.0, 0.5)                       # bearing positions of the space scan (y from, to, step)
 STIFFNESS = (85.0, 150.0, 300.0)                 # N/mm per bearing (85: support in series with its O-ring, estimate)
 KV, CELLS_V, FDR = 4600, (11.1, 12.6), 68 / 45 * 2.47    # Castle 1406 4600KV, 45T on 68T
-
-
-def critical_speed(p, g, bearings, n=80):
-    """First bending critical speed in rpm of the shaft on its 2 pins with springs (y, k in N/mm) at the bearings;
-    the beam model of generate_shaft_support.critical_speed with several springs."""
-    e, rho = p["shaft_material"]
-    d = g["shaft_d"]
-    y0, y1 = g["pins"]
-    span = y1 - y0
-    ei = e * math.pi * d ** 4 / 64
-    mu = rho * 1e-9 * math.pi * d ** 2 / 4
-    le = span / n
-    nd = 2 * (n + 1)
-    K, M = np.zeros((nd, nd)), np.zeros((nd, nd))
-    ke = ei / le ** 3 * np.array([[12, 6 * le, -12, 6 * le], [6 * le, 4 * le ** 2, -6 * le, 2 * le ** 2],
-                                  [-12, -6 * le, 12, -6 * le], [6 * le, 2 * le ** 2, -6 * le, 4 * le ** 2]])
-    me = mu * le / 420 * np.array([[156, 22 * le, 54, -13 * le], [22 * le, 4 * le ** 2, 13 * le, -3 * le ** 2],
-                                   [54, 13 * le, 156, -22 * le], [-13 * le, -3 * le ** 2, -22 * le, 4 * le ** 2]])
-    for i in range(n):
-        idx = slice(2 * i, 2 * i + 4)
-        K[idx, idx] += ke
-        M[idx, idx] += me
-    for y, k in bearings:
-        nb = round((y - y0) / le)
-        M[2 * nb, 2 * nb] += p["rotating_mass"] * 1e-6
-        K[2 * nb, 2 * nb] += k
-    free = list(range(1, 2 * n)) + [2 * n + 1]
-    w2 = np.linalg.eigvals(np.linalg.solve(M[np.ix_(free, free)], K[np.ix_(free, free)])).real
-    return math.sqrt(min(v for v in w2 if v > 0)) * 60 / (2 * math.pi)
 
 
 def test_body(g, yb):
@@ -107,7 +83,7 @@ def main():
     parser.add_argument("--root", default=PA.ROOT, help="root folder of the part folders (default: %(default)s)")
     args = parser.parse_args()
     p = SSD.setup(PA.plate_geom(args.root))
-    g = SSD.SS.layout(p)
+    g = SSD.SS.layout(SSD.supports(p)[0][1])                     # pins and shaft
     y0, y1 = g["pins"]
     span, mid = y1 - y0, (y0 + y1) / 2
     per_kmh = p["shaft_speed"] / 130.0
@@ -128,16 +104,16 @@ def main():
             print(f"  from y = {y:6.1f} mm: " + (", ".join(key) if key else "free"))
             last = key
 
-    cases = [("1 bearing between the motors and the ESCs (now)", [g["yc"]]),
+    cases = [("1 bearing between the motors and the ESCs (2026-12-15)", [125.9]),
              ("1 bearing at mid-span (speedrun support)", [mid]),
-             ("A: now + bearing behind the front cup joint", [g["yc"], 237.2]),
+             ("A: 2026-12-15 + bearing behind the front cup joint", [125.9, 237.2]),
              ("B: bearing behind the motors + bearing at mid-span", [119.5, mid]),
              ("B: bearing at 110.0 + bearing at mid-span", [110.0, mid])]
     print("\nfirst bending critical speed of the centre driveshaft (estimate):")
     for k in STIFFNESS:
         print(f"  {k:g} N/mm per bearing")
         for name, ys in cases:
-            n = critical_speed(p, g, [(y, k) for y in ys])
+            n = SSD.critical_speed(p, g, [(y, k) for y in ys])
             pos = ", ".join(f"{y:.1f} ({(y - y0) / span:.2f})" for y in ys)
             print(f"    {name:52s} y = {pos:28s} {n:7,.0f} rpm = {n / per_kmh:4.0f} km/h; ratio to the shaft speed "
                   f"at {speeds[0]:.0f} km/h: {n / (speeds[0] * per_kmh):.2f}")

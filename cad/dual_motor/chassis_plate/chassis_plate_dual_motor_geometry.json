@@ -1,5 +1,5 @@
 {
- "basis": "dual motor setup: speedrun wide (outline from chassis_plate_T410R_speedrun_wide.step; holes, cutouts and thickness from the chassis plate, caliper-corrected: sx=1.00522, sy=1.00609) + motor window +10 mm toward End A; second motor window on the left side (mirrored), new hole H37 (H09 mirrored), holes H11, H12, H14, H15 closed (motor window), holes H13, H16, H20 closed (not used); holes H38 to H45 of the 2 battery trays on the outer parts; holes H46 and H47 of the centre shaft support; carbon plate 3.0 mm, bottom face 1.0 mm below the bottom face of the speedrun plate",
+ "basis": "dual motor setup: speedrun wide (outline from chassis_plate_T410R_speedrun_wide.step; holes, cutouts and thickness from the chassis plate, caliper-corrected: sx=1.00522, sy=1.00609) + motor window +10 mm toward End A; second motor window on the left side (mirrored), new hole H37 (H09 mirrored), holes H11, H12, H14, H15 closed (motor window), holes H13, H16, H20 closed (not used); holes H38 to H45 of the 2 battery trays on the outer parts; holes H46 to H49 of the 2 centre shaft supports; carbon plate 3.0 mm, bottom face 1.0 mm below the bottom face of the speedrun plate",
  "units": "mm",
  "thickness": 3.0,
  "hole_d": 3.2,
@@ -1264,12 +1264,22 @@
   {
    "id": "H46",
    "x": -4.5,
-   "y": 117.9
+   "y": 111.5
   },
   {
    "id": "H47",
    "x": -4.5,
-   "y": 133.9
+   "y": 127.5
+  },
+  {
+   "id": "H48",
+   "x": -4.5,
+   "y": 154.5
+  },
+  {
+   "id": "H49",
+   "x": -4.5,
+   "y": 170.5
   }
  ]
 }

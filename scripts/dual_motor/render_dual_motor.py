@@ -57,7 +57,7 @@ GROUPS = (("chassis plate", "plate"), ("lower bulkhead", "lower"), ("upper bulkh
           ("splitter mounting plate", "splitter_mount"), ("splitter plate", "splitter"),
           ("splitter screws", "splitter_screws"), ("body post", "bodypost"), ("battery tray", "battery_tray"),
           ("centre shaft support", "shaft_support"), ("pivot block", "pivot"), ("motor shaft", "drive"),
-          ("dual motor mount", "mount"), ("cap of the motor mount", "mount"), ("motor 3660", "motor"),
+          ("dual motor mount", "mount"), ("cap of the motor mount", "mount"), ("motor 1406", "motor"),
           ("centre driveshaft", "shaft"), ("cup joint", "cup"), ("outdrive", "cup"), ("pinion", "drive"),
           ("spur gear", "drive"), ("bearing", "drive"), ("diff", "diff"), ("spool", "diff"), ("wishbone", "arm"),
           ("hinge pin", "link"), ("rod ends", "rodend"), ("turnbuckle", "link"), ("ball stud", "link"),

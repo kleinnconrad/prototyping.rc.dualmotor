@@ -1,6 +1,6 @@
 # Dual motor setup
 
-Parts of the dual motor setup on the speedrun chassis (wide): a dual motor mount for 2 motors on the spur gear, a carbon chassis plate (3.0 mm) with a second motor window on the left side, 2 battery trays for shorty packs on edge on the outer parts of the chassis plate, a front splitter from carbon 3.0 mm and a centre shaft support between the motors. Every part has its own folder. The parts of the speedrun chassis in the assembly `cad/assembly/speedrun_chassis_T410R.step` are not changed. Renders: [renders](../../renders).
+Parts of the dual motor setup on the speedrun chassis (wide): a dual motor mount for 2 motors on the spur gear, a carbon chassis plate (3.0 mm) with a second motor window on the left side, 2 battery trays for shorty packs on edge on the outer parts of the chassis plate, a front splitter from carbon 3.0 mm and 2 centre shaft supports (behind the motors and at mid-span). Every part has its own folder. The parts of the speedrun chassis in the assembly `cad/assembly/speedrun_chassis_T410R.step` are not changed. Renders: [renders](../../renders).
 
 ## Table of contents
 * [Design](#design)
@@ -26,12 +26,12 @@ Coordinates as for the speedrun chassis plate (x across the car, + right side; y
 |:---|:---|:---|
 | Dual motor mount | The verified motor mount (see [centre driveshaft and drive line](https://github.com/kleinnconrad/prototyping.rc.speedrun/blob/main/cad/docs/drive_line.md) in the speedrun repository) with the tall part mirrored to the left side instead of the hook beside the bearing seat. Aluminium 7075 (owner). Plate 6.0 mm, y = 59.48 to 65.48 mm, 99.0 mm wide (single mount 59.1 mm), 33.0 mm above the chassis plate. Long holes of the motor shaft and of the motor screws on both sides, as on the verified mount: the upper and the lower long hole of the motor screws cover the same range of the motor axis (owner, 2026-12-15), centres of the end radii x = ±19.05 to ±28.30 mm above and ±30.15 to ±39.40 mm below the motor axis. Bearing seat, cap and the 2 screws M3x18 of the cap unchanged. | Verified motor mount, mirrored |
 | Fixing of the mount | 3 screws M3 from below: H09, H10 and the new hole H37 at x = -45.33 mm, y = 62.48 mm (H09 mirrored) | Derived |
-| Motors | 2 x 3660 (simple bodies: can 36 x 60 mm, shaft 5 mm), face on the mount, motor axes at x = ±31.90 mm, z = 19.20 mm (height of the pinion axis); selected for the car: Castle 1406 4600KV (36 x 49.5 mm, shaft 3.17 mm), not yet in the CAD model | Speedrun `spec_brushless_combo.yaml` (3660), [`specs`](../../specs) (Castle) |
-| Spur gear and pinions | Selected (owner, 2026-12-16): 2 pinions 45T on the steel spur gear 68T with 2 Castle combos (Mamba X, 1406 4600KV), see [`specs`](../../specs); not yet in the CAD model. Assumed for the present layout: pinions 48T 48DP, 6.0 mm face width, centred on the spur gear 72T; ratio 1.50, the same as 45T on 68T (over 130 km/h, `spec_gearing.yaml`); centre distance 31.75 mm plus 0.15 mm backlash; teeth with the simplified profile of the spur gear | Assumption |
-| Usable range of the motor axis | 24.60 to 33.85 mm per side (spur gear plus pinion 93 to 127 teeth), as the verified mount; with the centre shaft support from 29.50 mm (at least 112 teeth, see [centre shaft support](#centre-shaft-support)) | Verified motor mount, derived |
+| Motors | 2 x Castle 1406 4600KV, name in the model "motor 1406" (simple bodies 36 x 49.5 mm, shaft 3.175 mm, 15 mm long; 14.35 mm are needed from the motor face to the far face of a 6 mm pinion centred on the spur gear), face on the mount, motor axes at x = ±30.05 mm, z = 19.20 mm (height of the pinion axis), motor ends at y = 114.98 mm | [`specs`](../../specs) (Castle), derived |
+| Spur gear and pinions | 2 pinions 45T 48DP on the steel spur gear 68T (owner, 2026-12-16) with 2 Castle combos (Mamba X, 1406 4600KV), see [`specs`](../../specs); 6.0 mm face width, centred on the spur gear; ratio 1.51, FDR 3.73; centre distance 29.90 mm plus 0.15 mm backlash; teeth with the simplified profile of the spur gear. The spur gear 68T replaces the spur gear 72T of the speedrun assembly in `dual_motor_assembly.step` | Owner, assumption (face width) |
+| Usable range of the motor axis | 24.60 to 33.85 mm per side (spur gear plus pinion 93 to 127 teeth), as the verified mount; the centre shaft supports do not limit the motor axis (see [centre shaft support](#centre-shaft-support)) | Verified motor mount, derived |
 | Direction of rotation | Both pinions mesh with the same spur gear on opposite sides and both motors face End A: both motors turn in the same direction | Derived |
-| Chassis plate | Carbon plate 3.0 mm (owner), 2D milling (DXF file). Outline and holes of the speedrun chassis plate (wide) with the longer motor window, plus the right motor window mirrored to the left side: x = -40.06 to -16.59 mm, y = 65.63 to 128.90 mm, corner radius 3.0 mm; new hole H37; new holes H38 to H45 of the 2 battery trays on the outer parts (see [battery trays](#battery-trays)); new holes H46 and H47 of the centre shaft support (see [centre shaft support](#centre-shaft-support)). Countersinks 6.2 mm on the bottom face. | Owner (material, thickness, holes of the support), mirrored, derived (holes of the trays) |
-| Closed holes | H12 and H15 lie in the new window. H11 and H14 keep walls of 0.94 mm and 0.85 mm, and their countersinks (6.2 mm on the bottom face) open into the window. These 4 holes are closed in the chassis plate of the dual motor setup. H13, H16 and H20 are not used in the dual motor setup (owner, 2026-12-15) and are closed as well. | Derived, owner (H13, H16, H20) |
+| Chassis plate | Carbon plate 3.0 mm (owner), 2D milling (DXF file). Outline and holes of the speedrun chassis plate (wide) with the longer motor window, plus the right motor window mirrored to the left side: x = -40.06 to -16.59 mm, y = 65.63 to 128.90 mm, corner radius 3.0 mm; new hole H37; new holes H38 to H45 of the 2 battery trays on the outer parts (see [battery trays](#battery-trays)); new holes H46 to H49 of the 2 centre shaft supports (see [centre shaft support](#centre-shaft-support)). Countersinks 6.2 mm on the bottom face. | Owner (material, thickness, holes of the support), mirrored, derived (holes of the trays) |
+| Closed holes | H12 and H15 lie in the new window. H11 and H14 keep walls of 0.94 mm and 0.85 mm, and their countersinks (6.2 mm on the bottom face) open into the window. These 4 holes are closed in the chassis plate of the dual motor setup. H13, H16 and H20 are not used in the dual motor setup (owner, 2026-12-15) and stay closed; the supports use the new holes H46 to H49. The plate drawing shows 42 holes. | Derived, owner (H13, H16, H20) |
 | Top brace | Speedrun top brace (linked, not copied); it fits the Carten stock bulkheads (owner) | Speedrun repository |
 
 ## Checks
@@ -39,17 +39,17 @@ Results of `generate_dual_motor.py`:
 
 | Check | Result |
 |:---|:---|
-| Interference of the 16 new and changed parts (chassis plate, dual motor mount, 2 motors, 2 motor shafts, 2 pinions, front splitter with screws and body posts, centre shaft support with bearing and sleeve) with the 186 other parts of the assembly | 0 mm³ |
+| Interference of the 20 new and changed parts (chassis plate, dual motor mount, 2 motors, 2 motor shafts, 2 pinions, spur gear 68T, front splitter with screws and body posts, 2 centre shaft supports with bearings and sleeves) with all 205 parts of the assembly | largest overlap 0 mm³ |
 | Motor to chassis plate | 0.04 mm (between the face of the mount and the start of the window, the same as with the single mount) |
-| Motor to top brace | 4.85 mm |
-| Motor to cup joint End B | 9.05 mm |
-| Between the motors | 27.8 mm |
+| Motor to top brace | 3.66 mm |
+| Motor to cup joint End B | 7.20 mm |
+| Between the motors | 24.1 mm |
 | Pinion to spur gear | 0.02 mm (simplified teeth with 0.15 mm backlash on the centre distance) |
-| Pinion to bulkheads End B | 5.60 mm |
+| Pinion to bulkheads End B | 4.96 mm |
 | Pinion to dual motor mount | 0.55 mm |
 | Dual motor mount to top brace | 1.08 mm |
 | Mass of the dual motor mount | 34.1 g in 7075 (single mount 18.2 g) |
-| Mass of the chassis plate | 186 g in carbon 3.0 mm (speedrun plate with one motor window, 6082 2.0 mm: 217 g) |
+| Mass of the chassis plate | 185 g (115.89 cm³) in carbon 3.0 mm (speedrun plate with one motor window, 6082 2.0 mm: 217 g) |
 
 ## Battery trays
 ![Battery tray on the right outer part of the chassis plate](../../renders/6_battery_trays.png)
@@ -73,8 +73,8 @@ Results of `generate_battery_trays_dual_motor.py`:
 | Tray, battery and straps to the steering (servo, links, bellcranks, bridge) | 2.90 mm (servo) |
 | Tray right to floating post of the servo mount | 1.70 mm |
 | Battery right to top plate of the servo mount | 4.20 mm |
-| Tray to motor | 15.20 mm |
-| Tray to ESC (electronics layout) | 1.80 mm (ears at the straps) |
+| Tray to motor | 17.05 mm |
+| Tray to ESC (electronics layout) | 0.70 mm (ears at the straps) |
 
 Fit of other battery sizes on the outer parts (footprints with tray walls, ESCs crosswise behind the motors):
 * Shorty 96 x 47 x 25 mm on edge: fits on both sides (this design).
@@ -96,57 +96,74 @@ Front splitter of the dual motor setup (owner, 2026-12-15): carbon 3.0 mm, so th
 * DXF files for the order: in the frame of each plate (lower left corner of the outline at 0, 0), as for the speedrun front splitter.
 
 ## Centre shaft support
-![Dual motor mount, motors and centre shaft support between the motors, view from the middle of the car](../../renders/5_dual_motor.png)
+![Dual motor mount, motors and centre shaft supports, view from the middle of the car](../../renders/5_dual_motor.png)
 
-The centre driveshaft needs a bearing on its span: without it, its first bending critical speed (25,300 rpm) lies in the range of the shaft speed at 130 km/h (26,600 rpm); the [speedrun centre shaft support](https://github.com/kleinnconrad/prototyping.rc.speedrun/blob/main/cad/docs/shaft_support.md) solved this at mid-span (verified in the car). In the dual motor setup the ESCs lie crosswise behind the motors and leave only 19 mm across the car at mid-span; the upright with the bearing in its O-ring needs 22 mm. In front of the ESCs the fixed post of the servo mount and the servo take the space beside the shaft. The new support therefore stands between the 2 motors (27.8 mm apart), with the upright directly behind the ESCs. It is fixed through 2 new holes of the chassis plate at its position (owner, 2026-12-15), with the bearing in the middle between the holes as on the speedrun support. Generated by `generate_shaft_support_dual_motor.py` with the script of the speedrun support (`scripts/cad/generate_shaft_support.py`, copy, unchanged) and the parameters `shaft_support/shaft_support_dual_motor_parameters.json`; `generate_dual_motor.py` builds the same parts into the assembly instead of the speedrun support.
+The centre driveshaft needs bearings on its span: without them, its first bending critical speed (25,300 rpm) lies in the range of the shaft speed at 130 km/h (26,600 rpm); the [speedrun centre shaft support](https://github.com/kleinnconrad/prototyping.rc.speedrun/blob/main/cad/docs/shaft_support.md) solved this at mid-span (verified in the car). With the Castle combos and 45T on 68T the shaft turns at 33,762 rpm at 165 km/h (theoretical top speed at 11.1 V), above the critical speed of a single bearing behind the motors (earlier layout, see below). The setup therefore has 2 identical supports (layout B, owner, 2026-12-16; study in [second bearing of the centre driveshaft](#second-bearing-of-the-centre-driveshaft)), 43 mm apart:
+* Support 1 directly behind the motors (between the motors and the ESCs), bearing at y = 119.5 mm (0.24 of the span from the rear pin), holes H46 and H47, part y = 107.5 to 131.5 mm.
+* Support 2 at mid-span (between the ESCs and the servo mount), bearing at y = 162.5 mm (0.50; mid-span y = 162.47 mm), holes H48 and H49, part y = 150.5 to 174.5 mm.
+* The supports are fixed through new holes of the chassis plate (owner, 2026-12-15), with the bearing in the middle between the holes as on the speedrun support. Generated by `generate_shaft_support_dual_motor.py` with the script of the speedrun support (`scripts/cad/generate_shaft_support.py`, copy, unchanged) and the parameters `shaft_support/shaft_support_dual_motor_parameters.json` (list "supports"); `generate_dual_motor.py` builds the same parts into the assembly instead of the speedrun support.
 
 | Item | Model | Source |
 |:---|:---|:---|
-| Fixing | 2 countersunk screws M3x10 from below through the new holes H46 (-4.5, 117.9) and H47 (-4.5, 133.9) of the chassis plate, 8.0 mm in front of and behind the bearing, into blind holes 2.5 x 8.5 mm (7.0 mm of thread with the plate of 3.0 mm). The blind holes lie below the trough of the bearing path: 1.39 mm of material between the end of the hole and the trough. | Owner (holes at the support), derived |
-| Bearing | 6700ZZ, 10 x 15 x 4 mm, at y = 125.90 mm (0.28 of the span from the rear pin; mid-span y = 162.47 mm), on the shaft axis (z = 19.20 mm); in an O-ring 15 x 1 mm in the bore 15.2 mm of the upright | Speedrun support, derived (position) |
-| Upright | 6.0 mm long, 22.0 mm wide, round top (radius 11.0 mm), top 30.2 mm above z = 0; wall of the ring 3.4 mm outside the bore; it ends 0.5 mm before the ESCs | Speedrun support |
-| Bar | On the chassis plate below the shaft, x = -8.5 to 4.0 mm, 12.0 mm high (top face 2.2 mm below the shaft; below the shaft the trough, 4.6 mm from the shaft), 24.0 mm long (4.0 mm beyond the holes, y = 113.9 to 137.9 mm); a trough in its top face on both sides of the upright keeps the path of the bearing free and runs out through the ends of the bar | Speedrun support, derived (length) |
-| Split sleeve | 10 x 6 x 12 mm in 2 halves between the shaft and the bearing, with 2 O-rings 7 x 1.5 mm | Speedrun support |
-| Material | MJF 3D print in nylon PA12 (as the speedrun support; the support in the speedrun car is an FDM print in PETG), 4.3 g (4.30 cm³) | Speedrun support |
+| Fixing | 2 countersunk screws M3x10 from below per support through the new holes of the chassis plate: H46 (-4.5, 111.5) and H47 (-4.5, 127.5) for support 1, H48 (-4.5, 154.5) and H49 (-4.5, 170.5) for support 2, 8.0 mm in front of and behind the bearing, into blind holes 2.5 x 8.5 mm (7.0 mm of thread with the plate of 3.0 mm). The blind holes lie below the trough of the bearing path: 1.39 mm of material between the end of the hole and the trough. | Owner (holes at the support), derived |
+| Bearing | 6700ZZ, 10 x 15 x 4 mm, at y = 119.5 mm (support 1) and y = 162.5 mm (support 2), on the shaft axis (z = 19.20 mm); in an O-ring 15 x 1 mm in the bore 15.2 mm of the upright | Speedrun support, derived (position) |
+| Upright | 6.0 mm long, 22.0 mm wide, round top (radius 11.0 mm), top 30.2 mm above z = 0; wall of the ring 3.40 mm outside the bore. The upright of support 1 stands 1.5 mm behind the motor ends | Speedrun support |
+| Bar | On the chassis plate below the shaft, x = -8.5 to 4.0 mm, 12.0 mm high (top face 2.2 mm below the shaft; below the shaft the trough, 4.6 mm from the shaft), 24.0 mm long (4.0 mm beyond the holes); a trough in its top face on both sides of the upright keeps the path of the bearing free and runs out through the ends of the bar | Speedrun support, derived (length) |
+| Split sleeve | 10 x 6 x 12 mm in 2 halves between the shaft and the bearing, with 2 O-rings 7 x 1.5 mm; 2 sleeves = 4 halves | Speedrun support |
+| Material | MJF 3D print in nylon PA12 (as the speedrun support; the support in the speedrun car is an FDM print in PETG), 4.3 g (4.30 cm³) each, 2 identical parts | Speedrun support |
 
 Results of `generate_shaft_support_dual_motor.py`:
 
 | Check | Result |
 |:---|:---|
-| Interference of the support, the bearing and the sleeve with the parts of the assembly and the bodies of the electronics layout | 0 mm³ |
-| Support to motors | 2.90 mm |
-| Support to ESCs | 0.62 mm |
-| Support to top brace | 4.40 mm |
+| Interference of the supports, the bearings and the sleeves with the 199 parts of the assembly and the 34 bodies of the electronics layout | 0 mm³ |
+| Support 1 to motors | 2.73 mm |
+| Support 1 to ESCs | 0.50 / 0.52 mm |
+| Support 2 to ESCs | 0.50 / 1.31 mm |
+| Support 2 to the fixed post of the servo mount | 1.53 mm |
+| Support 1 and 2 to top brace | 4.40 mm |
 | Bar to centre driveshaft | 4.60 mm |
-| Support to cup joint End B | 29.79 mm |
-| Material between the blind holes (H46, H47) and the trough | 1.39 mm |
-| Smallest motor axis beside the upright (radius of the motor 18.0 mm, clearance 0.5 mm) | x = ±29.50 mm: spur gear plus pinion at least 112 teeth 48DP |
+| Support 1 to cup joint End B | 23.43 mm |
+| Support 2 to cup joint End A | 66.23 mm |
+| Material between the blind holes (H46 to H49) and the trough | 1.39 mm |
+| Ring wall, thread | 3.40 mm, 7.0 mm |
+| Critical speed at 85 N/mm at least 1.2 times the shaft speed at 165 km/h | Passed (1.20 times) |
 
-Critical speed of the centre driveshaft (beam model of the speedrun script: shaft 6.0 mm on 2 joints 168.0 mm apart, spring at the bearing; estimate):
+Critical speed of the centre driveshaft with 2 bearings (beam model of the speedrun script extended to 2 springs, 336 elements with the bearings on nodes: shaft 6.0 mm on 2 joints 168.0 mm apart; estimate). Shaft speed at 165 km/h (11.1 V, Castle 4600KV, 45T on 68T): 33,762 rpm; at 187 km/h (12.6 V, no load) approx. 38,330 rpm.
+
+| Stiffness of each support | Critical speed | Ratio to the shaft speed at 165 km/h |
+|:---|---:|---:|
+| 50 N/mm | 33,970 rpm | 1.01 |
+| 85 N/mm (support in series with the O-ring, estimate of the speedrun repository) | 40,536 rpm (approx. 198 km/h) | 1.20 |
+| 100 N/mm | 43,007 rpm | 1.27 |
+| 300 N/mm | 66,183 rpm | 1.96 |
+| 1000 N/mm | 98,206 rpm | 2.91 |
+
+* At 85 N/mm the ratio to the shaft speed at 187 km/h is 1.06. With support 1 alone (85 N/mm) the critical speed is 32,045 rpm.
+* The support check fails if the critical speed at 85 N/mm is below 1.2 times the shaft speed at 165 km/h.
+* The result is sensitive to the estimated stiffness of the bearing seat (O-ring in series): at 50 N/mm the reserve is 1 %. A stiffer seat is the main lever; a thinner or harder O-ring raises the stiffness but lowers the damping. Not tested; test in the car as for the speedrun support.
+* The supports no longer limit the motor axis.
+
+Earlier layout (one support behind the motors at y = 125.90 mm, 0.28 of the span, with the motors 3660; single bearing, critical speed of the beam model, estimate):
 
 | Stiffness of the support | Bearing between the motors | Ratio to the shaft speed at 130 km/h | Speedrun support at mid-span |
 |:---|---:|---:|---:|
 | None | 25,321 rpm | 0.95 | 25,321 rpm |
 | 50 N/mm | 29,924 rpm | 1.12 | 32,063 rpm |
-| 85 N/mm (support in series with the O-ring, estimate of the speedrun repository) | 33,526 rpm | 1.26 | 37,412 rpm |
+| 85 N/mm | 33,526 rpm | 1.26 | 37,412 rpm |
 | 100 N/mm | 34,876 rpm | 1.31 | 39,463 rpm |
 | 300 N/mm | 46,558 rpm | 1.75 | 59,744 rpm |
 | Rigid | 65,687 rpm | 2.47 | 101,285 rpm |
 
-Effect of the position (estimate, not tested):
-
-* Gain: at the estimated stiffness the bearing between the motors raises the critical speed by 32 % (mid-span: 48 %), approx. two thirds of the gain at mid-span; the critical speed is approx. 10 % lower than with the speedrun support. At 0.28 of the span the first bending mode has 77 % of its deflection at mid-span, so the spring of the support acts on this mode with approx. 0.6 of its stiffness (0.77²).
-* Reason for the small loss: the support with the O-ring is a soft spring (85 N/mm) in the range of the bending stiffness of the shaft itself (aluminium rod 6.0 mm: 44 N/mm at mid-span, 68 N/mm at 0.28 of the span). Only with a stiff support does the position decide: rigid, the bearing becomes a node of the mode and the critical speed is 35 % lower than at mid-span.
-* Speed range: the shaft speed is set by the speed of the car and the diff ratio, not by the motor gearing (26,600 rpm at 130 km/h). The shaft reaches the critical speed of 33,500 rpm at approx. 164 km/h (speedrun support: 37,400 rpm at approx. 183 km/h). A margin of 20 % below the critical speed holds up to approx. 136 km/h (speedrun support: approx. 152 km/h).
-* Assessment: the support is effective for the target of 130 km/h (margin 26 %), with less reserve than the speedrun support. The result depends on the stiffness of the bearing seat, which is an estimate. A stiffer seat is the main lever at this position (300 N/mm: 46,600 rpm, approx. 228 km/h); a thinner or harder O-ring raises the stiffness but lowers the damping. Test in the car as for the speedrun support.
-* The upright overlaps the ends of the motors (2.6 mm along the car): the motor axes must stay at least 29.50 mm from the pinion axis.
+* With a single bearing at 0.28 of the span the first bending mode has 77 % of its deflection at mid-span, so the spring of the support acts on this mode with approx. 0.6 of its stiffness (0.77²). The single bearing reached its critical speed of 33,500 rpm at approx. 164 km/h (speedrun support: 37,400 rpm at approx. 183 km/h).
+* The support with the O-ring is a soft spring (85 N/mm) in the range of the bending stiffness of the shaft itself (aluminium rod 6.0 mm: 44 N/mm at mid-span, 68 N/mm at 0.28 of the span). Only with a stiff support does the position decide: rigid, a single bearing at 0.28 becomes a node of the mode and the critical speed is 35 % lower than at mid-span.
 
 ## Second bearing of the centre driveshaft
-Study, not modelled (owner, 2026-12-16: explore a second bearing further toward the front). Script: `scripts/dual_motor/study_second_shaft_bearing.py`.
+Study (owner, 2026-12-16: explore a second bearing further toward the front); layout B is built in the CAD model, see [centre shaft support](#centre-shaft-support). Script: `scripts/dual_motor/study_second_shaft_bearing.py`.
 
-With the Castle combos (1406 4600KV) and 45T on 68T (specs in [`specs`](../../specs)) the theoretical top speed is approx. 165 km/h at 11.1 V. The centre driveshaft then turns at approx. 33,800 rpm, at its critical speed with the present support (approx. 33,500 rpm, estimate with 85 N/mm).
+With the Castle combos (1406 4600KV) and 45T on 68T (specs in [`specs`](../../specs)) the theoretical top speed is approx. 165 km/h at 11.1 V. The centre driveshaft then turns at approx. 33,800 rpm, at its critical speed with the single support of the earlier layout (approx. 33,500 rpm, estimate with 85 N/mm).
 
-Space in front of the ESCs (present layout): a test body with the size of the upright (22 x 6 mm around the shaft axis, from the chassis plate to 11.0 mm above the axis, 0.5 mm clearance) is moved along the shaft from y = 165 to 241 mm and checked against the parts of the assembly and the electronics layout.
+Space in front of the ESCs (earlier layout): a test body with the size of the upright (22 x 6 mm around the shaft axis, from the chassis plate to 11.0 mm above the axis, 0.5 mm clearance) is moved along the shaft from y = 165 to 241 mm and checked against the parts of the assembly and the electronics layout.
 
 | Bearing position y | Blocked by |
 |:---|:---|
@@ -158,7 +175,7 @@ Space in front of the ESCs (present layout): a test body with the size of the up
 
 A bearing 10 x 15 mm (bore 10 mm to pass over the pins of the shaft) does not fit beside the servo mount, the servo or below the steering bridge. In the only free position, directly behind the front cup joint, it raises the critical speed by 1 %.
 
-Layout B: the Castle 1406 is 10.5 mm shorter than the 3660 and the Mamba X takes 35.2 mm along the car instead of 39.8 mm. The first bearing moves behind the motors, the ESCs move toward End B, and the second bearing stands at mid-span between the ESCs and the servo mount. Check with simple bodies (motors 36 x 49.5 mm at x = ±30.05 mm, Mamba X 54.4 x 35.2 x 30.0 mm crosswise at y = 123.0 to 158.2 mm and x = ±9.0 to ±63.4 mm, 2 uprights with bars as the present support) against the parts of the assembly: no overlap.
+Layout B: the Castle 1406 is 10.5 mm shorter than the 3660 and the Mamba X takes 35.2 mm along the car instead of 39.8 mm. The first bearing moves behind the motors, the ESCs move toward End B, and the second bearing stands at mid-span between the ESCs and the servo mount. Check with simple bodies (motors 36 x 49.5 mm at x = ±30.05 mm, Mamba X 54.4 x 35.2 x 30.0 mm crosswise at y = 123.0 to 158.2 mm and x = ±9.0 to ±63.4 mm, 2 uprights with bars as the earlier support) against the parts of the assembly: no overlap.
 
 | Clearance (layout B, simple bodies) | Value |
 |:---|---:|
@@ -169,17 +186,17 @@ Layout B: the Castle 1406 is 10.5 mm shorter than the 3660 and the Mamba X takes
 | Uprights to top brace | 4.40 mm |
 | Motor to ESC (motor wires and sensor cable) | 8.0 mm |
 
-First bending critical speed of the centre driveshaft (beam model of the speedrun script, extended to 2 springs; estimate):
+First bending critical speed of the centre driveshaft (beam model of the speedrun script, extended to 2 springs, 336 elements with the bearings on nodes; estimate):
 
 | Bearings (y, fraction of the span) | 85 N/mm | 150 N/mm | 300 N/mm |
 |:---|---:|---:|---:|
-| 1 bearing, 125.9 mm (0.28), present support | 33,526 rpm | 38,744 rpm | 46,558 rpm |
+| 1 bearing, 125.9 mm (0.28), earlier support | 33,370 rpm | 38,489 rpm | 46,147 rpm |
 | 1 bearing, 162.5 mm (0.50), speedrun support | 37,412 rpm | 45,565 rpm | 59,744 rpm |
-| A: 125.9 mm (0.28) and 237.2 mm (0.94) | 33,849 rpm | 39,381 rpm | 48,047 rpm |
-| B: 119.5 mm (0.24) and 162.5 mm (0.50) | 40,638 rpm | 50,369 rpm | 66,366 rpm |
+| A: 125.9 mm (0.28) and 237.2 mm (0.94) | 33,783 rpm | 39,299 rpm | 48,015 rpm |
+| B: 119.5 mm (0.24) and 162.5 mm (0.50) | 40,536 rpm | 50,223 rpm | 66,183 rpm |
 
-* Layout B gives approx. 40,600 rpm at the estimated stiffness: 1.20 times the shaft speed at 165 km/h (11.1 V), 1.06 times the shaft speed at 187 km/h (12.6 V without load).
-* Open for layout B: CAD model with the Castle motors, the Mamba X and the 2 supports (one part with 2 uprights or 2 parts), new holes in the chassis plate (H46 and H47 lie under the present support), routing of the motor wires and the sensor cables, check of the 45T pinions (gear mesh, bulkhead), test in the car.
+* Layout B gives approx. 40,500 rpm at the estimated stiffness: 1.20 times the shaft speed at 165 km/h (11.1 V), 1.06 times the shaft speed at 187 km/h (12.6 V without load).
+* Layout B is built (owner, 2026-12-16): CAD model with the Castle motors, the Mamba X and 2 supports as 2 identical parts, new holes H46 to H49 in the chassis plate. Open: routing of the motor wires and the sensor cables (simple bodies only), check of the real pinions RRP1345 and the real motor screw pattern, test in the car.
 
 ## Electronics layout
 ![Dual motor setup with the electronics layout: ESCs behind the motors, batteries on edge in the trays on the outer parts, receiver on the servo plate](../../renders/7_electronics.png)
@@ -190,24 +207,24 @@ One battery and one ESC per motor; both ESCs get the same throttle signal. The E
 
 | Part | Model | Source |
 |:---|:---|:---|
-| ESC (2 pieces) | Hobbywing QuicRun WP 10BL120 G2, 52.8 x 39.8 x 38.2 mm, with the fan on the top. Crosswise behind each motor (as on the car): x = ±9.5 to ±62.3 mm, y = 129.4 to 169.2 mm. Between the end of the motor and the servo mount there are 43 mm along the car, so the ESC does not fit lengthwise on the right side. | Manufacturer (size) |
-| Battery (2 pieces) | Shorty 2S or 3S, up to 96 x 47 x 25 mm, on edge in the trays on the outer parts, outside the ESC: x = ±67.6 to ±92.6 mm, y = 105.8 to 201.8 mm (see [battery trays](#battery-trays)) | Owner, manufacturer (size) |
-| Battery leads | Each battery feeds the ESC on its side: leads from the end of the battery (End B side) behind the XT60 connector pair beside the motor and into it, from there to the face of the ESC | Simple bodies |
-| Motor wires | A, B, C from the face of the ESC over the gap of 3.9 mm to the top of the motor near its end | Simple bodies |
+| ESC (2 pieces) | Castle Mamba X, 54.4 x 35.2 x 30.0 mm with the fan (retailer data; fan 30 x 30 mm, 7 mm high, assumed within the height). Crosswise behind each motor: x = ±9.0 to ±63.4 mm, y = 123.0 to 158.2 mm. Support 1 stands between the motors and the ESCs, support 2 between the ESCs and the servo mount. | Retailer (size) |
+| Battery (2 pieces) | Shorty 3S (owner), up to 96 x 47 x 25 mm, on edge in the trays on the outer parts, outside the ESC: x = ±67.6 to ±92.6 mm, y = 105.8 to 201.8 mm (see [battery trays](#battery-trays)) | Owner, manufacturer (size) |
+| Battery leads | Each battery feeds the ESC on its side: leads from the end of the battery (End B side) behind the XT60 connector pair beside the motor (y = 92.6 to 116.6 mm, x = ±52.5 to ±60.5 mm) and into it, from there to the face of the ESC | Simple bodies |
+| Motor wires | A, B, C from the face of the ESC over the gap of 8.0 mm to the top of the motor near its end; the sensor cables of the Castle motors are not modelled | Simple bodies |
 | Receiver | Konect RG4CHWP (4 channels), size 36 x 24 x 14 mm assumed, on the top plate of the servo mount; plugs of channel 1 and 2 on its inner face | Spec (model), assumed (size) |
 | Signal cables | Signal cables of both ESCs joined in a Y junction on the top brace, Y cable to channel 2 (throttle); servo cable to channel 1 (steering) | Simple bodies |
 
-* Interference check: the new parts do not overlap with the parts of the assembly and with each other (each wire touches only the parts at its ends).
-* Clearances: ESC to centre shaft support 0.62 mm, ESC to servo mount 1.45 mm, ESC to motor shaft 0.92 mm, ESC to top brace 3.57 mm, ESC to battery tray 1.80 mm, battery to ESC 5.30 mm, battery tray to servo mount 1.70 mm, XT60 to motor 2.79 mm.
+* Interference check: 0 mm³; the new parts do not overlap with the parts of the assembly and with each other (each wire touches only the parts at its ends).
+* Clearances: ESC to support 1 0.52 mm, ESC to support 2 1.31 mm, ESC to servo mount top plate 12.45 mm, ESC to motor shaft 5.02 mm, ESC to motor 8.02 mm, ESC to top brace 9.80 mm, ESC to battery tray 0.70 mm, battery to ESC 4.20 mm, battery tray to floating post of the servo mount 1.70 mm, XT60 to motor 4.63 mm, Y junction to top brace 0.20 mm.
 * BEC: both ESCs have a BEC output. At the Y junction the red wire (BEC +) of one ESC is removed, so that the 2 BEC outputs do not work in parallel.
 * Not modelled: body (190 mm wide), switches of the ESCs, antenna.
 
 ## Open points
-* Gearing: selected 45T on 68T with 2 Castle combos (1406 4600KV, Mamba X); the CAD model still uses 2 motors 3660 with 48T on 72T. No hardened steel 45T pinion with 1/8 inch bore found: aluminium pinions as wear parts on the steel spur gear.
-* Centre shaft support: the bearing between the motors gives a critical speed approx. 10 % lower than the speedrun support at mid-span; margin of 20 % up to approx. 136 km/h (see [centre shaft support](#centre-shaft-support)); not printed and not tested. With the Castle combos and 45T on 68T (approx. 165 km/h at 11.1 V) a second bearing is required: see [second bearing of the centre driveshaft](#second-bearing-of-the-centre-driveshaft).
-* Chassis plate 3.0 mm: its bottom face lies 1.0 mm lower than the one of the speedrun plate, so the ground clearance is 1.0 mm less at the same ride height. The screws from below through the plate are 1.0 mm longer than on the speedrun chassis (battery trays M3x8, front splitter M3x10, other parts: length of the speedrun screw plus 1.0 mm). The centre shaft support is fixed with M3x10 (7.0 mm of thread).
+* Gearing: 45T on 68T with 2 Castle combos (1406 4600KV, Mamba X), in the CAD model. No hardened steel 45T pinion with 1/8 inch bore found: aluminium pinions as wear parts on the steel spur gear.
+* Centre shaft supports: 2 bearings give approx. 40,500 rpm at 85 N/mm, 1.20 times the shaft speed at 165 km/h (1.01 times at 50 N/mm); estimate, sensitive to the stiffness, not printed and not tested (see [centre shaft support](#centre-shaft-support)). Open: routing of the motor wires and sensor cables, check of the real pinions RRP1345 and the real motor screw pattern.
+* Chassis plate 3.0 mm: its bottom face lies 1.0 mm lower than the one of the speedrun plate, so the ground clearance is 1.0 mm less at the same ride height. The screws from below through the plate are 1.0 mm longer than on the speedrun chassis (battery trays M3x8, front splitter M3x10, other parts: length of the speedrun screw plus 1.0 mm). The centre shaft supports are fixed with M3x10 (7.0 mm of thread).
 * Battery trays: not printed and not tested. The slots of the straps are narrower than on the speedrun tray (3.0 mm instead of 4.5 mm). Thicker packs (3S shorty approx. 37 mm) and standard packs (138 mm) do not fit (see [battery trays](#battery-trays)). The check of the front tyre neglects the caster of the kingpin and the droop.
-* Electronics layout: the gap of 3.9 mm between the motor and the ESC leaves little room for the motor wires and their connectors.
+* Electronics layout: the gap of 8.0 mm between the motor and the ESC has to hold the motor wires, their connectors and the sensor cable.
 * The motor axes are fixed by the spur gear (x = ±24.60 to 33.85 mm). The left motor window can therefore not be moved clear of the holes H11, H12, H14 and H15.
 * Electronics: 2 ESCs (or one ESC for 2 motors) with the same throttle signal; synchronisation of 2 sensorless motors on one spur gear.
 * Load: at full power of both motors, the torque on the spur gear, the rear pinion shaft and the drive line doubles (not evaluated).
@@ -222,13 +239,13 @@ Technical drawings of the dual motor mount, the chassis plate and the centre sha
 
 ![Dual motor mount, technical drawing, sheet 2](motor_mount/dual_motor_mount_technical_drawing_sheet_2.png)
 
-**Chassis plate for the dual motor setup**, carbon plate 3.0 mm, scale 1:1 (DXF file for the 2D milling: `chassis_plate/chassis_plate_dual_motor.dxf`). Sheet 1: view from above with the 2 motor windows and the hole names (H11, H12, H13, H14, H15, H16 and H20 closed, H37, the holes H38 to H45 of the battery trays and the holes H46 and H47 of the centre shaft support new). Sheet 2: hole table with the countersinks and notes.
+**Chassis plate for the dual motor setup**, carbon plate 3.0 mm, scale 1:1 (DXF file for the 2D milling: `chassis_plate/chassis_plate_dual_motor.dxf`). Sheet 1: view from above with the 2 motor windows and the hole names (H11, H12, H13, H14, H15, H16 and H20 closed, H37, the holes H38 to H45 of the battery trays and the holes H46 to H49 of the 2 centre shaft supports new; 42 holes). Sheet 2: hole table with the countersinks and notes.
 
 ![Chassis plate for the dual motor setup, technical drawing, sheet 1](chassis_plate/chassis_plate_dual_motor_technical_drawing_sheet_1.png)
 
 ![Chassis plate for the dual motor setup, technical drawing, sheet 2](chassis_plate/chassis_plate_dual_motor_technical_drawing_sheet_2.png)
 
-**Centre shaft support for the dual motor setup**, nylon PA12 (MJF 3D print), scale 2:1 (drawing frame: origin on the top face of the chassis plate, on the bearing axis along the car, x along the car). Sheet 1: views, main dimensions (H46 to H47, hole to the bearing axis, height of the bearing axis), labels of the holes. Sheet 2: section B-B through the bearing axis (bore, groove of the O-ring, chamfers) and section C-C through the blind hole H47 (with the trough above the hole). Sheet 3: hole table and notes. The STL file is for the 3D print.
+**Centre shaft support for the dual motor setup**, nylon PA12 (MJF 3D print), 2 identical pieces (quantity 2), scale 2:1 (drawing frame: origin on the top face of the chassis plate, on the bearing axis along the car, x along the car). The drawing shows support 1 (STEP `shaft_support_dual_motor_1.step`); the notes name support 2 on H48 and H49. Sheet 1: views, main dimensions (H46 and H47, hole to the bearing axis, height of the bearing axis), labels of the holes. Sheet 2: section B-B through the bearing axis (bore, groove of the O-ring, chamfers) and section C-C through the blind hole H47 (with the trough above the hole). Sheet 3: hole table and notes. The STL file is for the 3D print.
 
 ![Centre shaft support for the dual motor setup, technical drawing, sheet 1](shaft_support/shaft_support_dual_motor_technical_drawing_sheet_1.png)
 
@@ -245,8 +262,8 @@ Technical drawings of the dual motor mount, the chassis plate and the centre sha
 | `motor_mount` | `dual_motor_mount.step`, `.stl` in the part coordinates of the motor mount (x = 0 pinion axis, y = 0 middle of the plate of the mount, z = 0 bottom face of the mount); technical drawing `dual_motor_mount_technical_drawing.pdf` with the sheets as PNG |
 | `battery_tray` | `battery_tray_dual_motor_left.step`, `.stl` and `battery_tray_dual_motor_right.step`, `.stl` in the coordinates of the chassis plate (position in the car); parameters `battery_tray_dual_motor_parameters.json` with their sources (left tray; the right tray is mirrored) |
 | `front_splitter` | `front_splitter_dual_motor_plate.step`, `.stl`, `.dxf`, `_geometry.json` and `front_splitter_dual_motor_mounting_plate.step`, `.stl`, `.dxf`, `_geometry.json` (STEP, STL and geometry data in the position in the car, DXF for the order); parameters `front_splitter_dual_motor_parameters.json` with their sources |
-| `assembly` | `dual_motor_assembly.step`: assembly of the speedrun chassis with the chassis plate, the dual motor mount instead of the motor mount, the 2 motors, motor shafts and pinions and the front splitter of the dual motor setup (STEP AP214, one solid per part, 202 parts; the battery trays are not in the assembly file); `dual_motor_drawing.png`: dual motor mount from the motor side, chassis plate with the closed holes and the new holes, check results |
-| `shaft_support` | `shaft_support_dual_motor.step`, `.stl` in the coordinates of the chassis plate and `shaft_support_dual_motor_sleeve_half.step`, `.stl` (one half of the split sleeve, axis along y from y = 0); parameters `shaft_support_dual_motor_parameters.json` with their sources; technical drawing `shaft_support_dual_motor_technical_drawing.pdf` with the sheets as PNG |
+| `assembly` | `dual_motor_assembly.step`: assembly of the speedrun chassis with the chassis plate, the dual motor mount instead of the motor mount, the spur gear 68T, the 2 motors, motor shafts and pinions and the front splitter of the dual motor setup (STEP AP214, one solid per part, 205 parts; the battery trays are not in the assembly file); `dual_motor_drawing.png`: dual motor mount from the motor side, chassis plate with the closed holes and the new holes, check results |
+| `shaft_support` | `shaft_support_dual_motor_1.step`, `.stl` and `shaft_support_dual_motor_2.step`, `.stl` (2 identical supports, 43 mm apart) in the coordinates of the chassis plate and `shaft_support_dual_motor_sleeve_half.step`, `.stl` (one half of the split sleeve, axis along y from y = 0); parameters `shaft_support_dual_motor_parameters.json` (list "supports") with their sources; technical drawing `shaft_support_dual_motor_technical_drawing.pdf` with the sheets as PNG |
 | `electronics` | `dual_motor_electronics.png`: wiring diagram of the electronics layout and notes |
 
 Scripts (`scripts/dual_motor`): `generate_dual_motor.py` (dual motor mount, chassis plate, assembly, drawing picture), `generate_battery_trays_dual_motor.py`, `generate_front_splitter_dual_motor.py`, `generate_shaft_support_dual_motor.py`, `generate_dual_motor_electronics.py` (checks of the electronics layout, wiring diagram), `render_dual_motor.py` (renders in `renders`), `paths.py` (folders and file names).

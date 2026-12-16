@@ -19,17 +19,16 @@ spec:
         internal_ratio: 2.47
         total_ratio: 3.73
         motor_axis: 30.05 mm from the pinion axis (113 teeth, centre distance 29.90 mm plus 0.15 mm backlash); within
-          the sliding range of the dual motor mount (24.60 to 33.85 mm); gap of 1.05 mm between the motors and the
-          upright of the centre shaft support
+          the sliding range of the dual motor mount (24.60 to 33.85 mm); clearance of 2.73 mm between the motors and centre
+          shaft support 1 (CAD check)
         theoretical_top_speed: approx. 165 km/h at 11.1 V (4600KV, 51,060 RPM), approx. 187 km/h at 12.6 V without
           load; tyres 64 mm
         axle_speed: 13,680 RPM at 165 km/h
         centre_driveshaft_speed: 33,770 RPM at 165 km/h, 38,330 RPM at 187 km/h
       drive_line_limits:
-        centre_driveshaft: 'Critical speed with the centre shaft support between the motors approx. 33,500 RPM
-          (approx. 164 km/h, estimate with 85 N/mm): below the shaft speed at the theoretical top speed. Required: a
-          second bearing of the centre driveshaft (study in cad/dual_motor/readme.md, section "Second bearing of the
-          centre driveshaft"; with 2 bearings approx. 40,600 RPM, 20 % above the shaft speed at 165 km/h).'
+        centre_driveshaft: 'Built with 2 bearings (y = 119.5 and 162.5 mm): critical speed approx. 40,500 RPM at 85 N/mm,
+          1.20 x the shaft speed at 165 km/h and 1.06 x at 187 km/h. Estimate, not tested; sensitive to the stiffness
+          (50 N/mm: 1.01 x).'
         differentials: Rated > 100 km/h (approx. 8,300 RPM axle speed); not evaluated for 13,680 RPM
           (spec_differentials of the speedrun repository).
         tyres: Foam rubber tyres 64 mm; not evaluated above 10,800 RPM (spec_tires of the speedrun repository).
