@@ -18,7 +18,7 @@ Parts of the dual motor setup on the speedrun chassis (wide): a dual motor mount
 ## Design
 ![Dual motor setup: complete build without the wheels, view from the front right](../../renders/1_car_no_tyres.png)
 
-![Dual motor mount from the motor side and the chassis plate with 2 motor windows](assembly/dual_motor_drawing.png)
+![Dual motor mount from the motor side and the chassis plate with 2 motor windows](../../docs/dual_motor_drawing.png)
 
 Coordinates as for the speedrun chassis plate (x across the car, + right side; y along the car, End B at y = 0; z = 0 bottom face of the speedrun chassis plate, 2.0 mm). The chassis plate of the dual motor setup (3.0 mm) lies at z = -1.0 to 2.0: its top face is the top face of the speedrun plate, on which all other parts stand.
 
@@ -262,10 +262,10 @@ Technical drawings of the dual motor mount, the chassis plate and the centre sha
 | `motor_mount` | `dual_motor_mount.step`, `.stl` in the part coordinates of the motor mount (x = 0 pinion axis, y = 0 middle of the plate of the mount, z = 0 bottom face of the mount); technical drawing `dual_motor_mount_technical_drawing.pdf` with the sheets as PNG |
 | `battery_tray` | `battery_tray_dual_motor_left.step`, `.stl` and `battery_tray_dual_motor_right.step`, `.stl` in the coordinates of the chassis plate (position in the car); parameters `battery_tray_dual_motor_parameters.json` with their sources (left tray; the right tray is mirrored) |
 | `front_splitter` | `front_splitter_dual_motor_plate.step`, `.stl`, `.dxf`, `_geometry.json` and `front_splitter_dual_motor_mounting_plate.step`, `.stl`, `.dxf`, `_geometry.json` (STEP, STL and geometry data in the position in the car, DXF for the order); parameters `front_splitter_dual_motor_parameters.json` with their sources |
-| `assembly` | `dual_motor_assembly.step`: assembly of the speedrun chassis with the chassis plate, the dual motor mount instead of the motor mount, the spur gear 68T, the 2 motors, motor shafts and pinions and the front splitter of the dual motor setup (STEP AP214, one solid per part, 205 parts; the battery trays are not in the assembly file); `dual_motor_drawing.png`: dual motor mount from the motor side, chassis plate with the closed holes and the new holes, check results |
+| `assembly` | `dual_motor_assembly.step`: assembly of the speedrun chassis with the chassis plate, the dual motor mount instead of the motor mount, the spur gear 68T, the 2 motors, motor shafts and pinions and the front splitter of the dual motor setup (STEP AP214, one solid per part, 205 parts; the battery trays are not in the assembly file) |
 | `shaft_support` | `shaft_support_dual_motor_1.step`, `.stl` and `shaft_support_dual_motor_2.step`, `.stl` (2 identical supports, 43 mm apart) in the coordinates of the chassis plate and `shaft_support_dual_motor_sleeve_half.step`, `.stl` (one half of the split sleeve, axis along y from y = 0); parameters `shaft_support_dual_motor_parameters.json` (list "supports") with their sources; technical drawing `shaft_support_dual_motor_technical_drawing.pdf` with the sheets as PNG |
 
-The wiring diagram of the electronics layout is not a CAD model: `docs/dual_motor_electronics.png` in the root directory of the repository.
+Pictures that are not CAD models, in `docs` in the root directory of the repository: `dual_motor_drawing.png` (dual motor mount from the motor side, chassis plate with the closed holes and the new holes, check results) and `dual_motor_electronics.png` (wiring diagram of the electronics layout).
 
 Scripts (`scripts/dual_motor`): `generate_dual_motor.py` (dual motor mount, chassis plate, assembly, drawing picture), `generate_battery_trays_dual_motor.py`, `generate_front_splitter_dual_motor.py`, `generate_shaft_support_dual_motor.py`, `generate_dual_motor_electronics.py` (checks of the electronics layout, wiring diagram), `render_dual_motor.py` (renders in `renders`), `paths.py` (folders and file names).
 
@@ -282,7 +282,7 @@ python scripts/cad/generate_technical_drawings.py
 uv run --with bpy python scripts/dual_motor/render_dual_motor.py
 ```
 
-* All scripts write below `cad/dual_motor`; the option `--root <folder>` sets another root folder with the same part folders (the tkit targets build into `out/dual_motor`). `generate_dual_motor_electronics.py` writes the wiring diagram to `docs` (option `--docs <folder>`; tkit: `out/docs`). The parameter files are always read from `cad/dual_motor`.
+* All scripts write below `cad/dual_motor`; the option `--root <folder>` sets another root folder with the same part folders (the tkit targets build into `out/dual_motor`). `generate_dual_motor.py` writes the drawing picture and `generate_dual_motor_electronics.py` the wiring diagram to `docs` (option `--docs <folder>`; tkit: `out/docs`). The parameter files are always read from `cad/dual_motor`.
 * `generate_dual_motor.py --no-picture` skips the drawing picture; `--no-check` of the scripts of the battery trays, the front splitter and the centre shaft support skips their checks.
 * `render_dual_motor.py`: options `--views`, `--size`, `--samples`, `--reuse` (STL files of the last run in `out/render_dual_motor/stl`).
 * Run time: approx. 30 s for the dual motor mount, the chassis plate and the assembly, 1 min for the battery trays (with the tyre check), 15 s for the front splitter, the centre shaft support and the electronics layout, 15 s for the technical drawings, approx. 15 min for the renders. Requires the packages cadquery and matplotlib, for the renders bpy.

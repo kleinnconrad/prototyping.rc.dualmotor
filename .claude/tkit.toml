@@ -29,7 +29,7 @@ doc_globs = ["*.md", "docs/**/*.md"]
 # Dual motor mount, chassis plate (carbon 3.0 mm, DXF), assembly with the front splitter, drawing picture. Fails if a new
 # or changed part overlaps with a part of the assembly.
 [targets.dual-motor]
-cmd = "uv run python scripts/dual_motor/generate_dual_motor.py --root out/dual_motor"
+cmd = "uv run python scripts/dual_motor/generate_dual_motor.py --root out/dual_motor --docs out/docs"
 success = "interference check of the \\d+ new or changed parts with all \\d+ parts: largest 0\\.0000 mm3"
 summary = ["motor axes", "motor shaft", "valid", "closed holes", "interference check", "clearance", "wrote"]
 inputs = [
@@ -48,6 +48,7 @@ timeout = 900
 "out/dual_motor/chassis_plate/chassis_plate_dual_motor.*" = "cad/dual_motor/chassis_plate/"
 "out/dual_motor/chassis_plate/chassis_plate_dual_motor_geometry.json" = "cad/dual_motor/chassis_plate/"
 "out/dual_motor/assembly/*" = "cad/dual_motor/assembly/"
+"out/docs/dual_motor_drawing.png" = "docs/"
 
 # Battery trays (2 pieces, right = left mirrored) for shorty packs on edge on the outer parts of the chassis plate, as far
 # toward End A as the plate allows: geometry from scripts/cad/generate_battery_tray.py with the parameters in

@@ -28,8 +28,8 @@ Outputs (below cad/dual_motor, or the root folder given with --root; paths.py):
   front splitter of the dual motor setup (generate_front_splitter_dual_motor.py) instead of the speedrun splitter and
   the centre shaft support of the dual motor setup (generate_shaft_support_dual_motor.py) instead of the speedrun
   support
-* assembly/dual_motor_drawing.png: dual motor mount and chassis plate with the check results (renders of the car:
-  render_dual_motor.py)
+* docs/dual_motor_drawing.png (in the root directory of the repository, or in the folder given with --docs; not a
+  CAD model): dual motor mount and chassis plate with the check results (renders of the car: render_dual_motor.py)
 
 The script checks the new and changed parts for interference with all parts of the assembly and reports clearances.
 
@@ -601,12 +601,14 @@ def build_and_check(out):
 def main():
     parser = argparse.ArgumentParser(description="Dual motor setup: parts, assembly, checks and drawing picture.")
     parser.add_argument("--root", default=PA.ROOT, help="root folder of the part folders (default: %(default)s)")
+    parser.add_argument("--docs", default=PA.DOCS, help="folder of the drawing picture (default: %(default)s)")
     parser.add_argument("--no-picture", action="store_true", help="skip the pictures")
     args = parser.parse_args()
     r = build_and_check(args.root)
     if not args.no_picture:
-        drawing(PA.out(args.root, PA.DRAWING), r)
-        print(f"wrote {PA.out(args.root, PA.DRAWING)}")
+        png = PA.out(args.docs, PA.DRAWING)
+        drawing(png, r)
+        print(f"wrote {png}")
 
 
 if __name__ == "__main__":
