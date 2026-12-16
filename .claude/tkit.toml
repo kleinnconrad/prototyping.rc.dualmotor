@@ -114,19 +114,34 @@ timeout = 900
 [targets.dual-motor-electronics.publish]
 "out/docs/dual_motor_electronics.png" = "docs/"
 
-# Technical drawings of the dual motor mount, the chassis plate and the centre shaft support, from the published
-# STEP files. They rewrite committed files in place, so they run only when asked: after `tkit publish dual-motor`
-# (or `tkit publish dual-motor-shaft-support`), `tkit run dual-motor-drawings`.
+# Technical drawings of the parts (mount, plate, support, battery tray, front splitter) and the readme of each part
+# folder, from the published STEP files. They rewrite committed files in place, so they run only when asked: after
+# `tkit publish` of the changed parts, `tkit run dual-motor-drawings`.
 [targets.dual-motor-drawings]
 cmd = "uv run python scripts/cad/generate_technical_drawings.py"
 manual = true
-success = "shaft_support: scale"
+success = "front_splitter_mount: scale"
 summary = ["scale \\S+, \\d+ holes"]
 inputs = ["cad/dual_motor/motor_mount/dual_motor_mount.step", "cad/dual_motor/chassis_plate/chassis_plate_dual_motor.step",
           "cad/dual_motor/chassis_plate/chassis_plate_dual_motor_geometry.json",
           "cad/dual_motor/shaft_support/shaft_support_dual_motor_1.step",
           "cad/dual_motor/shaft_support/shaft_support_dual_motor_2.step",
-          "cad/dual_motor/shaft_support/shaft_support_dual_motor_parameters.json"]
+          "cad/dual_motor/shaft_support/shaft_support_dual_motor_parameters.json",
+          "cad/dual_motor/battery_tray/battery_tray_dual_motor_left.step",
+          "cad/dual_motor/front_splitter/front_splitter_dual_motor_plate.step",
+          "cad/dual_motor/front_splitter/front_splitter_dual_motor_mounting_plate.step"]
+timeout = 600
+
+# Assembly drawing of the whole car (assembly STEP and the 2 battery trays; speedrun script
+# scripts/cad/generate_assembly_drawing.py) with the readme of cad/dual_motor/assembly. Rewrites committed files in place,
+# so it runs only when asked: after `tkit publish dual-motor` and `tkit publish dual-motor-battery-trays`. Approx. 2 min.
+[targets.dual-motor-assembly-drawing]
+cmd = "uv run python scripts/dual_motor/generate_assembly_drawing_dual_motor.py"
+manual = true
+success = "wrote cad/dual_motor/assembly/dual_motor_assembly_technical_drawing.pdf"
+summary = ["\\d+ parts; length", "wrote"]
+inputs = ["cad/dual_motor/assembly/dual_motor_assembly.step", "cad/dual_motor/battery_tray/battery_tray_dual_motor_left.step",
+          "cad/dual_motor/battery_tray/battery_tray_dual_motor_right.step", "cad/generic_parts/running_gear_parameters.json"]
 timeout = 600
 
 # Cycles renders (style of the speedrun and leanbuild renders) from the published files in cad/dual_motor; they

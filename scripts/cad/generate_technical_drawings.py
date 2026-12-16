@@ -1,8 +1,9 @@
-"""Technical drawings of the parts of the dual motor setup: dual motor mount, chassis plate and centre shaft support.
+"""Technical drawings of the parts of the dual motor setup: dual motor mount, chassis plate, centre shaft support,
+battery tray and front splitter (plate and mounting plate), and a readme.md per part directory that shows the sheets.
 
 Reduced copy of scripts/cad/generate_technical_drawings.py of the repository prototyping.rc.speedrun: the drawing
-functions are unchanged, the part definitions contain the dual motor mount, the chassis plate and the centre shaft
-support of the dual motor setup only (the definition of the support: adapted from the speedrun centre shaft support).
+functions and the readme of each directory as there, the part definitions contain the parts of the dual motor setup
+only (the definitions of the support, the battery tray and the front splitter: adapted from the speedrun parts).
 
 The views and sections are projected from the STEP files with hidden line removal; the holes are read from the STEP
 files (cylinders and countersinks along any axis). The scale and the layout follow from the size of each part. The
@@ -17,7 +18,9 @@ Usage (from the root directory of the repository, after scripts/dual_motor/gener
     python scripts/cad/generate_technical_drawings.py [--part KEY]
 
 Outputs: <part>_technical_drawing.pdf and <part>_technical_drawing_sheet_1.png / _sheet_2.png in the directory of
-each part (cad/dual_motor/motor_mount, cad/dual_motor/chassis_plate, cad/dual_motor/shaft_support).
+each part (cad/dual_motor/motor_mount, chassis_plate, shaft_support, battery_tray, front_splitter) and readme.md in
+each of these directories (only if all parts of the directory are drawn in the run). The assembly drawing of the
+whole car: scripts/dual_motor/generate_assembly_drawing_dual_motor.py.
 
 Requires the packages cadquery and matplotlib.
 """
@@ -63,6 +66,27 @@ def shaft_support_layout():
     return p, g, o, (lambda xc: -(xc - o[0])), (lambda yc: yc - o[1]), sups
 
 
+def battery_tray_layout():
+    """Values of the left battery tray in its drawing frame (x along the car, y = -x of the car, z up from the top face of
+    the chassis plate): parameters, layout, origin (middle between the holes H38 to H41), frame maps."""
+    sys.path.insert(0, os.path.abspath("scripts/dual_motor"))
+    import generate_battery_trays_dual_motor as BTD
+    p = BTD.params()
+    g = BTD.layout(p)
+    o = np.array([np.mean([h[0] for h in g["hs"]]), np.mean([h[1] for h in g["hs"]]), g["z0"]])
+    return p, g, o, (lambda xc: -(xc - o[0])), (lambda yc: yc - o[1])
+
+
+def splitter_names(name, folder="cad/dual_motor/front_splitter", y0=317.982):
+    """Hole names of a plate of the front splitter in its drawing frame (origin between H34 and H35)."""
+    with open(f"{folder}/{name}", encoding="utf-8") as f:
+        return [(h["id"], (h["x"], h["y"] - y0, 0.0)) for h in json.load(f)["holes"]]
+
+
+SPLITTER_Y0 = 317.982           # holes H34 and H35 of the chassis plate (frame origin of the front splitter)
+PLATE_T = 2.0                   # top face of the chassis plate (z); the carbon plate lies at z = -1.0 to 2.0
+
+
 # ------------------------------------------------------------------ part definitions
 GENERAL_CNC = "ISO 2768-mK"
 EDGES_BREAK = "break 0.1 to 0.2"
@@ -84,6 +108,13 @@ def parts():
     ss_rb = ssp["bearing"][1] / 2 + ssp["bore_clearance"]                    # bore radius
     ss_gd, ss_gw = ssp["groove"]
     ss_hd, ss_depth = ssp["screw_hole"]
+    btp, btg, bto, bty, btx = battery_tray_layout()                          # left battery tray: params, layout, frame
+    bt_rs = btx(btg["ys"][0])                                                # rear strap (frame x)
+    bt_hr = bty(btg["hs"][0][0])                                             # line of H38 and H40 (frame y)
+    bt_si0, bt_si1 = bty(btg["x_in"] - 0.5), bty(btg["x_in"] - 0.5 + btg["sx"])   # inner slot (frame y)
+    bt_top = btp["floor_t"] + btp["wall"][1]                                 # top of the side walls above the plate
+    bt_hd, bt_depth = btp["screw_hole"]
+    bt_reach = 8.0 - ss_t                                                    # countersunk screws M3x8 through the plate
     return [
         dict(key="dual_motor_mount", folder="cad/dual_motor/motor_mount", step="dual_motor_mount.step",
              stem="dual_motor_mount", title="Dual motor mount", number="DM-M", material="EN AW-7075-T6",
@@ -169,6 +200,94 @@ def parts():
                     "of the hole and the trough.",
                     "Print flat on the bottom face. Check after the print: the O-ring holds the bearing without play and the "
                     "bearing slides along the bore axis by hand."]),
+        dict(key="battery_tray", folder="cad/dual_motor/battery_tray", step="battery_tray_dual_motor_left.step",
+             stem="battery_tray_dual_motor", title="Battery tray for the dual motor setup", number="BT-DM",
+             frame=(np.column_stack([(0, 1, 0), (-1, 0, 0), (0, 0, 1)]), bto),
+             material="Nylon PA12 (MJF 3D print)", density=1.01, density_txt="PA12",
+             quantity="2 (left as drawn, right mirrored)", tol=MJF_TOL,
+             edges=f"chamfer {btp['edge_chamfer'][0]:g} (modelled)", status="designed, not manufactured", section_gap=10,
+             names=[(h, (btx(y), bty(x), 0.0)) for h, (x, y) in zip(btp["mount_holes"], btg["hs"])], label_names=True,
+             frame_note=f"Drawing frame: origin O in the middle between the holes {btp['mount_holes'][0]} to "
+                        f"{btp['mount_holes'][-1]} of the chassis plate on its top face; x along the car (+x toward End A), y "
+                        f"toward the left side of the car, z up. The STEP file of the left tray is in the assembly position: "
+                        f"O = ({bto[0]:.2f}, {bto[1]:.2f}, {bto[2]:.2f}).",
+             dims=[("T", (btx(btg["py0"]), bty(btg["px1"]), 0), (btx(btg["py1"]), bty(btg["px1"]), 0), "h", "below",
+                    f"{btg['py1'] - btg['py0']:.2f} (battery {btg['L']:g} + 2 x {btp['clearance']:g})"),
+                   ("T", (btx(btg["ys"][0]), bty(btg["px1"]), 0), (btx(btg["ys"][1]), bty(btg["px1"]), 0), "h", "below",
+                    f"{btg['ys'][1] - btg['ys'][0]:.2f} (straps)"),
+                   ("T", (btx(btg["py1"]), bty(btg["px1"]), 0), (btx(btg["py1"]), bty(btg["px0"]), 0), "v", "right",
+                    f"{btg['px1'] - btg['px0']:.2f} (battery {btg['W']:g} + 2 x {btp['clearance']:g})")],
+             hole_note=lambda h: f"countersunk screw M3x8 from below through the chassis plate {ss_t:.1f} "
+                                 f"({bt_reach:.1f} of the screw in the hole)",
+             sections=[dict(label="B", point=(bt_rs, 0, 0), d=(-1, 0, 0), x=(0, -1, 0),
+                            title="Section B-B (rear strap, inner side)",
+                            clip=(-bty(btg["x_in"]) - 13.0, -bty(btg["x_in"]) + 13.0, -1.5, bt_top + 2.0), scale=4.0,
+                            dims=[((bt_rs, bty(btg["x_in"]) + 10.0, 0), (bt_rs, bty(btg["x_in"]) + 10.0, btg["cd"]), "v",
+                                   0, f"{btg['cd']:.2f}"),
+                                  ((bt_rs, bt_si0, 0), (bt_rs, bt_si1, 0), "h", -6, f"{btg['sx']:.2f} (slot, {btg['sl']:g} long)"),
+                                  ((bt_rs, bty(btg["x_in"]) + 6.0, 0), (bt_rs, bty(btg["x_in"]) + 6.0, btp["floor_t"]), "v",
+                                   0, f"{btp['floor_t']:.2f}")]),
+                       dict(label="C", point=(0, bt_hr, 0), d=(0, -1, 0), x=(1, 0, 0),
+                            title=f"Section C-C (rear end stop, line of {btp['mount_holes'][0]})",
+                            clip=(btx(btg["ty0"]) - 2.0, btx(btg["ty0"]) + 24.0, -1.5, btp["floor_t"] + btp["stop_h"] + 2.5),
+                            scale=5.0,
+                            callouts=[((btx(btg["hs"][0][1]) + bt_hd / 2, bt_hr, 3.0),
+                                       f"blind hole Ø{bt_hd:g} x {bt_depth:g} (M3x8 from below)", (40, 10))],
+                            dims=[((btx(btg["ty0"]), bt_hr, btp["floor_t"] + btp["stop_h"]),
+                                   (btx(btg["py0"]), bt_hr, btp["floor_t"] + btp["stop_h"]), "h", 6,
+                                   f"{btg['py0'] - btg['ty0']:.2f}"),
+                                  ((btx(btg["py0"]), bt_hr, btp["floor_t"]), (btx(btg["py0"]), bt_hr, btp["floor_t"] + btp["stop_h"]),
+                                   "v", 8, f"{btp['stop_h']:.2f}"),
+                                  ((btx(btg["ty0"]), bt_hr, 0), (btx(btg["ty0"]), bt_hr, btp["floor_t"] + btp["stop_h"]), "v", -8,
+                                   f"{btp['floor_t'] + btp['stop_h']:.2f}")])],
+             notes=[f"Battery shorty 3S (owner), up to {btg['L']:g} x {btg['H']:g} x {btg['W']:g}, on its narrow side: it stands "
+                    f"on the floor between the end stops and the side walls, {btp['clearance']:g} all around.",
+                    f"Fixing: 4 countersunk screws M3x8 from below through {', '.join(btp['mount_holes'])} of the chassis plate "
+                    f"({ss_t:.1f} mm) into the blind holes Ø{bt_hd:g} x {bt_depth:g} ({bt_reach:.1f} of the screw in the hole; "
+                    "thread formed by the screw or tapped M3).",
+                    f"Straps: 2 velcro straps {btp['strap'][0]:g} mm around the battery and the floor, through the slots beside "
+                    "the battery and the channels under the floor. Lay the straps into the channels before the tray is "
+                    "screwed on.",
+                    "Right tray (holes H42 to H45): mirror image of this part, STEP file battery_tray_dual_motor_right.step.",
+                    f"Floor {btp['floor_t']:g}, end stops {btp['stop_h']:g} and side walls {btp['wall'][1]:g} high "
+                    f"({btp['wall'][0]:g} thick); channels {btg['sl']:g} wide and {btg['cd']:g} deep under the floor at the "
+                    "straps. Windows in the floor: mass. Print flat on the bottom face."]),
+        dict(key="front_splitter_plate", folder="cad/dual_motor/front_splitter", step="front_splitter_dual_motor_plate.step",
+             stem="front_splitter_dual_motor_plate", title="Front splitter plate for the dual motor setup", number="FS-P-DM",
+             flat=True, frame=(np.eye(3), np.array([0.0, SPLITTER_Y0, PLATE_T - ss_t])), material="Carbon plate 3.0 mm",
+             density=1.6, density_txt="carbon", quantity="1", tol=GENERAL_CNC, edges="edges broken 0.1 to 0.2",
+             status="designed, not manufactured",
+             names=splitter_names("front_splitter_dual_motor_plate_geometry.json"), label_names=True,
+             frame_note="Drawing frame: origin O in the middle between the holes H34 and H35 of the chassis plate, on the "
+                        "bottom face; axes as in the chassis plate coordinates (the STEP file is in the assembly position: "
+                        f"O = (0, {SPLITTER_Y0:g}, {PLATE_T - ss_t:g})).",
+             notes=["Carbon plate 3.0 mm, 2D milling: outline and holes as in the DXF file front_splitter_dual_motor_plate.dxf. "
+                    "The plate is as thick as the chassis plate and lies in its plane (bottom faces flush); the notch in the "
+                    "rear edge takes the front end of the chassis plate.",
+                    "Countersinks Ø6.2 x 90 deg on the bottom face for countersunk screws M3 (ISO 10642), as the chassis "
+                    "plate (second machining step).",
+                    "Holes: J1 to J5 joints to the mounting plate (countersunk screws M3x10 from below, hex nuts M3 on the "
+                    "mounting plate), P1 and P2 screws of the body posts.",
+                    "Outer form (owner, 2026-12-15): shape of the splitter of the repository prototyping.rc.leanbuild, "
+                    "straight sides and a straight front edge, the outer front corners cut off 40 across and 38 along the "
+                    "car, corner radius 3.0."]),
+        dict(key="front_splitter_mount", folder="cad/dual_motor/front_splitter",
+             step="front_splitter_dual_motor_mounting_plate.step", stem="front_splitter_dual_motor_mounting_plate",
+             title="Mounting plate of the front splitter for the dual motor setup", number="FS-M-DM", flat=True,
+             frame=(np.eye(3), np.array([0.0, SPLITTER_Y0, PLATE_T])), material="Carbon plate 3.0 mm", density=1.6,
+             density_txt="carbon", quantity="1", tol=GENERAL_CNC, edges="edges broken 0.1 to 0.2",
+             status="designed, not manufactured",
+             names=splitter_names("front_splitter_dual_motor_mounting_plate_geometry.json"), label_names=True,
+             frame_note="Drawing frame: origin O in the middle between the holes H34 and H35 of the chassis plate, on the "
+                        "bottom face of the mounting plate (top face of the chassis plate); axes as in the chassis plate "
+                        f"coordinates (the STEP file is in the assembly position: O = (0, {SPLITTER_Y0:g}, {PLATE_T:g})).",
+             notes=["Carbon plate 3.0 mm, 2D milling: outline and holes as in the DXF file "
+                    "front_splitter_dual_motor_mounting_plate.dxf. No countersinks.",
+                    "The plate lies on the top faces of the chassis plate and of the splitter plate. Holes: M1 to M3 on "
+                    "H34, H35 and H36 of the chassis plate, J1 to J5 joints to the splitter plate, P1 and P2 body posts "
+                    "(the posts stand on this plate).",
+                    "Screws: countersunk screws M3x10 from below, hex nuts M3 on this plate; the screws of the body posts end "
+                    "in the posts."]),
     ]
 
 
@@ -555,17 +674,117 @@ def draw_part(cfg, date):
     return pdf, s, table, n_sheets
 
 
+# ------------------------------------------------------------------ readme per directory
+FOLDERS = {
+    "cad/dual_motor/chassis_plate": ("Chassis plate for the dual motor setup: technical drawing", "../readme.md#design"),
+    "cad/dual_motor/motor_mount": ("Dual motor mount: technical drawing", "../readme.md#design"),
+    "cad/dual_motor/battery_tray": ("Battery trays for the dual motor setup: technical drawing", "../readme.md#battery-trays"),
+    "cad/dual_motor/front_splitter": ("Front splitter for the dual motor setup: technical drawings",
+                                      "../readme.md#front-splitter"),
+    "cad/dual_motor/shaft_support": ("Centre shaft supports for the dual motor setup: technical drawing",
+                                     "../readme.md#centre-shaft-support"),
+}
+SHEET_TEXT = {1: "views, main dimensions, labels of the holes",
+              2: "sections and detail views, hole table and notes",
+              3: "hole table and notes"}
+# extra rows of the file table of a directory readme
+FOLDER_EXTRA = {
+    "cad/dual_motor/chassis_plate": [
+        "| `chassis_plate_dual_motor.stl` | Mesh of the part |",
+        "| `chassis_plate_dual_motor.dxf` | Outline, windows and holes for the order (2D milling) |",
+        "| `chassis_plate_dual_motor_geometry.json` | Geometry data: outline, cutouts, holes, thickness, countersinks |"],
+    "cad/dual_motor/motor_mount": [
+        "| `dual_motor_mount.stl` | Mesh of the part |",
+        "| Cap of the motor mount | Unchanged speedrun part: drawing in [`cad/generic_parts/motor_mount`]"
+        "(https://github.com/kleinnconrad/prototyping.rc.speedrun/blob/main/cad/generic_parts/motor_mount/readme.md) "
+        "of the speedrun repository |"],
+    "cad/dual_motor/battery_tray": [
+        "| `battery_tray_dual_motor_left.stl` | Mesh of the left tray (3D print) |",
+        "| `battery_tray_dual_motor_right.step`, `.stl` | Right tray: mirror image of the left tray |",
+        "| `battery_tray_dual_motor_parameters.json` | Parameters of the trays with their sources |"],
+    "cad/dual_motor/front_splitter": [
+        "| `front_splitter_dual_motor_plate.stl`, `front_splitter_dual_motor_mounting_plate.stl` | Meshes of the plates |",
+        "| `front_splitter_dual_motor_plate.dxf`, `front_splitter_dual_motor_mounting_plate.dxf` | Outlines and holes for "
+        "the order (2D milling) |",
+        "| `front_splitter_dual_motor_plate_geometry.json`, `front_splitter_dual_motor_mounting_plate_geometry.json` | "
+        "Geometry data of the plates |",
+        "| `front_splitter_dual_motor_parameters.json` | Parameters of the front splitter with their sources |"],
+    "cad/dual_motor/shaft_support": [
+        "| `shaft_support_dual_motor_1.stl` | Mesh of the support (3D print, 2 pieces) |",
+        "| `shaft_support_dual_motor_2.step`, `.stl` | Support 2: the same part at mid-span (assembly position) |",
+        "| `shaft_support_dual_motor_sleeve_half.step`, `.stl` | One half of the split sleeve (4 halves for 2 supports) |",
+        "| `shaft_support_dual_motor_parameters.json` | Parameters of the supports with their sources |"],
+}
+
+
+def anchor(title):
+    s = "".join(c for c in title.lower() if c.isalnum() or c in " -_")
+    return s.replace(" ", "-")
+
+
+def write_readmes(results):
+    """readme.md per directory: the sheets of each part, generated from the part definitions."""
+    for folder, (title, link) in FOLDERS.items():
+        items = [(cfg, r) for cfg, r in results if cfg["folder"] == folder]
+        if not items:
+            continue
+        lines = [f"# {title}", "", "## Table of contents", "* [Overview](#overview)"]
+        lines += [f"* [{cfg['title']}](#{anchor(cfg['title'])})" for cfg, _ in items]
+        lines += ["* [Files](#files)", "* [Generating the drawings](#generating-the-drawings)"]
+        lines += ["", "## Overview",
+                  "* Technical drawings for manufacturing. The views and sections are projected from the STEP files (hidden "
+                  "line removal); the hole table is read from the STEP files.",
+                  "* The STEP file is the master geometry. Dimensions that are not shown on the drawing are taken from the model.",
+                  "* Format: A3 landscape, first angle projection, scale per part (title block). The PDF files are for printing "
+                  "and for the order, the PNG files show the sheets on this page.",
+                  f"* Description, sources and check results of the parts: [dual motor setup]({link}).",
+                  "* This page is generated by `scripts/cad/generate_technical_drawings.py`."]
+        for cfg, (pdf, s, table, n) in items:
+            lines += ["", f"## {cfg['title']}",
+                      f"Material: {cfg['material']}. Quantity: {cfg['quantity']}. Status: {cfg['status']}. Scale of the views: "
+                      f"{scale_text(s)}. {len(table)} holes in the hole table."]
+            extra = " and ".join(w for w, on in (("sections", cfg.get("sections")), ("detail views", cfg.get("details"))) if on)
+            for k in range(1, n + 1):
+                txt = SHEET_TEXT[3 if (k == 2 and n == 2 and not extra) else k]
+                if k == 2 and extra:
+                    txt = extra + ("" if n == 3 else ", hole table and notes")
+                lines += ["", f"**Sheet {k}:** {txt}", "",
+                          f"![{cfg['title']}, technical drawing, sheet {k}]({cfg['stem']}_technical_drawing_sheet_{k}.png)"]
+        lines += ["", "## Files", "| File | Content |", "|:---|:---|"]
+        for cfg, (pdf, s, table, n) in items:
+            pngs = ", ".join(f"`{cfg['stem']}_technical_drawing_sheet_{k}.png`" for k in range(1, n + 1))
+            lines += [f"| `{cfg['stem']}_technical_drawing.pdf` | {cfg['title']}: technical drawing, {n} sheets A3 |",
+                      f"| {pngs} | The sheets as images (150 dpi) |",
+                      f"| `{cfg['step']}` | Master geometry of the part |"]
+        lines += FOLDER_EXTRA.get(folder, [])
+        lines += ["", "## Generating the drawings",
+                  "The drawings are generated from the STEP files (from the root directory of the repository; packages "
+                  "cadquery and matplotlib). After a change of a part, its generator runs first, then:", "", "```bash",
+                  "python scripts/cad/generate_technical_drawings.py", "```", "",
+                  "The option `--part` generates the drawings of the given parts (keys separated by commas: " +
+                  ", ".join(f"`{cfg['key']}`" for cfg, _ in items) + "), the option `--date` sets the date in the title block."]
+        with open(f"{folder}/readme.md", "w", encoding="utf-8") as f:
+            f.write("\n".join(lines) + "\n")
+
+
 def main():
     parser = argparse.ArgumentParser(description="Technical drawings of the parts of the dual motor setup.")
     parser.add_argument("--part", help="keys of the parts, separated by commas (default: all)")
     parser.add_argument("--date", default=datetime.date.today().isoformat())
     args = parser.parse_args()
     keys = set(args.part.split(",")) if args.part else None
-    for cfg in parts():
+    cfgs = parts()
+    results = []
+    for cfg in cfgs:
         if keys and cfg["key"] not in keys:
             continue
         res = draw_part(cfg, args.date)
+        results.append((cfg, res))
         print(f"{cfg['key']}: scale {scale_text(res[1])}, {len(res[2])} holes, {res[3]} sheets -> {res[0]}")
+    done = {cfg["key"] for cfg, _ in results}               # readme of a directory only if all of its parts are drawn
+    complete = [(cfg, r) for cfg, r in results if all(c["key"] in done for c in cfgs if c["folder"] == cfg["folder"])]
+    write_readmes(complete)
+    print("wrote the readme files of the directories:", sorted({cfg["folder"] for cfg, _ in complete}))
 
 
 if __name__ == "__main__":

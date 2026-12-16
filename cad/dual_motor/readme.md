@@ -231,29 +231,18 @@ One battery and one ESC per motor; both ESCs get the same throttle signal. The E
 * The motors, the pinions (face width, hub) and the gaps are simple bodies or assumptions.
 
 ## Technical drawings
-Technical drawings of the dual motor mount, the chassis plate and the centre shaft support for the order (A3, first angle projection; the STEP file is the master geometry, dimensions that are not shown are taken from the model). The views are projected from the STEP files, the hole table is read from them. The cap of the mount is unchanged: drawing in [`cad/generic_parts/motor_mount`](https://github.com/kleinnconrad/prototyping.rc.speedrun/blob/main/cad/generic_parts/motor_mount/readme.md) of the speedrun repository.
+Technical drawings for the order (A3, first angle projection; the STEP file is the master geometry, dimensions that are not shown are taken from the model). The views are projected from the STEP files, the hole tables are read from them. The readme of each folder shows the sheets.
 
-**Dual motor mount**, EN AW-7075-T6, scale 2:1. Sheet 1: views, main dimensions, callouts of the U-notch and the long holes, labels of the holes. Sheet 2: hole table (threads M3 from below for H09, H10 and H37, threads M3 from above for the screws of the cap) and notes.
+| Part | Material, order | Drawing |
+|:---|:---|:---|
+| Whole car (assembly) | Views and main dimensions, scale 1:2 | [assembly](assembly/readme.md) |
+| Chassis plate | Carbon 3.0 mm, 2D milling (DXF) | [chassis_plate](chassis_plate/readme.md) |
+| Dual motor mount | EN AW-7075-T6, CNC | [motor_mount](motor_mount/readme.md) |
+| Centre shaft support (2 identical pieces) | Nylon PA12, MJF 3D print | [shaft_support](shaft_support/readme.md) |
+| Battery tray (left as drawn, right mirrored) | Nylon PA12, MJF 3D print | [battery_tray](battery_tray/readme.md) |
+| Front splitter plate and mounting plate | Carbon 3.0 mm, 2D milling (DXF) | [front_splitter](front_splitter/readme.md) |
 
-![Dual motor mount, technical drawing, sheet 1](motor_mount/dual_motor_mount_technical_drawing_sheet_1.png)
-
-![Dual motor mount, technical drawing, sheet 2](motor_mount/dual_motor_mount_technical_drawing_sheet_2.png)
-
-**Chassis plate for the dual motor setup**, carbon plate 3.0 mm, scale 1:1 (DXF file for the 2D milling: `chassis_plate/chassis_plate_dual_motor.dxf`). Sheet 1: view from above with the 2 motor windows and the hole names (H11, H12, H13, H14, H15, H16 and H20 closed, H37, the holes H38 to H45 of the battery trays and the holes H46 to H49 of the 2 centre shaft supports new; 42 holes). Sheet 2: hole table with the countersinks and notes.
-
-![Chassis plate for the dual motor setup, technical drawing, sheet 1](chassis_plate/chassis_plate_dual_motor_technical_drawing_sheet_1.png)
-
-![Chassis plate for the dual motor setup, technical drawing, sheet 2](chassis_plate/chassis_plate_dual_motor_technical_drawing_sheet_2.png)
-
-**Centre shaft support for the dual motor setup**, nylon PA12 (MJF 3D print), 2 identical pieces (quantity 2), scale 2:1 (drawing frame: origin on the top face of the chassis plate, on the bearing axis along the car, x along the car). The drawing shows support 1 (STEP `shaft_support_dual_motor_1.step`); the notes name support 2 on H48 and H49. Sheet 1: views, main dimensions (H46 and H47, hole to the bearing axis, height of the bearing axis), labels of the holes. Sheet 2: section B-B through the bearing axis (bore, groove of the O-ring, chamfers) and section C-C through the blind hole H47 (with the trough above the hole). Sheet 3: hole table and notes. The STL file is for the 3D print.
-
-![Centre shaft support for the dual motor setup, technical drawing, sheet 1](shaft_support/shaft_support_dual_motor_technical_drawing_sheet_1.png)
-
-![Centre shaft support for the dual motor setup, technical drawing, sheet 2](shaft_support/shaft_support_dual_motor_technical_drawing_sheet_2.png)
-
-![Centre shaft support for the dual motor setup, technical drawing, sheet 3](shaft_support/shaft_support_dual_motor_technical_drawing_sheet_3.png)
-
-**Battery trays**: no technical drawing; the STL files are for the 3D print, the STEP files are the master geometry. **Front splitter**: no technical drawing; the DXF files are for the order (2D milling).
+The cap of the motor mount is unchanged: drawing in [`cad/generic_parts/motor_mount`](https://github.com/kleinnconrad/prototyping.rc.speedrun/blob/main/cad/generic_parts/motor_mount/readme.md) of the speedrun repository.
 
 ## Folders and files
 | Folder | Files |
@@ -264,6 +253,8 @@ Technical drawings of the dual motor mount, the chassis plate and the centre sha
 | `front_splitter` | `front_splitter_dual_motor_plate.step`, `.stl`, `.dxf`, `_geometry.json` and `front_splitter_dual_motor_mounting_plate.step`, `.stl`, `.dxf`, `_geometry.json` (STEP, STL and geometry data in the position in the car, DXF for the order); parameters `front_splitter_dual_motor_parameters.json` with their sources |
 | `assembly` | `dual_motor_assembly.step`: assembly of the speedrun chassis with the chassis plate, the dual motor mount instead of the motor mount, the spur gear 68T, the 2 motors, motor shafts and pinions and the front splitter of the dual motor setup (STEP AP214, one solid per part, 205 parts; the battery trays are not in the assembly file) |
 | `shaft_support` | `shaft_support_dual_motor_1.step`, `.stl` and `shaft_support_dual_motor_2.step`, `.stl` (2 identical supports, 43 mm apart) in the coordinates of the chassis plate and `shaft_support_dual_motor_sleeve_half.step`, `.stl` (one half of the split sleeve, axis along y from y = 0); parameters `shaft_support_dual_motor_parameters.json` (list "supports") with their sources; technical drawing `shaft_support_dual_motor_technical_drawing.pdf` with the sheets as PNG |
+
+Each folder contains a `readme.md` that shows its technical drawing (generated with the drawings).
 
 Pictures that are not CAD models, in `docs` in the root directory of the repository: `dual_motor_drawing.png` (dual motor mount from the motor side, chassis plate with the closed holes and the new holes, check results) and `dual_motor_electronics.png` (wiring diagram of the electronics layout).
 
@@ -279,10 +270,11 @@ python scripts/dual_motor/generate_front_splitter_dual_motor.py
 python scripts/dual_motor/generate_shaft_support_dual_motor.py
 python scripts/dual_motor/generate_dual_motor_electronics.py
 python scripts/cad/generate_technical_drawings.py
+python scripts/dual_motor/generate_assembly_drawing_dual_motor.py
 uv run --with bpy python scripts/dual_motor/render_dual_motor.py
 ```
 
 * All scripts write below `cad/dual_motor`; the option `--root <folder>` sets another root folder with the same part folders (the tkit targets build into `out/dual_motor`). `generate_dual_motor.py` writes the drawing picture and `generate_dual_motor_electronics.py` the wiring diagram to `docs` (option `--docs <folder>`; tkit: `out/docs`). The parameter files are always read from `cad/dual_motor`.
 * `generate_dual_motor.py --no-picture` skips the drawing picture; `--no-check` of the scripts of the battery trays, the front splitter and the centre shaft support skips their checks.
 * `render_dual_motor.py`: options `--views`, `--size`, `--samples`, `--reuse` (STL files of the last run in `out/render_dual_motor/stl`).
-* Run time: approx. 30 s for the dual motor mount, the chassis plate and the assembly, 1 min for the battery trays (with the tyre check), 15 s for the front splitter, the centre shaft support and the electronics layout, 15 s for the technical drawings, approx. 15 min for the renders. Requires the packages cadquery and matplotlib, for the renders bpy.
+* Run time: approx. 30 s for the dual motor mount, the chassis plate and the assembly, 1 min for the battery trays (with the tyre check), 15 s for the front splitter, the centre shaft support and the electronics layout, 20 s for the technical drawings of the parts, 2 min for the assembly drawing, approx. 15 min for the renders. Requires the packages cadquery and matplotlib, for the renders bpy.

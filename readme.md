@@ -8,6 +8,7 @@ Dual motor variant of the 1:10 onroad speedrun chassis of the repository [protot
 
 ## Table of contents
 * [Design](#design)
+* [Assembly drawing](#assembly-drawing)
 * [Parts](#parts)
 * [Open points](#open-points)
 * [Generating the files](#generating-the-files)
@@ -27,6 +28,11 @@ Dual motor variant of the 1:10 onroad speedrun chassis of the repository [protot
 * **Front splitter:** shape of the splitter of the repository [prototyping.rc.leanbuild](https://github.com/kleinnconrad/prototyping.rc.leanbuild) (straight sides, the outer front corners cut off at an angle), carbon 3.0 mm, flush with the chassis plate.
 * **Checks:** the new parts and the bodies of the electronics layout do not overlap with the parts of the assembly.
 * Details, check results, electronics layout and technical drawings: [dual motor setup](cad/dual_motor/readme.md). More views: [renders](renders).
+
+## Assembly drawing
+![Speedrun chassis with dual motor setup, assembly drawing: side view, top view, view from End A, main dimensions](cad/dual_motor/assembly/dual_motor_assembly_technical_drawing_sheet_1.png)
+
+Main dimensions and the PDF file: [assembly drawing](cad/dual_motor/assembly/readme.md). Technical drawings of the parts: readme of each part folder (links in the table below).
 
 ## Parts
 | Part | Qty | Source | Status | Order | Mass |
@@ -58,12 +64,13 @@ uv run python scripts/dual_motor/generate_front_splitter_dual_motor.py
 uv run python scripts/dual_motor/generate_shaft_support_dual_motor.py
 uv run python scripts/dual_motor/generate_dual_motor_electronics.py
 uv run python scripts/cad/generate_technical_drawings.py
+uv run python scripts/dual_motor/generate_assembly_drawing_dual_motor.py
 uv run python scripts/dual_motor/study_second_shaft_bearing.py
 uv run --with bpy python scripts/dual_motor/render_dual_motor.py
 ```
 
-* With tkit (`.claude/tkit.toml`): the targets `dual-motor`, `dual-motor-battery-trays`, `dual-motor-front-splitter`, `dual-motor-shaft-support` and `dual-motor-electronics` build into `out/dual_motor`, `tkit publish` copies the changed files into `cad/dual_motor`; `dual-motor-drawings` and `renders` run only when named.
-* The base files (assembly of the speedrun chassis, parameters of the drive line and the bulkheads, geometry data of the speedrun chassis plate, scripts in `scripts/cad`) are copies from [prototyping.rc.speedrun](https://github.com/kleinnconrad/prototyping.rc.speedrun) (commit `d739045`, drive line parameters `ffdd98d`); they are not updated automatically.
+* With tkit (`.claude/tkit.toml`): the targets `dual-motor`, `dual-motor-battery-trays`, `dual-motor-front-splitter`, `dual-motor-shaft-support` and `dual-motor-electronics` build into `out/dual_motor`, `tkit publish` copies the changed files into `cad/dual_motor`; `dual-motor-drawings`, `dual-motor-assembly-drawing` and `renders` run only when named.
+* The base files (assembly of the speedrun chassis, parameters of the drive line and the bulkheads, geometry data of the speedrun chassis plate, scripts in `scripts/cad`) are copies from [prototyping.rc.speedrun](https://github.com/kleinnconrad/prototyping.rc.speedrun) (commit `d739045`; drive line parameters, running gear parameters and `generate_assembly_drawing.py`: `ffdd98d`); they are not updated automatically.
 * Dependabot (`.github/dependabot.yml`) checks the Python packages (`pyproject.toml`, `uv.lock`) once a week and opens one pull request with all available updates.
 
 ## Copyright
