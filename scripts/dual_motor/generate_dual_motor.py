@@ -14,8 +14,8 @@
   (generate_shaft_support_dual_motor.py).
 * 2 motors Hobbywing QuicRun 3652SL G2 4000KV (simple bodies: can 36 x 52 mm, shaft 3.175 mm;
   specs/electronics/brushless_combo)
-  with pinions 45T 48DP (simplified tooth profile as the spur gear) on the steel spur gear 68T (the spur gear 72T of the
-  speedrun assembly is replaced; specs/mechanics/carten_t410r/drivetrain/spec_gearing.yaml): standard centre distance
+  with pinions 45T 48DP (simplified tooth profile as the spur gear) on the spur gear 64T Kimbrough KIM300 (plastic; the
+  spur gear 72T of the speedrun assembly is replaced; specs/mechanics/carten_t410r/drivetrain/spec_gearing.yaml): standard centre distance
   plus a backlash of 0.15 mm, motor axes on the height of the pinion axis.
 
 Outputs (below cad/dual_motor, or the root folder given with --root; paths.py):
@@ -24,7 +24,7 @@ Outputs (below cad/dual_motor, or the root folder given with --root; paths.py):
 * chassis_plate/chassis_plate_dual_motor.step / .stl / .dxf (2D milling) and _geometry.json: chassis plate in the
   coordinates of the chassis plate
 * assembly/dual_motor_assembly.step: assembly of the speedrun chassis (cad/assembly/speedrun_chassis_T410R.step) with
-  the chassis plate, the dual motor mount instead of the motor mount, the spur gear 68T instead of the spur gear 72T,
+  the chassis plate, the dual motor mount instead of the motor mount, the spur gear 64T instead of the spur gear 72T,
   the 2 motors, motor shafts and pinions and the
   front splitter of the dual motor setup (generate_front_splitter_dual_motor.py) instead of the speedrun splitter and
   the centre shaft support of the dual motor setup (generate_shaft_support_dual_motor.py) instead of the speedrun
@@ -65,8 +65,8 @@ ASSEMBLY = "cad/assembly/speedrun_chassis_T410R.step"
 # on the outer parts (generate_battery_trays_dual_motor.py)
 BUILD_BATTERY = ("battery", "speedrun_battery_tray", "velcro")
 PLATE_GEOM = "cad/speedrun_parts/chassis/chassis_plate_speedrun_wide_motor10/chassis_plate_speedrun_wide_motor10_geometry.json"
-SPUR_TEETH = 68                         # steel spur gear 68T (owner, 2026-12-16; spec_gearing.yaml)
-PINION_TEETH = 45                       # 45T on 68T, ratio 1.51 (owner, 2026-12-16; spec_gearing.yaml)
+SPUR_TEETH = 64                         # spur gear 64T Kimbrough KIM300 (owner, 2026-12-16; spec_gearing.yaml)
+PINION_TEETH = 45                       # 45T (RRP1345) on 64T, ratio 1.42 (owner, 2026-12-16; spec_gearing.yaml)
 PINION_FACE = 6.0                       # face width of the pinion (assumed)
 PINION_HUB = (14.0, 1.8)                # hub of the pinion with the set screw: diameter, length (assumed)
 BACKLASH = 0.15                         # centre distance above the standard value (the simplified teeth are clear)
@@ -87,11 +87,12 @@ BATTERY_HOLES = [{"id": f"H{38 + 4 * k + j}", "x": sx * xh, "y": yh}
                  for j, (yh, xh) in enumerate((y, x) for y in TRAY_HOLES_Y for x in TRAY_HOLES_X)]
 # holes of the 2 centre shaft supports (shaft_support_dual_motor_parameters.json, supports): on the line of the closed
 # holes H13 and H16 (x = -4.5), 8.0 mm in front of and behind each bearing, so that the bearing lies in the middle
-# between its holes, as on the speedrun support. Support 1 behind the motors (bearing y = 119.5), support 2 between
-# the ESCs and the servo mount (bearing y = 166.5, 4.0 mm beyond mid-span: the ESCs of the QuicRun combos take
-# 39.8 mm along the car; owner, 2026-12-16).
-SUPPORT_HOLES = [{"id": "H46", "x": -4.5, "y": 111.5}, {"id": "H47", "x": -4.5, "y": 127.5},
-                 {"id": "H48", "x": -4.5, "y": 158.5}, {"id": "H49", "x": -4.5, "y": 174.5}]
+# between its holes, as on the speedrun support. Support 1 behind the motors (bearing y = 120.0: with the spur gear
+# 64T the motor axes lie 1.06 mm nearer to the shaft, the upright stands beside the chamfer of the motor ends),
+# support 2 between the ESCs and the servo mount (bearing y = 167.0, 4.5 mm beyond mid-span: the ESCs of the QuicRun
+# combos take 39.8 mm along the car; owner, 2026-12-16).
+SUPPORT_HOLES = [{"id": "H46", "x": -4.5, "y": 112.0}, {"id": "H47", "x": -4.5, "y": 128.0},
+                 {"id": "H48", "x": -4.5, "y": 159.0}, {"id": "H49", "x": -4.5, "y": 175.0}]
 NEW_IDS = {"H37"} | {h["id"] for h in BATTERY_HOLES + SUPPORT_HOLES}
 DENSITY = {"6082": 2.70, "7075": 2.81, "carbon": 1.6}       # chassis plate: carbon (owner, 2026-12-15)
 # chassis plate: carbon plate 3.0 mm (owner, 2026-12-15). Its top face stays where the top face of the speedrun
@@ -425,11 +426,16 @@ def drawing(path, r):
         if abs(x) > 60:                                     # holes of the battery trays: label above the hole
             ax.text(x, y + 4.2, h["id"], fontsize=6.5, ha="center", va="center", color="#1e8449", zorder=5)
             continue
-        # label on the left side if another hole lies just right of this one (H49 beside H17)
-        busy = any(0 < ox - x < 16 and abs(oy - y) < 4 for ox, oy in drawn)
-        ax.text(x - 3.6 if busy else x + 3.6, y + (2.6 if abs(y - NEW_HOLE["y"]) < 1 else 0),
-                h["id"] + (" (new)" if new else ""), ha="right" if busy else "left",
-                fontsize=7, va="center", color="#1e8449" if new else "#1d2025", zorder=5)
+        # label on the left side if another hole lies just right of this one, below the hole if both sides are
+        # taken (H49 between H19 and H17)
+        right = any(0 < ox - x < 16 and abs(oy - y) < 4 for ox, oy in drawn)
+        left = any(0 < x - ox < 22 and abs(oy - y) < 4 for ox, oy in drawn)
+        label, col = h["id"] + (" (new)" if new else ""), "#1e8449" if new else "#1d2025"
+        if right and left:
+            ax.text(x, y - 5.0, label, ha="center", fontsize=7, va="center", color=col, zorder=5)
+        else:
+            ax.text(x - 3.6 if right else x + 3.6, y + (2.6 if abs(y - NEW_HOLE["y"]) < 1 else 0), label,
+                    ha="right" if right else "left", fontsize=7, va="center", color=col, zorder=5)
     for sx in (1, -1):
         xm = sx * centre
         ax.add_patch(MPoly([(xm - MOTOR_D / 2, m1), (xm + MOTOR_D / 2, m1), (xm + MOTOR_D / 2, m1 + MOTOR_L),
@@ -570,7 +576,7 @@ def build_and_check(out):
         f"{bb.xmax - bb.xmin:.1f} mm wide, {bb.zmax - PLATE_T:.1f} mm above the chassis plate. Bearing seat, cap and "
         f"screws of the cap unchanged. 3 screws M3 from below: H09, H10 and the new hole H37 (H09 mirrored).",
         f"* Motors: 2 x Hobbywing QuicRun 3652SL G2 4000KV (simple bodies {MOTOR_D:g} x {MOTOR_L:g} mm, shaft {MOTOR_SHAFT:g} mm) at x = "
-        f"+-{centre:.2f} mm, z = {lay['z']:.2f} mm (pinion axis); pinions {PINION_TEETH}T on the steel spur gear "
+        f"+-{centre:.2f} mm, z = {lay['z']:.2f} mm (pinion axis); pinions {PINION_TEETH}T on the spur gear "
         f"{SPUR_TEETH}T (ratio {SPUR_TEETH / PINION_TEETH:.2f}), centre distance {centre - BACKLASH:.2f} mm + "
         f"{BACKLASH:.2f} mm backlash. Usable range of the long holes per side: {x0:.2f} to {x1:.2f} mm. Both motors "
         f"turn in the same direction.",

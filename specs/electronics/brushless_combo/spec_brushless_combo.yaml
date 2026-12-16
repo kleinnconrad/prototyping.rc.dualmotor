@@ -6,8 +6,9 @@ spec:
     description: Specification of the brushless powertrain of the dual motor setup on 3S (2 motors on one spur gear,
       one 3S LiPo per combo).
     decision_status: 'Owner, 2026-12-16: Hobbywing QuicRun combo instead of the Castle combo, for the costs: EUR 87 to
-      99 per combo (EUR 174 to 198 for 2) against approx. USD 300 per Castle combo (approx. USD 600 for 2). Pinion 45T
-      on the spur gear 68T. Theoretical top speed approx. 143.5 km/h instead of 165 km/h at 11.1 V. Alternative: Castle
+      99 per combo (EUR 174 to 198 for 2) against approx. USD 300 per Castle combo (approx. USD 600 for 2). Pinions 45T
+      (RRP1345) on the spur gear 64T (Kimbrough KIM300; spec_gearing.yaml): theoretical top speed approx. 152.5 km/h at
+      11.1 V and 173.1 km/h at 12.6 V (Castle combo with the spur gear 68T 165 km/h at 11.1 V). Alternative: Castle
       combo (spec_brushless_combo_alternative_castle.yaml).'
     selection_note: 'Survey of combos with high KV on 3S (2026-12-16). Within the limits of the manufacturers on 3S:
       Castle 1406 4600KV with Mamba X (approx. USD 300 per combo), Hobbywing EZRun 3652SD G3 4100KV with EZRun MAX10 G2
@@ -29,8 +30,8 @@ spec:
       dimensions: 52.8 x 39.8 x 38.2 mm with the fan shroud, 119 g with wires (manufacturer data)
       reference_model: Hobbywing QuicRun WP 10BL120 G2 (the ESC of the speedrun car)
       packaging_note: Crosswise behind the motors (electronics layout of the CAD model, layout B), x = +-9.0 to +-61.8
-        mm, y = 123.0 to 162.8 mm. 39.8 mm along the car (Castle Mamba X 35.2 mm), so centre shaft support 2 stands
-        4.0 mm beyond mid-span of the centre driveshaft (bearing y = 166.5 mm, 1.15 mm to the fixed post of the servo
+        mm, y = 123.5 to 163.3 mm. 39.8 mm along the car (Castle Mamba X 35.2 mm), so centre shaft support 2 stands
+        4.5 mm beyond mid-span of the centre driveshaft (bearing y = 167.0 mm, 0.65 mm to the fixed post of the servo
         mount). Clearances 0.50 mm to the supports, 2.30 mm to the battery trays, 3.25 mm to the top brace.
       synchronisation: Both ESCs get the same throttle signal (Y cable on channel 2). Identical settings and throttle
         calibration on both ESCs. Sensorless motors - each ESC finds the position of its rotor from the voltage of the
@@ -56,12 +57,12 @@ spec:
       no_load_current: 5.3 A (manufacturer manual)
       motor_rpm: 44,400 RPM at 11.1 V, 50,400 RPM at 12.6 V (no load; no maximum rpm published)
       reference_model: Hobbywing QuicRun 3652SL G2 4000KV (30404401)
-      thermal_tolerance: 'Estimate: 2 motors share the load, wheel load per motor approx. 13.4 % (100 / (2 x 3.73)).
-        Current per ESC at 143.5 km/h approx. 30 to 40 A (drag area 0.012 to 0.016 m2, 72 % efficiency in total),
+      thermal_tolerance: 'Estimate: 2 motors share the load, wheel load per motor approx. 14.2 % (100 / (2 x 3.51)).
+        Current per ESC at 152.5 km/h approx. 36 to 48 A (drag area 0.012 to 0.016 m2, 72 % efficiency in total),
         within the 120 A of the ESC. Not verified: check the temperature after each run, keep the motor below 80 degC.'
       mounting_note: 'Shaft length 15 mm: 14.35 mm are needed from the motor face to the far face of a pinion 6.0 mm
-        wide centred on the spur gear (CAD model; check with the real pinion). Clearance 1.09 mm between the motors and
-        the upright of centre shaft support 1 (CAD check). To be checked: screw pattern of the motor against the long
+        wide centred on the spur gear (CAD model; check with the real pinion). Clearance 0.57 mm between the motors and
+        the upright of centre shaft support 1 (CAD check, spur gear 64T). To be checked: screw pattern of the motor against the long
         holes of the dual motor mount (25 mm, M3).'
       shopping_item:
         add_to_list: false
@@ -71,10 +72,11 @@ spec:
       tooth_count: 45T
       bore: 3.175 mm (1/8 inch, for the shaft of the Hobbywing 3652SL G2)
       material: Hard coated aluminium
-      material_note: No hardened steel 45T 48dp pinion with 1/8 inch bore was found (2026-12-16; the steel 45T
-        RRP2045 has a 5 mm bore). The steel spur gear 68T requires a hardened steel pinion (spec_spur_gear of the
-        speedrun repository); the aluminium pinion is a wear part on the steel spur gear. Check the teeth after each
-        session; secure the set screw with medium-strength threadlocker on the flat of the shaft.
+      material_note: On the plastic spur gear 64T (Kimbrough KIM300, spec_gearing.yaml) the hard coated aluminium
+        pinion is used. No hardened steel 45T 48dp pinion with 1/8 inch bore was found (2026-12-16; the steel 45T
+        RRP2045 has a 5 mm bore); on the steel spur gear 68T (fallback, Castle alternative) the aluminium pinion is a
+        wear part. Check the teeth after each session; secure the set screw with medium-strength threadlocker on the
+        flat of the shaft.
       reference_model: Robinson Racing RRP1345 (48P hard coated aluminium pinion, 45T, 1/8 inch bore)
       shopping_item:
         add_to_list: true

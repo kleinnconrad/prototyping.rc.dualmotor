@@ -5,7 +5,8 @@ Adds the electronics to the assembly of the dual motor setup (assembly/dual_moto
   specs/electronics/brushless_combo), one behind each motor (Hobbywing QuicRun 3652SL G2, 52 mm long), crosswise;
   layout B of the study study_second_shaft_bearing.py: centre shaft support 1 between the motors and the ESCs,
   support 2 between the ESCs and the servo mount.
-* 2 batteries shorty hardcase 3S (owner, 2026-12-16; up to 96 x 47 x 25 mm), on edge in the 2 battery trays on the outer parts of
+* 2 batteries shorty 3S Ruddog RP-0409 (owner, 2026-12-16; 96 x 46.5 x 25 mm, modelled with the largest size of
+  the tray, 96 x 47 x 25 mm), on edge in the 2 battery trays on the outer parts of
   the chassis plate (generate_battery_trays_dual_motor.py), outside the ESC and the motor of each side. Each battery
   feeds the ESC on its side (battery leads with an XT60 connector pair).
 * Motor wires A, B, C from each ESC to its motor (sensorless motors: no sensor cables).
@@ -44,13 +45,13 @@ import generate_battery_trays_dual_motor as BTD  # noqa: E402
 PLATE_TOP = 2.0
 _DP = load_params(D.PARAMS)
 _LAY = D.layout(_DP, load_params(D.LOWER))
-MOTOR_X = (G.SPUR_TEETH + G.PINION_TEETH) / 2 * D.INCH / _DP["spur_dp"] + G.BACKLASH   # motor axes (45T on 68T): 30.05
+MOTOR_X = (G.SPUR_TEETH + G.PINION_TEETH) / 2 * D.INCH / _DP["spur_dp"] + G.BACKLASH   # motor axes (45T on 64T): 28.99
 MOTOR_Z, MOTOR_R, MOTOR_END = _LAY["z"], G.MOTOR_D / 2, _LAY["mount"][1] + G.MOTOR_L   # end of the motors: y = 114.98
 ESC = (52.8, 39.8, 38.2)               # Hobbywing QuicRun WP 10BL120 G2: length, width, height with the fan shroud
 ESC_FAN = (36.0, 8.2)                  # fan shroud on the top: size, height (assumed, within the total height)
-ESC_X0, ESC_Y0 = 9.0, 123.0            # inner end (beside the bar of the supports) and face toward the motor
+ESC_X0, ESC_Y0 = 9.0, 123.5            # inner end (beside the bar of the supports) and face toward the motor
 XT60 = (8.0, 24.0, 15.5)               # XT60 pair, plugged: thickness (x), length (y), width (z)
-XT60_X0, XT60_Y0, XT60_Z0 = 52.5, 92.6, 22.0   # beside the motor, 6.4 mm before the ESC
+XT60_X0, XT60_Y0, XT60_Z0 = 52.5, 92.6, 22.0   # beside the motor, 6.9 mm before the ESC
 RECEIVER = (24.0, 36.0, 14.0)          # receiver (x, y, z), assumed
 SERVO_PLATE_TOP = 29.2                 # top face of the top plate of the servo mount
 RX_X0, RX_Y0 = 32.0, 172.0
@@ -127,7 +128,7 @@ def electronics(plate_geom=None):
         parts += [(n, k, s, ()) for n, (k, s) in trays.items() if n.endswith(side)]
         motor = f"{G.MOTOR_NAME} {side}"
         # motor wires A, B, C: from the face of the ESC toward the motor, over the gap to the top of the motor
-        gap = ESC_Y0 - MOTOR_END                                   # 5.5 mm (motors 52 mm long)
+        gap = ESC_Y0 - MOTOR_END                                   # 6.0 mm (motors 52 mm long)
         zt = MOTOR_Z + MOTOR_R + 2.8                               # top of the arc over the end of the motor
         for k, d in enumerate((-5.0, 0.0, 5.0)):
             x = MOTOR_X + d
@@ -243,9 +244,9 @@ def picture(out_png):
     notes = ("Each battery feeds the ESC on its side; both ESCs get the same throttle signal from channel 2 through the "
              "Y junction.\nRemove the red wire (BEC +) of one ESC at the Y junction: 2 BEC outputs must not work in "
              "parallel.\nESC Hobbywing QuicRun WP 10BL120 G2 52.8 x 39.8 x 38.2 mm (manufacturer data), crosswise behind each motor "
-             "(Hobbywing QuicRun 3652SL G2 4000KV, sensorless);\nbattery shorty 3S "
-             "up to 96 x 47 x 25 mm, on edge in a tray on each outer part of the chassis plate (holes H38 to H45), top "
-             "53.0 mm above the bottom face of the speedrun plate.\nBattery leads with an XT60 connector pair beside each "
+             "(Hobbywing QuicRun 3652SL G2 4000KV, sensorless);\nbattery shorty 3S Ruddog RP-0409 3000 mAh 50C "
+             "(96 x 46.5 x 25 mm; modelled with the largest size of the tray, 96 x 47 x 25 mm), on edge in a tray on "
+             "each outer part of the chassis plate (holes H38 to H45).\nBattery leads with an XT60 connector pair beside each "
              "motor; receiver (size assumed) on the top plate of the servo mount.\nNot modelled: body (190 mm wide), "
              "switches of the ESCs, antenna; the wires are simple bodies.")
     fig.text(0.02, 0.24, notes, fontsize=9, va="top", linespacing=1.6)

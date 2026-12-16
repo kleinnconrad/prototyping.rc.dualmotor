@@ -85,7 +85,7 @@ timeout = 900
 # 2 centre shaft supports, behind the motors and at mid-span (geometry from scripts/cad/generate_shaft_support.py with
 # the parameters in cad/dual_motor/shaft_support). generate_dual_motor.py builds the same parts into the assembly.
 # Fails on an overlap with the assembly or the ESCs, a clearance below 0.25 mm, a thin ring, a short thread, thin
-# material above a blind hole or a critical speed below 1.2 x the shaft speed at 143.5 km/h.
+# material above a blind hole or a critical speed below 1.2 x the shaft speed at 152.5 km/h.
 [targets.dual-motor-shaft-support]
 cmd = "uv run python scripts/dual_motor/generate_shaft_support_dual_motor.py --root out/dual_motor"
 requires = ["dual-motor"]
