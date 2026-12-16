@@ -1,0 +1,73 @@
+spec:
+  meta:
+    brand: Castle Creations
+    model: Mamba X 25.2V WP ESC with 1406 4600KV sensored motor (combo 010-0155-01), 2 pieces
+    type: Brushless combo (sensored), one combo per motor
+    description: Specification of the brushless powertrain of the dual motor setup on 3S (2 motors on one spur gear,
+      one 3S LiPo per combo).
+    decision_status: 'Owner, 2026-12-16: Castle combo with high KV, pinion 45T on the spur gear 68T. 4600KV is the
+      highest KV of the Castle 1406 that is rated for 3S (6900KV: 2S only; 5700KV: voltage rating not confirmed).'
+  properties:
+    electronic_speed_controller_esc:
+      type: Brushless ESC (sensored and sensorless), data logging
+      ampere_continuous: Not published by Castle
+      lipo_support: 2S - 6S (25.2 V); with the 1406 4600KV motor max. 3S
+      bec_voltage: '5.25 V - 8.0 V adjustable, 8 A peak (CAUTION: set to 6.0 V, the Savöx SC-1252MG+ servo is rated
+        for 4.8 V - 6.0 V; at the Y junction the red wire of one ESC is removed, so that the 2 BEC outputs do not work
+        in parallel)'
+      connector_system_battery: None from the factory (solder XT60, as the batteries of the dual motor setup)
+      connector_system_motor: 4.0mm bullet
+      dimensions: 54.4 x 35.2 x 30.0 mm (with the removable 30 mm fan), 101 g with wires (retailer data)
+      reference_model: Castle Creations Mamba X (010-0155-00)
+      packaging_note: Crosswise behind the motors, as the ESCs of the electronics layout. 35.2 mm along the car
+        (Hobbywing WP10BL120 G2 of the layout 39.8 mm), 54.4 mm across the car (Hobbywing 52.8 mm). Not yet checked in
+        the CAD model.
+      data_logging: Current, voltage, rpm and temperature per ESC (Castle Link). Use it to compare the load and the
+        temperature of the 2 motors and to read the motor rpm at top speed.
+      synchronisation: Both ESCs get the same throttle signal (Y cable on channel 2). Identical settings and throttle
+        calibration on both ESCs; the sensored motors start in step.
+      shopping_item:
+        add_to_list: true
+        quantity: 2
+        item_name: Castle Creations Mamba X Sensored 25.2V WP ESC + 1406 4600KV combo (010-0155-01)
+        category: Drivetrain & Electronics
+        reference_link: https://amainhobbies.com/castle-creations-mamba-x-1-10-brushless-combo-w-1406-sensored-motor-cse010-0155-01/p578315
+        estimated_price_eur: null
+        price_note: Approx. USD 300 per combo (new, eBay listing, 2026-12-16); EUR price not checked
+    brushless_motor:
+      size: 1406 (36 mm diameter, 49.5 mm length)
+      kv_rating: 4600KV
+      lipo_support: 2S - 3S
+      shaft_diameter: 3.17 mm (1/8 inch), 15 mm long (requires 48dp pinions with 1/8 inch bore)
+      pole_count: 4-Pole, sensored
+      weight: approx. 197 g with wires
+      motor_rpm: 51,060 RPM at 11.1 V, 57,960 RPM at 12.6 V (no load; Castle lists max. 100,000 RPM)
+      reference_model: Castle Creations 1406-4600KV sensored (060-0056-00)
+      thermal_tolerance: 'Estimate: 2 motors share the load, wheel load per motor approx. 13.4 % (100 / (2 x 3.73)).
+        At their top speed (approx. 165 km/h instead of 127 km/h) the drag is approx. 1.7 times higher; each 1406
+        carries approx. 10 % more current than the single 3660 of the speedrun car at its top speed, with 30 % less
+        mass. Not verified: check the
+        temperature (data logging) after each run, keep the motor below 80 degC.'
+      mounting_note: 'To be checked: screw pattern against the long holes of the dual motor mount; shaft length 15 mm
+        against the position of the pinion (the pinion must cover the face of the spur gear, y = 52.13 to 56.13 mm; motor
+        face on the mount at y = 65.48 mm).'
+      shopping_item:
+        add_to_list: false
+    motor_pinion:
+      type: Pinion gear, 1/8 inch bore
+      pitch_profile: 48dp
+      tooth_count: 45T
+      bore: 3.175 mm (1/8 inch, for the shaft of the Castle 1406)
+      material: Hard coated aluminium
+      material_note: No hardened steel 45T 48dp pinion with 1/8 inch bore was found (2026-12-16; the steel 45T
+        RRP2045 has a 5 mm bore). The steel spur gear 68T requires a hardened steel pinion (spec_spur_gear of the
+        speedrun repository); the aluminium pinion is a wear part on the steel spur gear. Check the teeth after each
+        session; secure the set screw with medium-strength threadlocker on the flat of the shaft.
+      reference_model: Robinson Racing RRP1345 (48P hard coated aluminium pinion, 45T, 1/8 inch bore)
+      shopping_item:
+        add_to_list: true
+        quantity: 2
+        item_name: Robinson Racing RRP1345 48P hard coated aluminium pinion 45T (1/8 inch bore)
+        category: Drivetrain & Mechanics
+        reference_link: https://www.towerhobbies.com/product/48p-hard-coated-aluminum-pinion-gear-45t/RRP1345.html
+        estimated_price_eur: null
