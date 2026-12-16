@@ -676,13 +676,13 @@ def draw_part(cfg, date):
 
 # ------------------------------------------------------------------ readme per directory
 FOLDERS = {
-    "cad/dual_motor/chassis_plate": ("Chassis plate for the dual motor setup: technical drawing", "../readme.md#design"),
-    "cad/dual_motor/motor_mount": ("Dual motor mount: technical drawing", "../readme.md#design"),
-    "cad/dual_motor/battery_tray": ("Battery trays for the dual motor setup: technical drawing", "../readme.md#battery-trays"),
+    "cad/dual_motor/chassis_plate": ("Chassis plate for the dual motor setup: technical drawing", "../docs/chassis_plate.md"),
+    "cad/dual_motor/motor_mount": ("Dual motor mount: technical drawing", "../docs/motor_mount.md"),
+    "cad/dual_motor/battery_tray": ("Battery trays for the dual motor setup: technical drawing", "../docs/battery_tray.md"),
     "cad/dual_motor/front_splitter": ("Front splitter for the dual motor setup: technical drawings",
-                                      "../readme.md#front-splitter"),
+                                      "../docs/front_splitter.md"),
     "cad/dual_motor/shaft_support": ("Centre shaft supports for the dual motor setup: technical drawing",
-                                     "../readme.md#centre-shaft-support"),
+                                     "../docs/shaft_support.md"),
 }
 SHEET_TEXT = {1: "views, main dimensions, labels of the holes",
               2: "sections and detail views, hole table and notes",
