@@ -107,10 +107,10 @@ The centre driveshaft needs bearings on its span: without them, its first bendin
 |:---|:---|:---|
 | Fixing | 2 countersunk screws M3x10 from below per support through the new holes of the chassis plate: H46 (-4.5, 111.5) and H47 (-4.5, 127.5) for support 1, H48 (-4.5, 154.5) and H49 (-4.5, 170.5) for support 2, 8.0 mm in front of and behind the bearing, into blind holes 2.5 x 8.5 mm (7.0 mm of thread with the plate of 3.0 mm). The blind holes lie below the trough of the bearing path: 1.39 mm of material between the end of the hole and the trough. | Owner (holes at the support), derived |
 | Bearing | 6700ZZ, 10 x 15 x 4 mm, at y = 119.5 mm (support 1) and y = 162.5 mm (support 2), on the shaft axis (z = 19.20 mm); in an O-ring 15 x 1 mm in the bore 15.2 mm of the upright | Speedrun support, derived (position) |
-| Upright | 6.0 mm long, 22.0 mm wide, round top (radius 11.0 mm), top 30.2 mm above z = 0; wall of the ring 3.40 mm outside the bore. The upright of support 1 stands 1.5 mm behind the motor ends | Speedrun support |
+| Upright | 6.0 mm long, 22.0 mm wide, round top (radius 11.0 mm), top 30.2 mm above z = 0; wall of the ring 3.40 mm outside the bore. Symmetric: both side faces run straight down to the chassis plate, so the ring stands on its full width (owner, 2026-12-16; the speedrun support has a step on the left side below the ring for the battery tray of the speedrun car). The upright of support 1 stands 1.5 mm behind the motor ends | Speedrun support, derived (symmetric) |
 | Bar | On the chassis plate below the shaft, x = -8.5 to 4.0 mm, 12.0 mm high (top face 2.2 mm below the shaft; below the shaft the trough, 4.6 mm from the shaft), 24.0 mm long (4.0 mm beyond the holes); a trough in its top face on both sides of the upright keeps the path of the bearing free and runs out through the ends of the bar | Speedrun support, derived (length) |
 | Split sleeve | 10 x 6 x 12 mm in 2 halves between the shaft and the bearing, with 2 O-rings 7 x 1.5 mm; 2 sleeves = 4 halves | Speedrun support |
-| Material | MJF 3D print in nylon PA12 (as the speedrun support; the support in the speedrun car is an FDM print in PETG), 4.3 g (4.30 cm³) each, 2 identical parts | Speedrun support |
+| Material | MJF 3D print in nylon PA12 (as the speedrun support; the support in the speedrun car is an FDM print in PETG), 4.5 g (4.48 cm³) each, 2 identical parts | Speedrun support |
 
 Results of `generate_shaft_support_dual_motor.py`:
 
@@ -215,7 +215,7 @@ One battery and one ESC per motor; both ESCs get the same throttle signal. The E
 | Signal cables | Signal cables of both ESCs joined in a Y junction on the top brace, Y cable to channel 2 (throttle); servo cable to channel 1 (steering) | Simple bodies |
 
 * Interference check: 0 mm³; the new parts do not overlap with the parts of the assembly and with each other (each wire touches only the parts at its ends).
-* Clearances: ESC to support 1 0.52 mm, ESC to support 2 1.31 mm, ESC to servo mount top plate 12.45 mm, ESC to motor shaft 5.02 mm, ESC to motor 8.02 mm, ESC to top brace 9.80 mm, ESC to battery tray 0.70 mm, battery to ESC 4.20 mm, battery tray to floating post of the servo mount 1.70 mm, XT60 to motor 4.63 mm, Y junction to top brace 0.20 mm.
+* Clearances: ESC to support 1 0.52 mm, ESC to support 2 1.31 mm, ESC to servo mount top plate 12.45 mm, ESC to motor 8.02 mm, ESC to top brace 9.80 mm, ESC to battery tray 0.70 mm, battery to ESC 4.20 mm, battery tray to floating post of the servo mount 1.70 mm, XT60 to motor 4.63 mm, Y junction to top brace 0.20 mm.
 * BEC: both ESCs have a BEC output. At the Y junction the red wire (BEC +) of one ESC is removed, so that the 2 BEC outputs do not work in parallel.
 * Not modelled: body (190 mm wide), switches of the ESCs, antenna.
 

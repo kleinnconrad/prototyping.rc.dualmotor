@@ -212,7 +212,7 @@ def motor_parts(p, lay, sx, centre):
         can = can.cut(cyl_y(r + 1, min(y0, y0 + dy * ch), max(y0, y0 + dy * ch), xm, z).cut(ring))
     m = INCH / p["spur_dp"]
     yp0 = sum(lay["spur"]) / 2 - PINION_FACE / 2
-    shaft = cyl_y(MOTOR_SHAFT / 2, yp0, m1, xm, z).fuse(cyl_y(MOTOR_SHAFT / 2, m1 + MOTOR_L, m1 + MOTOR_L + 3.0, xm, z))
+    shaft = cyl_y(MOTOR_SHAFT / 2, yp0, m1, xm, z)              # the shaft leaves the motor at the front face only
     toward_spur = np.pi if sx > 0 else 0.0                     # angle of the direction to the spur gear
     pinion = gear_solid(PINION_TEETH, m, PINION_FACE, toward_spur + np.pi / PINION_TEETH, MOTOR_SHAFT)
     pinion = pinion.fuse(cyl_y(PINION_HUB[0] / 2, PINION_FACE, PINION_FACE + PINION_HUB[1], 0, 0)

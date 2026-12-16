@@ -36,7 +36,7 @@ Dual motor variant of the 1:10 onroad speedrun chassis of the repository [protot
 | [Battery tray](cad/dual_motor/battery_tray) | 2 | Own part, derived from the speedrun battery tray | Designed | MJF 3D print (nylon PA12) | 2&nbsp;x&nbsp;15&nbsp;g |
 | [Front splitter plate](cad/dual_motor/front_splitter) | 1 | Own part, holes of the speedrun front splitter | Designed | Carbon plate 3.0 mm (2D milling, DXF) | 73&nbsp;g |
 | [Mounting plate of the front splitter](cad/dual_motor/front_splitter) | 1 | Own part, derived from the speedrun front splitter | Designed | Carbon plate 3.0 mm (2D milling, DXF) | 14&nbsp;g |
-| [Centre shaft support](cad/dual_motor/shaft_support) | 2 | Own part, derived from the speedrun centre shaft support | Designed | MJF 3D print (nylon PA12); bearing 6700ZZ, split sleeve | 2&nbsp;x&nbsp;4&nbsp;g |
+| [Centre shaft support](cad/dual_motor/shaft_support) | 2 | Own part, derived from the speedrun centre shaft support | Designed | MJF 3D print (nylon PA12); bearing 6700ZZ, split sleeve | 2&nbsp;x&nbsp;4.5&nbsp;g |
 | [Speedrun top brace](https://github.com/kleinnconrad/prototyping.rc.speedrun/tree/main/cad/speedrun_parts/chassis/top_brace_speedrun) | 1 | Speedrun repository (linked); fits the Carten stock bulkheads (owner) | Verified in the speedrun car | Carbon plate 2.0 mm | 14&nbsp;g |
 | All other parts | | Carten stock or hop-up parts | | Purchased | |
 

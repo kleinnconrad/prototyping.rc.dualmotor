@@ -285,7 +285,7 @@ def main():
     print(f"interference check of the {len(new)} new parts: largest {worst:.4f} mm3")
     by = {q[0]: q[2] for q in parts + [(n, k, s, None) for n, k, s, _ in new]}
     for a, b in (("ESC right", "running gear servo mount top plate"), ("ESC right", "speedrun top brace"),
-                 ("ESC right", "motor shaft right"), ("battery tray right", "running gear servo mount floating post"),
+                 ("battery tray right", "running gear servo mount floating post"),
                  ("battery tray right", "ESC right"), ("battery tray left", "ESC left"), ("battery right", "ESC right"), ("XT60 right", f"{G.MOTOR_NAME} right"), ("ESC right", "centre shaft support 1"), ("ESC right", "centre shaft support 2"),
                  ("ESC right", f"{G.MOTOR_NAME} right"), ("receiver", "speedrun top brace"),
                  ("Y junction", "speedrun top brace")):

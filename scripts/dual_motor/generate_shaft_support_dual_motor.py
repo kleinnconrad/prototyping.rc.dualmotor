@@ -12,6 +12,10 @@ cad/dual_motor/shaft_support/shaft_support_dual_motor_parameters.json (one entry
 * Each support: bar below the shaft, fixed with 2 countersunk screws M3x10 from below through 2 holes of the chassis
   plate 8.0 mm in front of and behind the bearing (H46 and H47, H48 and H49; the speedrun script places the bearing in
   the middle between the holes). The blind holes lie below the trough of the bearing path.
+* Upright symmetric (owner, 2026-12-16): both side faces run straight down to the chassis plate. The speedrun support
+  has a step on the left side below the ring (left face flush with the bar, parameter housing_x_low) for the battery
+  tray of the speedrun car; in the dual motor setup the space beside the uprights is free, so the ring stands on its
+  full width. support_solid below replaces the function of the speedrun script (otherwise the same steps).
 * Critical speed of the shaft with 2 bearings: beam model of the speedrun script, extended to several springs.
 
 Checks: no overlap of the supports, the bearings and the sleeves with the parts of the assembly and with the bodies of
@@ -64,6 +68,42 @@ def _layout(p):
 
 
 SS.layout = _layout
+
+
+def support_solid(p):
+    """Support (chassis plate coordinates): generate_shaft_support.support_solid with a symmetric upright (both side
+    faces straight down to the chassis plate, no step on the left side); bar, chamfers, bore, groove, trough and blind
+    holes as in the speedrun script."""
+    g = SS.layout(p)
+    hl, hr = p["housing"]
+    y0, y1 = g["yc"] - hl / 2, g["yc"] + hl / 2
+    s = SS.box(g["bx"][0], g["bx"][1], g["by"][0], g["by"][1], g["z0"], g["zb"])       # bar on the chassis plate
+    prof = (cq.Workplane("XZ").moveTo(-hr, g["z0"]).lineTo(hr, g["z0"]).lineTo(hr, g["za"])
+            .threePointArc((0.0, g["za"] + hr), (-hr, g["za"])).close())
+    up = prof.extrude(hl).val().translate(cq.Vector(0.0, y1, 0.0))            # the XZ plane extrudes toward -y
+    s = s.fuse(up).clean()
+    ch, ang = p["edge_chamfer"]                                               # chamfers before the bore is cut
+    keep = [SS.box(-200, 200, -200, 600, SS.PLATE_T - 0.05, SS.PLATE_T + 0.05)]   # bottom face (contact face): sharp
+    s, support_solid.edges = SS.ET.treat(s.clean(), ch, None, keep, ang)
+    _, od, _ = p["bearing"]
+    rb = od / 2 + p["bore_clearance"]
+    gd, gw = p["groove"]
+    s = s.cut(SS.cyl_y(rb, y0 - 1, y1 + 1, 0.0, g["za"]))                     # bore, groove of the O-ring, chamfers
+    s = s.cut(SS.cyl_y(gd / 2, g["yc"] - gw / 2, g["yc"] + gw / 2, 0.0, g["za"]))
+    c = p["bore_chamfer"]
+    for ye, sgn in ((y0, 1.0), (y1, -1.0)):
+        s = s.cut(cq.Solid.makeCone(rb + c + 0.01, rb - 0.01, c + 0.02, cq.Vector(0.0, ye - sgn * 0.01, g["za"]),
+                                    cq.Vector(0.0, sgn, 0.0)))
+    ic, il = p["insertion_clearance"]                                         # trough: path of the bearing
+    for ya, yb in ((y0 - il, y0), (y1, y1 + il)):
+        s = s.cut(SS.cyl_y(rb + ic, ya, yb, 0.0, g["za"]))
+    d, depth = p["screw_hole"]                                                # blind holes from below
+    for hx, hy in g["hs"]:
+        s = s.cut(SS.cyl_z(d / 2, g["z0"] - 1, g["z0"] + depth, hx, hy))
+    return s.clean()
+
+
+SS.support_solid = support_solid
 
 
 def setup(plate_geom=None):

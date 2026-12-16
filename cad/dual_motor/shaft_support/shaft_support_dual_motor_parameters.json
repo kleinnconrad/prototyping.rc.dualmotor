@@ -94,15 +94,7 @@
         11.0
       ],
       "source": "speedrun",
-      "note": "Upright: length along the shaft and half width (equal to the radius of the round top). Wall of 3.4 outside the bore and of 2.65 outside the groove (owner, 2026-12-06: check of the wall; a curved beam model gives approx. 1100 N/mm for a side load on this ring, approx. 400 N/mm for a wall of 2.4). 1.0 clearance to the battery (x = -12.0)."
-    },
-    "housing_x_low": {
-      "value": [
-        -8.5,
-        14.0
-      ],
-      "source": "derived",
-      "note": "Left face of the upright below the given height above the bottom face of the chassis plate (top face of the bar), flush with the bar, as on the speedrun support."
+      "note": "Upright: length along the shaft and half width (equal to the radius of the round top). Wall of 3.4 outside the bore and of 2.65 outside the groove (owner, 2026-12-06: check of the wall; a curved beam model gives approx. 1100 N/mm for a side load on this ring, approx. 400 N/mm for a wall of 2.4). 1.0 clearance to the battery (x = -12.0). Symmetric upright (owner, 2026-12-16): both side faces run straight down to the chassis plate; the step of the speedrun support on the left side below the ring (housing_x_low, for the battery tray of the speedrun car) is not used, the ring stands on its full width of 22.0."
     },
     "bar": {
       "value": [
