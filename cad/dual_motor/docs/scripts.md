@@ -12,7 +12,7 @@ The own scripts are in `scripts/dual_motor`; the scripts in `scripts/cad` are co
 
 | Script | Output |
 |:---|:---|
-| `generate_dual_motor.py` | Dual motor mount, chassis plate, assembly, drawing picture, checks of the assembly |
+| `generate_dual_motor.py` | Dual motor mount, chassis plate, assembly, drawing picture, checks of the assembly and of the wheel clearance of the chassis plate |
 | `generate_battery_trays_dual_motor.py` | Battery trays and their checks |
 | `generate_front_splitter_dual_motor.py` | Splitter plate and mounting plate and their checks |
 | `generate_shaft_support_dual_motor.py` | Centre shaft supports, sleeve half and their checks |
