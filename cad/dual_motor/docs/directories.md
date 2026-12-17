@@ -38,5 +38,6 @@ The cap of the motor mount is unchanged: drawing in [`cad/generic_parts/motor_mo
 Pictures that are not CAD models, in [`docs`](../../../docs) in the root directory of the repository:
 * `dual_motor_drawing.png`: dual motor mount from the motor side, chassis plate with the closed holes and the new holes, check results (shown in [dual motor mount and drive](motor_mount.md) and [chassis plate](chassis_plate.md)).
 * `dual_motor_electronics.png`: wiring diagram of the electronics layout (shown in [electronics layout](electronics.md)).
+* `dual_motor_y_harness.svg`: schematic of the Y harness, pin connections of the receiver, the servo Y cable and the 2 ESCs (shown in the [root readme](../../../readme.md#wiring-of-the-escs) and in [electronics layout](electronics.md#connection-and-setup-of-the-escs)).
 
 Renders (Cycles) of the car: [`renders`](../../../renders) in the root directory of the repository.

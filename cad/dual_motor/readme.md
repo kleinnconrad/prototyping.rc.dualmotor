@@ -44,7 +44,7 @@ The directory of each part contains its STEP and STL files (the plates also DXF 
 | Front splitter | [Front splitter](docs/front_splitter.md) |
 | Centre shaft supports, critical speed of the centre driveshaft | [Centre shaft support](docs/shaft_support.md) |
 | Study of a second bearing of the centre driveshaft | [Second bearing of the centre driveshaft](docs/second_shaft_bearing.md) |
-| ESCs, batteries, wiring | [Electronics layout](docs/electronics.md) |
+| ESCs, batteries, wiring, setup of the ESCs | [Electronics layout](docs/electronics.md) |
 | Part folders, technical drawings, pictures | [Directories and files](docs/directories.md) |
 | Scripts, options and run times | [Scripts](docs/scripts.md) |
 

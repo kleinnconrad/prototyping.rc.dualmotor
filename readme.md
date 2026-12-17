@@ -9,6 +9,7 @@ Dual motor variant of the 1:10 onroad speedrun chassis of the repository [protot
 ## Table of contents
 * [Design](#design)
 * [Assembly drawing](#assembly-drawing)
+* [Wiring of the ESCs](#wiring-of-the-escs)
 * [Parts](#parts)
 * [Generating the files](#generating-the-files)
 * [Copyright](#copyright)
@@ -30,6 +31,11 @@ Dual motor variant of the 1:10 onroad speedrun chassis of the repository [protot
 ![Speedrun chassis with dual motor setup, assembly drawing: side view, top view, view from End A, main dimensions](cad/dual_motor/assembly/dual_motor_assembly_technical_drawing_sheet_1.png)
 
 Main dimensions and the PDF file: [assembly drawing](cad/dual_motor/assembly/readme.md). Technical drawings of the parts: readme of each part folder (links in the table below).
+
+## Wiring of the ESCs
+![Y harness: receiver channel 1 to the steering servo, channel 2 through the servo Y cable to the 2 ESCs; red wire of ESC right removed; plug face of a servo plug and the plug of ESC right with the removed contact](docs/dual_motor_y_harness.svg)
+
+Both ESCs get the throttle signal of receiver channel 2 through a servo Y cable. Only ESC left supplies the BEC: the red wire (+) of ESC right is removed. Setup steps: [connection and setup of the ESCs](cad/dual_motor/docs/electronics.md#connection-and-setup-of-the-escs).
 
 ## Parts
 | Part | Qty | Source | Status | Order | Mass |
@@ -53,13 +59,14 @@ uv run python scripts/dual_motor/generate_battery_trays_dual_motor.py
 uv run python scripts/dual_motor/generate_front_splitter_dual_motor.py
 uv run python scripts/dual_motor/generate_shaft_support_dual_motor.py
 uv run python scripts/dual_motor/generate_dual_motor_electronics.py
+uv run python scripts/dual_motor/generate_y_harness_dual_motor.py
 uv run python scripts/cad/generate_technical_drawings.py
 uv run python scripts/dual_motor/generate_assembly_drawing_dual_motor.py
 uv run python scripts/dual_motor/study_second_shaft_bearing.py
 uv run --with bpy python scripts/dual_motor/render_dual_motor.py
 ```
 
-* With tkit (`.claude/tkit.toml`): the targets `dual-motor`, `dual-motor-battery-trays`, `dual-motor-front-splitter`, `dual-motor-shaft-support` and `dual-motor-electronics` build into `out/dual_motor`, `tkit publish` copies the changed files into `cad/dual_motor`; `dual-motor-drawings`, `dual-motor-assembly-drawing` and `renders` run only when named.
+* With tkit (`.claude/tkit.toml`): the targets `dual-motor`, `dual-motor-battery-trays`, `dual-motor-front-splitter`, `dual-motor-shaft-support` and `dual-motor-electronics` build into `out/dual_motor`, `tkit publish` copies the changed files into `cad/dual_motor`; `dual-motor-y-harness` builds the schematic of the Y harness into `out/docs` (published into `docs`); `dual-motor-drawings`, `dual-motor-assembly-drawing` and `renders` run only when named.
 * The base files (assembly of the speedrun chassis, parameters of the drive line and the bulkheads, geometry data of the speedrun chassis plate, scripts in `scripts/cad`) are copies from [prototyping.rc.speedrun](https://github.com/kleinnconrad/prototyping.rc.speedrun) (commit `d739045`; drive line parameters, running gear parameters and `generate_assembly_drawing.py`: `ffdd98d`); they are not updated automatically.
 * Dependabot (`.github/dependabot.yml`) checks the Python packages (`pyproject.toml`, `uv.lock`) once a week and opens one pull request with all available updates.
 
