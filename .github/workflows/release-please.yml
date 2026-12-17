@@ -1,0 +1,26 @@
+# release-please: reads the Conventional Commits on main (feat, fix, docs, ...) and opens or updates
+# one release pull request with the next version and the changelog. Merging that pull request updates
+# CHANGELOG.md and .release-please-manifest.json and creates the tag (vX.Y.Z) and the GitHub release.
+# Configuration: release-please-config.json. Requires the repository setting "Allow GitHub Actions to
+# create and approve pull requests" (Settings, Actions, General, Workflow permissions).
+name: release-please
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+
+jobs:
+  release-please:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: googleapis/release-please-action@v5
+        with:
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json

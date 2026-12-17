@@ -1,6 +1,7 @@
 [project]
 name = "prototyping-rc-dualmotor"
-# Placeholder required by uv: the repository has no package releases.
+# Placeholder required by uv: the repository is not a package. Releases (tags, CHANGELOG.md) are made
+# by release-please (release-please-config.json).
 version = "0.0.0"
 description = "Scripts of the dual motor variant of the 1:10 RC car Carten T410R (speedrun chassis): CAD model (CadQuery), checks and drawings"
 readme = "readme.md"

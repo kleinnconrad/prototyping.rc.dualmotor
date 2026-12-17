@@ -1,7 +1,7 @@
 # Dependabot version updates
 # Dependabot checks once a week the versions of the Python packages of the scripts (pyproject.toml,
-# uv.lock) and opens one pull request with all available updates. The repository has no GitHub
-# Actions workflows, so the ecosystem github-actions is not configured.
+# uv.lock) and of the GitHub Actions of the workflows (.github/workflows) and opens one pull request
+# per ecosystem with all available updates.
 version: 2
 updates:
   - package-ecosystem: "uv"
@@ -14,5 +14,17 @@ updates:
       include: "scope"
     groups:
       python-packages:
+        patterns:
+          - "*"
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    commit-message:
+      prefix: "chore"
+      include: "scope"
+    groups:
+      github-actions:
         patterns:
           - "*"
