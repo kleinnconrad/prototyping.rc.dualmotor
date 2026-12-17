@@ -19,13 +19,11 @@ Dual motor variant of the 1:10 onroad speedrun chassis of the repository [protot
 <img src="renders/6_battery_trays.png" alt="Battery tray on the right outer part of the chassis plate" width="49%">
 </p>
 
-* **Drive:** 2 Hobbywing QuicRun combos (motors 3652SL G2 4000KV, sensorless) with 2 pinions 45T on the spur gear 64T, both motors turn in the same direction; theoretical top speed approx. 152.5 km/h at 11.1 V. Details: [dual motor mount and drive](cad/dual_motor/docs/motor_mount.md), specs in [`specs`](specs).
+* **Drive:** 2 Hobbywing QuicRun combos (motors 3652SL G2 4000KV, sensorless) with 2 pinions 45T on the spur gear 64T. Details: [dual motor mount and drive](cad/dual_motor/docs/motor_mount.md), specs in [`specs`](specs).
 * **Dual motor mount:** the verified motor mount of the speedrun chassis with the tall part mirrored to the left side, aluminium 7075. Details: [dual motor mount and drive](cad/dual_motor/docs/motor_mount.md).
 * **Chassis plate:** carbon 3.0 mm, the speedrun chassis plate (wide) with a second motor window and a larger outline between the axles. Details: [chassis plate](cad/dual_motor/docs/chassis_plate.md).
-* **Batteries and electronics:** one 3S shorty pack on edge in a tray on each outer part of the chassis plate, the ESCs crosswise behind the motors. Details: [battery trays](cad/dual_motor/docs/battery_tray.md), [electronics layout](cad/dual_motor/docs/electronics.md).
 * **Centre shaft supports:** 2 supports with one ball bearing each on the centre driveshaft, behind the motors and between the ESCs and the servo mount. Details: [centre shaft support](cad/dual_motor/docs/shaft_support.md).
 * **Front splitter:** carbon 3.0 mm, flush with the chassis plate, in the shape of the splitter of the repository [prototyping.rc.leanbuild](https://github.com/kleinnconrad/prototyping.rc.leanbuild). Details: [front splitter](cad/dual_motor/docs/front_splitter.md).
-* **Checks:** the new parts do not overlap with the parts of the assembly; the chassis plate keeps 5 mm to the tyres in the plan view. Details: [assembly and checks](cad/dual_motor/docs/assembly.md).
 * Overview, documents of the parts and their open points: [dual motor setup](cad/dual_motor/readme.md). More views: [renders](renders).
 
 ## Assembly drawing
