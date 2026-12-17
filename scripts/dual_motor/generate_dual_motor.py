@@ -15,7 +15,7 @@
 * 2 motors Hobbywing QuicRun 3652SL G2 4000KV (simple bodies: can 36 x 52 mm, shaft 3.175 mm;
   specs/electronics/brushless_combo)
   with pinions 45T 48DP (simplified tooth profile as the spur gear) on the spur gear 64T Kimbrough KIM300 (plastic; the
-  spur gear 72T of the speedrun assembly is replaced; specs/mechanics/carten_t410r/drivetrain/spec_gearing.yaml): standard centre distance
+  spur gear 72T of the speedrun assembly is replaced; specs/mechanics/spec_gearing.yaml): standard centre distance
   plus a backlash of 0.15 mm, motor axes on the height of the pinion axis.
 
 Outputs (below cad/dual_motor, or the root folder given with --root; paths.py):
