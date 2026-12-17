@@ -82,5 +82,5 @@ Earlier layout (one support behind the motors at y = 125.90 mm, 0.28 of the span
 * The support with the O-ring is a soft spring (85 N/mm) in the range of the bending stiffness of the shaft itself (aluminium rod 6.0 mm: 44 N/mm at mid-span, 68 N/mm at 0.28 of the span). Only with a stiff support does the position decide: rigid, a single bearing at 0.28 becomes a node of the mode and the critical speed is 35 % lower than at mid-span.
 
 ## Open points of the centre shaft supports
-* 2 bearings give approx. 40,635 rpm at 85 N/mm, 1.30 times the shaft speed at 152.5 km/h (1.09 times at 50 N/mm); estimate, sensitive to the stiffness, not printed and not tested (see [critical speed of the centre driveshaft](#critical-speed-of-the-centre-driveshaft)).
+* 2 bearings give approx. 40,635 rpm at 85 N/mm, 1.30 times the shaft speed at 152.5 km/h and 1.15 times at 173.1 km/h (50 N/mm: 1.09 and 0.96 times); estimate, sensitive to the stiffness, not printed and not tested (see [critical speed of the centre driveshaft](#critical-speed-of-the-centre-driveshaft)).
 * Open: routing of the motor wires, check of the real pinions RRP1345 and the real motor screw pattern.

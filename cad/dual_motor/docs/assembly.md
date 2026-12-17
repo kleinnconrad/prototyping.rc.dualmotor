@@ -5,6 +5,7 @@ Part of the [CAD documentation](../readme.md).
 ## Table of contents
 * [Assembly file](#assembly-file)
 * [Checks of the assembly](#checks-of-the-assembly)
+* [Open points of the assembly](#open-points-of-the-assembly)
 
 ## Assembly file
 * **File:** `dual_motor_assembly.step` in [`assembly`](../assembly/readme.md): assembly of the speedrun chassis with the chassis plate, the dual motor mount instead of the motor mount, the spur gear 64T, the 2 motors, motor shafts and pinions, the front splitter and the 2 centre shaft supports of the dual motor setup (STEP AP214, one solid per part, 205 parts; the battery trays are not in the assembly file).
@@ -32,3 +33,6 @@ Results of `generate_dual_motor.py`:
 | Changed edges of the chassis plate to the parts that move with the wheels (plan view) | 5.14 mm (required 5.0 mm) |
 
 Checks of the other parts: [battery trays](battery_tray.md#checks-of-the-battery-trays), [front splitter](front_splitter.md#checks-of-the-front-splitter), [centre shaft support](shaft_support.md#checks-of-the-centre-shaft-support), [electronics layout](electronics.md#checks-of-the-electronics-layout).
+
+## Open points of the assembly
+* The checks use the assembly of the speedrun chassis, with its own bulkheads, wishbones and running gear instead of the Carten stock parts.
