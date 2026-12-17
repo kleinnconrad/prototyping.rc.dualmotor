@@ -115,6 +115,18 @@ timeout = 900
 [targets.dual-motor-electronics.publish]
 "out/docs/dual_motor_electronics.png" = "docs/"
 
+# Schematic of the Y harness (receiver channel 2, servo Y cable, 2 ESCs, one BEC) in the style of the wiring schematic of
+# embedded.rc.telemetry (not a CAD model: out/docs, published into docs in the root directory). Standard library only.
+[targets.dual-motor-y-harness]
+cmd = "uv run python scripts/dual_motor/generate_y_harness_dual_motor.py --docs out/docs"
+success = "wrote out/docs/dual_motor_y_harness.svg"
+summary = ["wrote"]
+inputs = ["scripts/dual_motor/generate_y_harness_dual_motor.py", "scripts/dual_motor/paths.py"]
+timeout = 120
+
+[targets.dual-motor-y-harness.publish]
+"out/docs/dual_motor_y_harness.svg" = "docs/"
+
 # Technical drawings of the parts (mount, plate, support, battery tray, front splitter) and the readme of each part
 # folder, from the published STEP files. They rewrite committed files in place, so they run only when asked: after
 # `tkit publish` of the changed parts, `tkit run dual-motor-drawings`.
