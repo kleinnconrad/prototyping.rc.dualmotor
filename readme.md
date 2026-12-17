@@ -9,6 +9,7 @@ Dual motor variant of the 1:10 onroad speedrun chassis of the repository [protot
 ## Table of contents
 * [Design](#design)
 * [Assembly drawing](#assembly-drawing)
+* [Wiring of the ESCs](#wiring-of-the-escs)
 * [Parts](#parts)
 * [Generating the files](#generating-the-files)
 * [Copyright](#copyright)
@@ -30,6 +31,11 @@ Dual motor variant of the 1:10 onroad speedrun chassis of the repository [protot
 ![Speedrun chassis with dual motor setup, assembly drawing: side view, top view, view from End A, main dimensions](cad/dual_motor/assembly/dual_motor_assembly_technical_drawing_sheet_1.png)
 
 Main dimensions and the PDF file: [assembly drawing](cad/dual_motor/assembly/readme.md). Technical drawings of the parts: readme of each part folder (links in the table below).
+
+## Wiring of the ESCs
+![Y harness: receiver channel 1 to the steering servo, channel 2 through the servo Y cable to the 2 ESCs; red wire of ESC right removed; plug face of a servo plug and the plug of ESC right with the removed contact](docs/dual_motor_y_harness.svg)
+
+Both ESCs get the throttle signal of receiver channel 2 through a servo Y cable. Only ESC left supplies the BEC: the red wire (+) of ESC right is removed. Setup steps: [connection and setup of the ESCs](cad/dual_motor/docs/electronics.md#connection-and-setup-of-the-escs).
 
 ## Parts
 | Part | Qty | Source | Status | Order | Mass |
