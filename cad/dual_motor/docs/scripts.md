@@ -16,6 +16,7 @@ The own scripts are in `scripts/dual_motor`; the scripts in `scripts/cad` are co
 | `generate_battery_trays_dual_motor.py` | Battery trays and their checks |
 | `generate_front_splitter_dual_motor.py` | Splitter plate and mounting plate and their checks |
 | `generate_shaft_support_dual_motor.py` | Centre shaft supports, sleeve half and their checks |
+| `generate_speed_pinion_dual_motor.py` | Speed pinion 52T (STEP, STL, DXF tooth profile) from the parameter file, the assembly in the root folder and the plate geometry; checks both motors with speed pinions against the assembly (tkit target `dual-motor-speed-pinion`) |
 | `generate_dual_motor_electronics.py` | Checks of the electronics layout, wiring diagram |
 | `generate_y_harness_dual_motor.py` | Schematic of the Y harness (SVG, style of the wiring schematic of the repository embedded.rc.telemetry) |
 | `scripts/cad/generate_technical_drawings.py` | Technical drawings of the parts and the readme of each part folder |
@@ -32,6 +33,7 @@ python scripts/dual_motor/generate_dual_motor.py
 python scripts/dual_motor/generate_battery_trays_dual_motor.py
 python scripts/dual_motor/generate_front_splitter_dual_motor.py
 python scripts/dual_motor/generate_shaft_support_dual_motor.py
+python scripts/dual_motor/generate_speed_pinion_dual_motor.py
 python scripts/dual_motor/generate_dual_motor_electronics.py
 python scripts/dual_motor/generate_y_harness_dual_motor.py
 python scripts/cad/generate_technical_drawings.py

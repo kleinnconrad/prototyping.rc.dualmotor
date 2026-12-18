@@ -1,14 +1,17 @@
 spec:
   meta:
     brand: Kimbrough (spur gear), Robinson Racing (pinions)
-    model: Spur gear 64T 48dp Kimbrough Precision Gear (KIM300) with 2 motor pinions 45T 48dp (RRP1345), 2 Hobbywing
-      QuicRun combos
+    model: Spur gear 64T 48dp Kimbrough Precision Gear (KIM300) with 2 motor pinions 47T 48dp (RRP1347), 2 Hobbywing
+      QuicRun combos; optional speed pinions 52T 48dp (own part)
     type: Gearing of the dual motor setup
-    part_number: KIM300 (spur gear), RRP1345 (pinions)
-    decision_status: 'Owner, 2026-12-16: spur gear 64T Kimbrough KIM300 instead of the steel spur gear 68T (Carten
-      NBA360), pinions 45T Robinson Racing RRP1345 unchanged. No 48dp pinion above 47T with a 1/8 inch bore was found
-      (largest Robinson Racing RRP1347, 47T); the critical speed of the centre driveshaft also limits the ratio (a pinion
-      52T on 64T gives 176 km/h at 11.1 V and reaches the critical speed at 12.6 V).'
+    part_number: KIM300 (spur gear), RRP1347 (pinions), speed pinion own part (cad/dual_motor/speed_pinion)
+    decision_status: 'Owner, 2026-12-18: pinions 47T Robinson Racing RRP1347 (the largest 48dp pinion with a 1/8 inch
+      bore that was found) on the spur gear 64T Kimbrough KIM300, instead of the pinions 45T RRP1345. Optional speed
+      pinion 52T 48dp as own part (no 48dp pinion above 48T with a 1/8 inch bore is available), fixed with an M3 grub
+      screw: required for the car to go past 200 km/h.'
+    speed_source: 'Theoretical top speeds without load from the RC top speed calculator of SoDialed
+      (https://www.sodialed.com/utilities/rc-top-speed-calculator; owner, 2026-12-18). Inputs: pinion, spur gear 64T,
+      internal ratio 2.47, motor 4000KV, battery voltage, tyre diameter 65 mm. Under load the real top speed is lower.'
   properties:
     gearing_setup:
       spur_gear:
@@ -20,7 +23,7 @@ spec:
           mount of the T410R (the Carten NBA360 has the standard 1:10 touring car 4-hole mount).'
         material_note: 'The speedrun car changed to a steel spur gear after damage of plastic gears (spec_spur_gear of
           the speedrun repository). With 2 motors the torque on the spur gear doubles: check the teeth after each
-          session; keep a spare spur gear. Fallback: steel spur gear 68T Carten NBA360 (143.5 km/h at 11.1 V).'
+          session; keep a spare spur gear. Fallback: steel spur gear 68T Carten NBA360.'
         shopping_item:
           add_to_list: true
           quantity: 2
@@ -29,37 +32,52 @@ spec:
           reference_link: https://cs-shop.de/Kimbrough-Precision-Gear-64T-48DP-300
           estimated_price_eur: null
       motor_pinion:
-        teeth: 45
+        teeth: 47
         quantity: 2
-        reference_model: Robinson Racing RRP1345 (48P hard coated aluminium pinion, 45T, 1/8 inch bore)
+        reference_model: Robinson Racing RRP1347 (48P hard coated aluminium pinion, 47T, 1/8 inch bore)
         material: hard coated aluminium (see spec_brushless_combo)
+      speed_pinion:
+        teeth: 52
+        quantity: 2 (optional, one per motor)
+        reference_model: Own part, drawing RC-SR-SP-DM (cad/dual_motor/speed_pinion); generator
+          scripts/dual_motor/generate_speed_pinion_dual_motor.py
+        design: 48dp, 20 deg, teeth 4.5 wide, hub 10 x 4.6 toward the motor with a radial thread M3 for a grub screw ISO
+          4029 M3x3 (cup point) on the flat of the motor shaft 3.175; aluminium 7075-T6, hard anodised; approx. 8 g
+        manufacturing: CNC turned blank, teeth hobbed (48 DP, 20 deg) or cut by wire EDM (tooth profile in
+          speed_pinion_dual_motor.dxf)
+        condition: 'With the speed pinions the centre driveshaft reaches its critical speed with fully charged packs and
+          the centre shaft supports as built (0.99 x at 12.6 V, 85 N/mm). Use only with supports of approx. 145 N/mm each
+          or stiffer (estimate, not verified).'
       calculated_values:
         internal_ratio: 2.47
-        total_ratio: 3.51
-        motor_axis: 28.99 mm from the pinion axis (109 teeth, centre distance 28.84 mm plus 0.15 mm backlash; 1.06 mm
-          nearer to the shaft than with 68T); within the sliding range of the dual motor mount (24.60 to 33.85 mm);
-          clearance of 0.57 mm between the motors and centre shaft support 1 (CAD check; support 1 moved 0.5 mm toward
-          End A)
-        theoretical_top_speed: approx. 152.5 km/h at 11.1 V (Hobbywing QuicRun 3652SL G2 4000KV, 44,400 RPM), approx.
-          173.1 km/h at 12.6 V (fully charged) without load; tyres 64 mm. Under load the real top speed is lower (rule
-          of thumb 10 to 20 %).
-        axle_speed: 12,639 RPM at 152.5 km/h, 14,347 RPM at 173.1 km/h
-        centre_driveshaft_speed: 31,200 RPM at 152.5 km/h, 35,420 RPM at 173.1 km/h
+        total_ratio: 3.36 (pinions 47T), 3.04 (speed pinions 52T)
+        gear_ratio: 1.36 (64 / 47), 1.23 (64 / 52)
+        motor_axis: 29.52 mm from the pinion axis with the pinions 47T (111 teeth, centre distance 29.37 mm plus 0.15 mm
+          backlash), 30.84 mm with the speed pinions 52T; within the sliding range of the dual motor mount (24.60 to
+          33.85 mm). Clearance between the motors and centre shaft support 1 (CAD check) 0.94 mm (47T), 2.01 mm (52T)
+        theoretical_top_speed: 'Pinions 47T: approx. 171.6 km/h at 11.1 V, approx. 194.8 km/h at 12.6 V (fully charged).
+          Speed pinions 52T: approx. 189.8 km/h at 11.1 V, approx. 215.5 km/h at 12.6 V. Calculator of SoDialed (see
+          speed_source), tyres 65 mm, without load.'
+        centre_driveshaft_speed: 'The shaft turns with the spur gear (KV x voltage x pinion / spur, no load). Pinions 47T:
+          32,606 RPM at 11.1 V, 37,012 RPM at 12.6 V. Speed pinions 52T: 36,075 RPM at 11.1 V, 40,950 RPM at 12.6 V.'
+        axle_speed: 'Pinions 47T: 13,201 RPM at 11.1 V, 14,985 RPM at 12.6 V. Speed pinions 52T: 14,605 RPM and 16,579
+          RPM.'
       drive_line_limits:
-        centre_driveshaft: 'Built with 2 bearings (y = 120.0 and 167.0 mm): critical speed approx. 40,600 RPM at 85 N/mm,
-          1.30 x the shaft speed at 152.5 km/h and 1.15 x at 173.1 km/h. Estimate, not tested; sensitive to the stiffness
-          (50 N/mm: 1.09 x and 0.96 x, the shaft reaches the critical speed with fully charged packs).'
-        differentials: Rated > 100 km/h (approx. 8,300 RPM axle speed); not evaluated for 12,639 RPM
+        centre_driveshaft: 'Built with 2 bearings (y = 120.0 and 167.0 mm): critical speed approx. 40,600 RPM at 85 N/mm.
+          Pinions 47T: 1.25 x the shaft speed at 11.1 V and 1.10 x at 12.6 V (50 N/mm: 1.04 x and 0.92 x). Speed pinions
+          52T: 1.13 x and 0.99 x (50 N/mm: 0.94 x and 0.83 x). Estimate, not tested; sensitive to the stiffness.'
+        differentials: Rated > 100 km/h (approx. 8,300 RPM axle speed); not evaluated for 13,201 to 16,579 RPM
           (spec_differentials of the speedrun repository).
-        tyres: Foam rubber tyres 64 mm; not evaluated above 10,800 RPM (spec_tires of the speedrun repository).
+        tyres: Foam rubber tyres 65 mm (input of the calculator; the speedrun spec_tires gives 64 mm); not evaluated above
+          10,800 RPM (spec_tires of the speedrun repository).
         motor_rpm: 50,400 RPM at 12.6 V, just above the warning limit of 50,000 RPM of the speedrun gearing calculator
           (no maximum rpm published for the 3652SL G2).
       alternative_castle_combo:
-        reference: Castle Creations 1406 4600KV with Mamba X (spec_brushless_combo_alternative_castle.yaml) with the same
-          pinions 45T; with this combo use the steel spur gear 68T Carten NBA360 (ratio 3.73)
-        theoretical_top_speed: approx. 165 km/h at 11.1 V (51,060 RPM), approx. 187 km/h at 12.6 V without load (spur
-          gear 68T)
-        centre_driveshaft_speed: 33,760 RPM at 165 km/h, 38,260 RPM at 187 km/h; critical speed (bearings at y = 120.0
-          and 167.0 mm, 85 N/mm) 1.20 x and 1.06 x the shaft speed. With the spur gear 64T approx. 175 km/h at 11.1 V
-          and 199 km/h at 12.6 V, 1.13 x and 1.00 x the shaft speed (not permitted).
+        reference: Castle Creations 1406 4600KV with Mamba X (spec_brushless_combo_alternative_castle.yaml) with the
+          pinions 45T RRP1345 and the steel spur gear 68T Carten NBA360 (ratio 3.73)
+        theoretical_top_speed: approx. 165 km/h at 11.1 V (51,060 RPM), approx. 187 km/h at 12.6 V without load (formula
+          with the tyre diameter 64 mm, not the calculator)
+        centre_driveshaft_speed: 33,790 RPM at 11.1 V, 38,350 RPM at 12.6 V; critical speed (bearings at y = 120.0 and
+          167.0 mm, 85 N/mm) 1.20 x and 1.06 x the shaft speed. With the spur gear 64T the shaft would reach its
+          critical speed (not permitted).
         motor_rpm: 57,960 RPM at 12.6 V (Castle lists max. 100,000 RPM for the 1406)

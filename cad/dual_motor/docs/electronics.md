@@ -29,7 +29,8 @@ One battery and one ESC per motor; both ESCs get the same throttle signal. The E
 
 ## Checks of the electronics layout
 * Interference check: 0 mm³; the new parts do not overlap with the parts of the assembly and with each other (each wire touches only the parts at its ends).
-* Clearances: ESC to support 1 0.50 / 0.52 mm, ESC to support 2 0.50 / 0.72 mm, ESC to servo mount top plate 7.35 mm, ESC to motor 6.02 mm, ESC to top brace 3.25 mm, ESC to battery tray 2.30 mm, battery to ESC 5.80 mm, battery tray to floating post of the servo mount 1.70 mm, XT60 to motor 5.68 mm, Y junction to top brace 0.20 mm.
+* Clearances: ESC to support 1 0.50 / 0.52 mm, ESC to support 2 0.50 / 0.72 mm, ESC to servo mount top plate 7.35 mm, ESC to motor 6.02 mm, ESC to top brace 3.25 mm, ESC to battery tray 2.30 mm, battery to ESC 5.80 mm, battery tray to floating post of the servo mount 1.70 mm, XT60 to motor 5.15 mm, Y junction to top brace 0.20 mm.
+* Current per ESC (estimate, 120 A ESC): at the top speed at 11.1 V approx. 41 to 55 A with the pinions 47T and 56 to 74 A with the speed pinions 52T; wheel load per motor 14.9 %. Battery Ruddog RP-0409: 14 to 18C (pinions 47T), 19 to 25C (speed pinions 52T).
 
 ## Connection and setup of the ESCs
 Both ESCs get the throttle signal of channel 2 of the receiver through a servo Y cable. The schematic shows the connection of each pin: ESC left supplies the BEC (6.0 V) to the receiver and the servo, the red wire (+) of ESC right is removed. Either ESC can supply the BEC, but only one.

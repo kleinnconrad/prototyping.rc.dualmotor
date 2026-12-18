@@ -14,6 +14,7 @@ MOUNT = "motor_mount/dual_motor_mount"                            # + .step, .st
 TRAY = "battery_tray/battery_tray_dual_motor"                     # + _left / _right .step, .stl
 SPLITTER = "front_splitter/front_splitter_dual_motor"             # + _plate / _mounting_plate .step, .stl, .dxf
 SUPPORT = "shaft_support/shaft_support_dual_motor"               # + _1, _2 (supports), _sleeve_half: .step, .stl
+SPEED_PINION = "speed_pinion/speed_pinion_dual_motor"           # + .step, .stl, .dxf (tooth profile)
 ASSEMBLY = "assembly/dual_motor_assembly.step"
 DOCS = "docs"                                                     # pictures that are not CAD models
 DRAWING = "dual_motor_drawing.png"                                # mount and plate with the check results, in DOCS
@@ -22,6 +23,7 @@ Y_HARNESS = "dual_motor_y_harness.svg"                            # schematic of
 TRAY_PARAMS = os.path.join(ROOT, "battery_tray", "battery_tray_dual_motor_parameters.json")
 SPLITTER_PARAMS = os.path.join(ROOT, "front_splitter", "front_splitter_dual_motor_parameters.json")
 SUPPORT_PARAMS = os.path.join(ROOT, "shaft_support", "shaft_support_dual_motor_parameters.json")
+SPEED_PINION_PARAMS = os.path.join(ROOT, "speed_pinion", "speed_pinion_dual_motor_parameters.json")
 
 
 def path(root, rel):

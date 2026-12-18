@@ -14,7 +14,7 @@
   (generate_shaft_support_dual_motor.py).
 * 2 motors Hobbywing QuicRun 3652SL G2 4000KV (simple bodies: can 36 x 52 mm, shaft 3.175 mm;
   specs/electronics/brushless_combo)
-  with pinions 45T 48DP (simplified tooth profile as the spur gear) on the spur gear 64T Kimbrough KIM300 (plastic; the
+  with pinions 47T 48DP (Robinson Racing RRP1347; simplified tooth profile as the spur gear) on the spur gear 64T Kimbrough KIM300 (plastic; the
   spur gear 72T of the speedrun assembly is replaced; specs/mechanics/spec_gearing.yaml): standard centre distance
   plus a backlash of 0.15 mm, motor axes on the height of the pinion axis.
 
@@ -66,7 +66,7 @@ ASSEMBLY = "cad/assembly/speedrun_chassis_T410R.step"
 BUILD_BATTERY = ("battery", "speedrun_battery_tray", "velcro")
 PLATE_GEOM = "cad/speedrun_parts/chassis/chassis_plate_speedrun_wide_motor10/chassis_plate_speedrun_wide_motor10_geometry.json"
 SPUR_TEETH = 64                         # spur gear 64T Kimbrough KIM300 (owner, 2026-12-16; spec_gearing.yaml)
-PINION_TEETH = 45                       # 45T (RRP1345) on 64T, ratio 1.42 (owner, 2026-12-16; spec_gearing.yaml)
+PINION_TEETH = 47                       # 47T (RRP1347) on 64T, ratio 1.36 (owner, 2026-12-18; spec_gearing.yaml)
 PINION_FACE = 6.0                       # face width of the pinion (assumed)
 PINION_HUB = (14.0, 1.8)                # hub of the pinion with the set screw: diameter, length (assumed)
 BACKLASH = 0.15                         # centre distance above the standard value (the simplified teeth are clear)
@@ -89,7 +89,8 @@ BATTERY_HOLES = [{"id": f"H{38 + 4 * k + j}", "x": sx * xh, "y": yh}
 # holes of the 2 centre shaft supports (shaft_support_dual_motor_parameters.json, supports): on the line of the closed
 # holes H13 and H16 (x = -4.5), 8.0 mm in front of and behind each bearing, so that the bearing lies in the middle
 # between its holes, as on the speedrun support. Support 1 behind the motors (bearing y = 120.0: with the spur gear
-# 64T the motor axes lie 1.06 mm nearer to the shaft, the upright stands beside the chamfer of the motor ends),
+# 64T the motor axes lie up to 1.06 mm nearer to the shaft (pinions 45T: x = 28.99, 47T: 29.52, speed pinions 52T:
+# 30.84), the upright stands beside the chamfer of the motor ends),
 # support 2 between the ESCs and the servo mount (bearing y = 167.0, 4.5 mm beyond mid-span: the ESCs of the QuicRun
 # combos take 39.8 mm along the car; owner, 2026-12-16).
 SUPPORT_HOLES = [{"id": "H46", "x": -4.5, "y": 112.0}, {"id": "H47", "x": -4.5, "y": 128.0},

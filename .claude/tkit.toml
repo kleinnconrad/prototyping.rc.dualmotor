@@ -86,7 +86,7 @@ timeout = 900
 # 2 centre shaft supports, behind the motors and at mid-span (geometry from scripts/cad/generate_shaft_support.py with
 # the parameters in cad/dual_motor/shaft_support). generate_dual_motor.py builds the same parts into the assembly.
 # Fails on an overlap with the assembly or the ESCs, a clearance below 0.25 mm, a thin ring, a short thread, thin
-# material above a blind hole or a critical speed below 1.2 x the shaft speed at 152.5 km/h.
+# material above a blind hole or a critical speed below 1.2 x the shaft speed at 11.1 V.
 [targets.dual-motor-shaft-support]
 cmd = "uv run python scripts/dual_motor/generate_shaft_support_dual_motor.py --root out/dual_motor"
 requires = ["dual-motor"]
@@ -100,6 +100,20 @@ timeout = 900
 "out/dual_motor/shaft_support/shaft_support_dual_motor_1.*" = "cad/dual_motor/shaft_support/"
 "out/dual_motor/shaft_support/shaft_support_dual_motor_2.*" = "cad/dual_motor/shaft_support/"
 "out/dual_motor/shaft_support/shaft_support_dual_motor_sleeve_half.*" = "cad/dual_motor/shaft_support/"
+
+# Speed pinion 52T 48DP (optional own part, M3 grub screw): part files and the check of both motors with speed pinions
+# (motor axes 30.84) against the assembly and the electronics layout in out/dual_motor.
+[targets.dual-motor-speed-pinion]
+cmd = "uv run python scripts/dual_motor/generate_speed_pinion_dual_motor.py --root out/dual_motor"
+requires = ["dual-motor", "dual-motor-shaft-support", "dual-motor-electronics"]
+success = "checks: passed"
+summary = ["speed pinion:", "gear data", "mesh with", "grub screw", "interference", "clearance", "centre driveshaft", "checks:"]
+inputs = ["cad/dual_motor/speed_pinion/speed_pinion_dual_motor_parameters.json",
+          "scripts/dual_motor/generate_speed_pinion_dual_motor.py"]
+timeout = 900
+
+[targets.dual-motor-speed-pinion.publish]
+"out/dual_motor/speed_pinion/speed_pinion_dual_motor.*" = "cad/dual_motor/speed_pinion/"
 
 # Electronics layout (simple bodies) on the assembly in out/dual_motor, with the batteries in the trays; wiring diagram
 # (not a CAD model: out/docs, published into docs in the root directory).
@@ -127,7 +141,7 @@ timeout = 120
 [targets.dual-motor-y-harness.publish]
 "out/docs/dual_motor_y_harness.svg" = "docs/"
 
-# Technical drawings of the parts (mount, plate, support, battery tray, front splitter) and the readme of each part
+# Technical drawings of the parts (mount, plate, support, battery tray, front splitter, speed pinion) and the readme of each part
 # folder, from the published STEP files. They rewrite committed files in place, so they run only when asked: after
 # `tkit publish` of the changed parts, `tkit run dual-motor-drawings`.
 [targets.dual-motor-drawings]
@@ -142,7 +156,9 @@ inputs = ["cad/dual_motor/motor_mount/dual_motor_mount.step", "cad/dual_motor/ch
           "cad/dual_motor/shaft_support/shaft_support_dual_motor_parameters.json",
           "cad/dual_motor/battery_tray/battery_tray_dual_motor_left.step",
           "cad/dual_motor/front_splitter/front_splitter_dual_motor_plate.step",
-          "cad/dual_motor/front_splitter/front_splitter_dual_motor_mounting_plate.step"]
+          "cad/dual_motor/front_splitter/front_splitter_dual_motor_mounting_plate.step",
+          "cad/dual_motor/speed_pinion/speed_pinion_dual_motor.step",
+          "cad/dual_motor/speed_pinion/speed_pinion_dual_motor_parameters.json"]
 timeout = 600
 
 # Assembly drawing of the whole car (assembly STEP and the 2 battery trays; speedrun script

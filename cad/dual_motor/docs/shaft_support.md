@@ -16,7 +16,7 @@ Part of the [CAD documentation](../readme.md).
 ## Purpose of the centre shaft supports
 ![Dual motor mount, motors and centre shaft supports, view from the middle of the car](../../../renders/5_dual_motor.png)
 
-The centre driveshaft needs bearings on its span: without them, its first bending critical speed (25,300 rpm) lies in the range of the shaft speed at 130 km/h (26,600 rpm); the [speedrun centre shaft support](https://github.com/kleinnconrad/prototyping.rc.speedrun/blob/main/cad/docs/shaft_support.md) solved this at mid-span (verified in the car). With the QuicRun combos and 45T on 64T the shaft turns at 31,200 rpm at 152.5 km/h (theoretical top speed at 11.1 V) and at 35,420 rpm at 173.1 km/h (12.6 V, no load), above or near the critical speed of a single bearing behind the motors (see [earlier layout with one support](#earlier-layout-with-one-support)). The setup therefore has 2 identical supports (layout B, owner, 2026-12-16; study in [second bearing of the centre driveshaft](second_shaft_bearing.md)), 47 mm apart.
+The centre driveshaft needs bearings on its span: without them, its first bending critical speed (25,300 rpm) lies in the range of the shaft speed at 130 km/h (26,600 rpm); the [speedrun centre shaft support](https://github.com/kleinnconrad/prototyping.rc.speedrun/blob/main/cad/docs/shaft_support.md) solved this at mid-span (verified in the car). With the QuicRun combos and 47T on 64T the shaft turns at 32,606 rpm at 11.1 V and at 37,012 rpm at 12.6 V (no load; with the optional speed pinions 52T: 36,075 and 40,950 rpm), above or near the critical speed of a single bearing behind the motors (see [earlier layout with one support](#earlier-layout-with-one-support)). The setup therefore has 2 identical supports (layout B, owner, 2026-12-16; study in [second bearing of the centre driveshaft](second_shaft_bearing.md)), 47 mm apart.
 
 ## Design of the centre shaft supports
 * Support 1 directly behind the motors (between the motors and the ESCs), bearing at y = 120.0 mm (0.25 of the span from the rear pin), holes H46 and H47, part y = 108.0 to 132.0 mm.
@@ -38,7 +38,7 @@ Results of `generate_shaft_support_dual_motor.py`:
 | Check | Result |
 |:---|:---|
 | Interference of the supports, the bearings and the sleeves with the 199 parts of the assembly and the 34 bodies of the electronics layout | 0 mm³ |
-| Support 1 to motors | 0.57 mm |
+| Support 1 to motors | 0.94 mm |
 | Support 1 to ESCs | 0.50 / 0.52 mm |
 | Support 2 to ESCs | 0.50 / 0.72 mm |
 | Support 2 to the fixed post of the servo mount | 0.65 mm |
@@ -48,22 +48,22 @@ Results of `generate_shaft_support_dual_motor.py`:
 | Support 2 to cup joint End A | 61.74 mm |
 | Material between the blind holes (H46 to H49) and the trough | 1.39 mm |
 | Ring wall, thread | 3.40 mm, 7.0 mm |
-| Critical speed at 85 N/mm at least 1.2 times the shaft speed at 152.5 km/h | Passed (1.30 times) |
+| Critical speed at 85 N/mm at least 1.2 times the shaft speed at 11.1 V (pinions 47T) | Passed (1.25 times) |
 
 ## Critical speed of the centre driveshaft
-Critical speed of the centre driveshaft with 2 bearings (beam model of the speedrun script extended to 2 springs, 336 elements with the bearings on nodes: shaft 6.0 mm on 2 joints 168.0 mm apart; estimate). Shaft speed at 152.5 km/h (11.1 V, QuicRun 4000KV, 45T on 64T): 31,200 rpm (the check uses 31,204 rpm); at 173.1 km/h (12.6 V, no load) 35,420 rpm. Bearings at y = 120.0 and 167.0 mm.
+Critical speed of the centre driveshaft with 2 bearings (beam model of the speedrun script extended to 2 springs, 336 elements with the bearings on nodes: shaft 6.0 mm on 2 joints 168.0 mm apart; estimate). Shaft speed from the motor data (KV x voltage x pinion / spur; the shaft turns with the spur gear), QuicRun 4000KV, 47T on 64T: 32,606 rpm at 11.1 V, 37,012 rpm at 12.6 V (no load); with the speed pinions 52T: 36,075 rpm at 11.1 V, 40,950 rpm at 12.6 V. Bearings at y = 120.0 and 167.0 mm.
 
-| Stiffness of each support | Critical speed | Ratio to the shaft speed at 152.5 km/h |
+| Stiffness of each support | Critical speed | Ratio to the shaft speed at 11.1 V (pinions 47T) |
 |:---|---:|---:|
-| 50 N/mm | 34,003 rpm (approx. 166 km/h) | 1.09 |
-| 85 N/mm (support in series with the O-ring, estimate of the speedrun repository) | 40,635 rpm (approx. 199 km/h) | 1.30 |
-| 100 N/mm | 43,141 rpm (approx. 211 km/h) | 1.38 |
-| 300 N/mm | 67,207 rpm (approx. 328 km/h) | 2.15 |
-| 1000 N/mm | 104,537 rpm (approx. 511 km/h) | 3.35 |
+| 50 N/mm | 34,003 rpm | 1.04 |
+| 85 N/mm (support in series with the O-ring, estimate of the speedrun repository) | 40,635 rpm | 1.25 |
+| 100 N/mm | 43,141 rpm | 1.32 |
+| 300 N/mm | 67,207 rpm | 2.06 |
+| 1000 N/mm | 104,537 rpm | 3.21 |
 
-* At 85 N/mm the ratio to the shaft speed at 173.1 km/h is 1.15; at 50 N/mm the ratios are 1.09 (152.5 km/h) and 0.96 (173.1 km/h). With support 1 alone the critical speed is 32,150 rpm (85 N/mm) and 29,138 rpm (50 N/mm).
-* The support check fails if the critical speed at 85 N/mm is below 1.2 times the shaft speed at 152.5 km/h.
-* The result is sensitive to the estimated stiffness of the bearing seat (O-ring in series): at 50 N/mm the shaft reaches the critical speed with fully charged packs (0.96 times at 173.1 km/h). A stiffer seat is the main lever; a thinner or harder O-ring raises the stiffness but lowers the damping. Not tested; test in the car as for the speedrun support.
+* Pinions 47T at 12.6 V: 1.10 times at 85 N/mm, 0.92 times at 50 N/mm. Speed pinions 52T at 85 N/mm: 1.13 times at 11.1 V and 0.99 times at 12.6 V; at 50 N/mm 0.94 and 0.83 times. The speed pinions need supports of approx. 145 N/mm each or stiffer (estimate, not verified; see [speed pinion](motor_mount.md#speed-pinion)). With support 1 alone the critical speed is 32,150 rpm (85 N/mm) and 29,138 rpm (50 N/mm).
+* The support check fails if the critical speed at 85 N/mm is below 1.2 times the shaft speed at 11.1 V with the pinions 47T.
+* The result is sensitive to the estimated stiffness of the bearing seat (O-ring in series): at 50 N/mm the shaft reaches the critical speed with fully charged packs (0.92 times at 12.6 V). A stiffer seat is the main lever; a thinner or harder O-ring raises the stiffness but lowers the damping. Not tested; test in the car as for the speedrun support.
 * The supports no longer limit the motor axis.
 
 ## Earlier layout with one support
@@ -82,5 +82,5 @@ Earlier layout (one support behind the motors at y = 125.90 mm, 0.28 of the span
 * The support with the O-ring is a soft spring (85 N/mm) in the range of the bending stiffness of the shaft itself (aluminium rod 6.0 mm: 44 N/mm at mid-span, 68 N/mm at 0.28 of the span). Only with a stiff support does the position decide: rigid, a single bearing at 0.28 becomes a node of the mode and the critical speed is 35 % lower than at mid-span.
 
 ## Open points of the centre shaft supports
-* 2 bearings give approx. 40,635 rpm at 85 N/mm, 1.30 times the shaft speed at 152.5 km/h and 1.15 times at 173.1 km/h (50 N/mm: 1.09 and 0.96 times); estimate, sensitive to the stiffness, not printed and not tested (see [critical speed of the centre driveshaft](#critical-speed-of-the-centre-driveshaft)).
-* Open: routing of the motor wires, check of the real pinions RRP1345 and the real motor screw pattern.
+* 2 bearings give approx. 40,635 rpm at 85 N/mm, 1.25 times the shaft speed at 11.1 V and 1.10 times at 12.6 V (50 N/mm: 1.04 and 0.92 times); estimate, sensitive to the stiffness, not printed and not tested (see [critical speed of the centre driveshaft](#critical-speed-of-the-centre-driveshaft)).
+* Open: routing of the motor wires, check of the real pinions RRP1347 and the real motor screw pattern.

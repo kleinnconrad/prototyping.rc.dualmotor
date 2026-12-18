@@ -27,6 +27,7 @@ Requires the packages cadquery and matplotlib.
 import argparse
 import datetime
 import json
+import math
 import os
 import sys
 import textwrap
@@ -288,7 +289,60 @@ def parts():
                     "(the posts stand on this plate).",
                     "Screws: countersunk screws M3x10 from below, hex nuts M3 on this plate; the screws of the body posts end "
                     "in the posts."]),
+        speed_pinion_part(),
     ]
+
+
+def speed_pinion_part():
+    """Definition of the drawing of the speed pinion 52T (gear data from generate_speed_pinion_dual_motor.py)."""
+    sys.path.insert(0, "scripts/dual_motor")
+    import generate_speed_pinion_dual_motor as SP
+    p = SP.params()
+    g = SP.gear_data(p)
+    fw, (hd, hl), bore = p["face_width"], p["hub"], p["bore"]
+    thread, tap, screw_l, key = p["grub_screw"]
+    zs, ra, total = p["grub_screw_z"], g["ra"], p["face_width"] + p["hub"][1]
+    k, w = g["span"]
+    grow = 0.02                                                              # tooth thickness grows by the hard anodising
+    return dict(
+        key="speed_pinion", folder="cad/dual_motor/speed_pinion", step="speed_pinion_dual_motor.step",
+        stem="speed_pinion_dual_motor", title="Speed pinion 52T 48DP for the dual motor setup", number="SP-DM",
+        material=f"{p['material'][0]}, hard anodised", density=p["material"][1], density_txt="7075",
+        quantity="2 (optional, one per motor)", tol=GENERAL_CNC, edges="edges and tooth ends broken 0.1 to 0.2",
+        status="designed, not manufactured (optional part)", section_gap=10,
+        frame_note="Drawing frame: origin O on the axis in the outer face of the teeth (the face away from the motor), z "
+                   "along the axis toward the motor (hub), x toward the grub screw.",
+        dims=[("F", (-ra, 0, 0), (ra, 0, 0), "h", "below", f"Ø{2 * ra:.3f} (tip circle)"),
+              ("F", (-hd / 2, 0, total), (hd / 2, 0, total), "h", "above", f"Ø{hd:.2f} (hub)"),
+              ("F", (ra, 0, 0), (ra, 0, fw), "v", "right", f"{fw:.2f} (teeth)")],
+        hole_note=lambda h: (f"grub screw ISO 4029 M{thread:g}x{screw_l:g} with cup point (hex key {key:g}), axis {zs:.2f} "
+                             "from the outer face of the teeth; medium-strength threadlocker" if abs(h["dia"] - tap) < 0.01
+                             else f"bore for the motor shaft 1/8 inch: Ø{bore[0] + bore[1]:.3f} to Ø{bore[0] + bore[2]:.3f}, "
+                                  "reamed (slip fit)"),
+        sections=[dict(label="B", point=(0, 0, 0), d=(0, -1, 0), x=(1, 0, 0),
+                       title="Section B-B (axis, grub screw)", clip=(-ra - 1.5, ra + 5.0, -2.0, total + 3.0), scale=5.0,
+                       axes=[((0, 0, -1.0), (0, 0, total + 1.0)), ((0, 0, zs), (hd / 2 + 1.0, 0, zs))],
+                       dims=[((ra, 0, 0), (hd / 2, 0, zs), "v", 8, f"{zs:.2f} (grub screw)"),
+                             ((-hd / 2, 0, fw), (-hd / 2, 0, total), "v", -10, f"{hl:.2f} (hub)")])],
+        notes=[f"Spur gear teeth, involute: {p['diametral_pitch']} DP (module {g['m']:.4f}), {g['n']} teeth, pressure angle "
+               f"{p['pressure_angle']:g} deg, addendum 1.0 and dedendum 1.25 module. Pitch circle Ø{2 * g['r']:.3f}, tip circle "
+               f"Ø{2 * ra:.3f}, root circle Ø{2 * g['rf']:.3f}, base circle Ø{2 * g['rb']:.3f}. Tooth thickness on the pitch "
+               f"circle {math.pi * g['m'] / 2:.3f}, span over {k} teeth {w:.3f} (finished, after anodising; no allowance: the "
+               f"backlash comes from the centre distance {g['a']:.3f} = {g['a0']:.3f} + {p['backlash']:g} to the spur gear "
+               f"{p['spur_teeth']}T Kimbrough KIM300; contact ratio {g['eps']:.2f}).",
+               f"Manufacturing: turned blank (tip circle Ø{2 * ra:.3f} h9, hub Ø{hd:g}, length {total:.2f}, bore reamed), teeth "
+               f"hobbed with a hob {p['diametral_pitch']} DP {p['pressure_angle']:g} deg or cut by wire EDM (tooth profile "
+               "speed_pinion_dual_motor.dxf); runout of the tip circle to the bore at most 0.02; gear quality ISO 1328 "
+               "class 8 or better. Drill and tap the radial thread after the teeth.",
+               f"Hard anodised after the teeth are cut (layer approx. 20 µm, about half of it outward): cut the teeth "
+               f"{grow:.2f} thinner (span over {k} teeth {w - grow:.3f} before anodising); bore and thread masked.",
+               f"Fitting on the motor shaft 3.175 (Hobbywing QuicRun 3652SL G2): the teeth cover the spur gear "
+               f"(4.0 wide) with {(fw - 4.0) / 2:.2f} on both sides; the end of the hub lies 4.5 in front of the face of "
+               "the motor (gauge) and reaches 1.5 into the long hole of the dual motor mount. Grub screw on the flat of the "
+               "shaft.",
+               "Optional part for runs above the top speed of the pinions 47T (Robinson Racing RRP1347). With the speed "
+               "pinions the centre driveshaft reaches its critical speed with fully charged packs (12.6 V) and the centre "
+               "shaft supports as built: use only with supports of approx. 145 N/mm each or stiffer (not verified)."])
 
 
 # ------------------------------------------------------------------ layout
@@ -683,6 +737,8 @@ FOLDERS = {
                                       "../docs/front_splitter.md"),
     "cad/dual_motor/shaft_support": ("Centre shaft supports for the dual motor setup: technical drawing",
                                      "../docs/shaft_support.md"),
+    "cad/dual_motor/speed_pinion": ("Speed pinion 52T for the dual motor setup: technical drawing",
+                                    "../docs/motor_mount.md"),
 }
 SHEET_TEXT = {1: "views, main dimensions, labels of the holes",
               2: "sections and detail views, hole table and notes",
@@ -714,6 +770,10 @@ FOLDER_EXTRA = {
         "| `shaft_support_dual_motor_2.step`, `.stl` | Support 2: the same part between the ESCs and the servo mount (assembly position) |",
         "| `shaft_support_dual_motor_sleeve_half.step`, `.stl` | One half of the split sleeve (4 halves for 2 supports) |",
         "| `shaft_support_dual_motor_parameters.json` | Parameters of the supports with their sources |"],
+    "cad/dual_motor/speed_pinion": [
+        "| `speed_pinion_dual_motor.stl` | Mesh of the part |",
+        "| `speed_pinion_dual_motor.dxf` | Tooth profile in the outer face of the teeth (wire EDM) |",
+        "| `speed_pinion_dual_motor_parameters.json` | Parameters of the speed pinion with their sources |"],
 }
 
 

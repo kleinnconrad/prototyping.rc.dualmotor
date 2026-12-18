@@ -20,7 +20,8 @@ Dual motor variant of the 1:10 onroad speedrun chassis of the repository [protot
 <img src="renders/6_battery_trays.png" alt="Battery tray on the right outer part of the chassis plate" width="49%">
 </p>
 
-* **Drive:** 2 Hobbywing QuicRun combos (motors 3652SL G2 4000KV, sensorless) with 2 pinions 45T on the spur gear 64T. Details: [dual motor mount and drive](cad/dual_motor/docs/motor_mount.md), specs in [`specs`](specs).
+* **Drive:** 2 Hobbywing QuicRun combos (motors 3652SL G2 4000KV, sensorless) with 2 pinions 47T (Robinson Racing RRP1347) on the spur gear 64T (ratio 1.36, final drive 3.36). Theoretical top speed with the pinions 47T: approx. 194.8 km/h at 12.6 V (fully charged) and approx. 171.6 km/h at 11.1 V, without load (source: [RC top speed calculator of SoDialed](https://www.sodialed.com/utilities/rc-top-speed-calculator); inputs: spur 64T, internal ratio 2.47, 4000KV, tyre diameter 65 mm; the real speed under load is lower). Details: [dual motor mount and drive](cad/dual_motor/docs/motor_mount.md), specs in [`specs`](specs).
+* **Speed pinion (optional):** 2 speed pinions 52T 48dp (aluminium 7075, hard anodised, own part) instead of the pinions 47T. The optional speed pinion is required to get the car past 200 km/h: with the pinions 47T the theoretical top speed at 12.6 V is 194.8 km/h, with the speed pinions 52T 215.5 km/h (189.8 km/h at 11.1 V; [RC top speed calculator of SoDialed](https://www.sodialed.com/utilities/rc-top-speed-calculator), without load). Condition: with the speed pinions the centre driveshaft reaches its critical speed with fully charged packs and the supports as built (0.99 times at 12.6 V, 85 N/mm); use the speed pinions only with centre shaft supports of approx. 145 N/mm each or stiffer (estimate, not verified). Differentials and tyres are not evaluated at these speeds. Details: [dual motor mount and drive](cad/dual_motor/docs/motor_mount.md#speed-pinion), [speed pinion](cad/dual_motor/speed_pinion/readme.md).
 * **Dual motor mount:** the verified motor mount of the speedrun chassis with the tall part mirrored to the left side, aluminium 7075. Details: [dual motor mount and drive](cad/dual_motor/docs/motor_mount.md).
 * **Chassis plate:** carbon 3.0 mm, the speedrun chassis plate (wide) with a second motor window and a larger outline between the axles. Details: [chassis plate](cad/dual_motor/docs/chassis_plate.md).
 * **Centre shaft supports:** 2 supports with one ball bearing each on the centre driveshaft, behind the motors and between the ESCs and the servo mount. Details: [centre shaft support](cad/dual_motor/docs/shaft_support.md).
@@ -46,6 +47,7 @@ Both ESCs get the throttle signal of receiver channel 2 through a servo Y cable.
 | [Front splitter plate](cad/dual_motor/front_splitter) | 1 | Own part, holes of the speedrun front splitter | Designed | Carbon plate 3.0 mm (2D milling, DXF) | 73&nbsp;g |
 | [Mounting plate of the front splitter](cad/dual_motor/front_splitter) | 1 | Own part, derived from the speedrun front splitter | Designed | Carbon plate 3.0 mm (2D milling, DXF) | 14&nbsp;g |
 | [Centre shaft support](cad/dual_motor/shaft_support) | 2 | Own part, derived from the speedrun centre shaft support | Designed | MJF 3D print (nylon PA12); bearing 6700ZZ, split sleeve | 2&nbsp;x&nbsp;4.5&nbsp;g |
+| [Speed pinion 52T (optional)](cad/dual_motor/speed_pinion) | 2 | Own part | Designed | CNC part (aluminium 7075, hard anodised; teeth hobbed or wire EDM) | 2&nbsp;x&nbsp;8&nbsp;g |
 | [Speedrun top brace](https://github.com/kleinnconrad/prototyping.rc.speedrun/tree/main/cad/speedrun_parts/chassis/top_brace_speedrun) | 1 | Speedrun repository (linked); fits the Carten stock bulkheads (owner) | Verified in the speedrun car | Carbon plate 2.0 mm | 14&nbsp;g |
 | All other parts | | Carten stock or hop-up parts | | Purchased | |
 
@@ -58,6 +60,7 @@ uv run python scripts/dual_motor/generate_dual_motor.py
 uv run python scripts/dual_motor/generate_battery_trays_dual_motor.py
 uv run python scripts/dual_motor/generate_front_splitter_dual_motor.py
 uv run python scripts/dual_motor/generate_shaft_support_dual_motor.py
+uv run python scripts/dual_motor/generate_speed_pinion_dual_motor.py
 uv run python scripts/dual_motor/generate_dual_motor_electronics.py
 uv run python scripts/dual_motor/generate_y_harness_dual_motor.py
 uv run python scripts/cad/generate_technical_drawings.py
@@ -66,7 +69,7 @@ uv run python scripts/dual_motor/study_second_shaft_bearing.py
 uv run --with bpy python scripts/dual_motor/render_dual_motor.py
 ```
 
-* With tkit (`.claude/tkit.toml`): the targets `dual-motor`, `dual-motor-battery-trays`, `dual-motor-front-splitter`, `dual-motor-shaft-support` and `dual-motor-electronics` build into `out/dual_motor`, `tkit publish` copies the changed files into `cad/dual_motor`; `dual-motor-y-harness` builds the schematic of the Y harness into `out/docs` (published into `docs`); `dual-motor-drawings`, `dual-motor-assembly-drawing` and `renders` run only when named.
+* With tkit (`.claude/tkit.toml`): the targets `dual-motor`, `dual-motor-battery-trays`, `dual-motor-front-splitter`, `dual-motor-shaft-support`, `dual-motor-speed-pinion` (checks both motors with speed pinions against the assembly) and `dual-motor-electronics` build into `out/dual_motor`, `tkit publish` copies the changed files into `cad/dual_motor`; `dual-motor-y-harness` builds the schematic of the Y harness into `out/docs` (published into `docs`); `dual-motor-drawings`, `dual-motor-assembly-drawing` and `renders` run only when named.
 * The base files (assembly of the speedrun chassis, parameters of the drive line and the bulkheads, geometry data of the speedrun chassis plate, scripts in `scripts/cad`) are copies from [prototyping.rc.speedrun](https://github.com/kleinnconrad/prototyping.rc.speedrun) (commit `d739045`; drive line parameters, running gear parameters and `generate_assembly_drawing.py`: `ffdd98d`); they are not updated automatically.
 * Dependabot (`.github/dependabot.yml`) checks the Python packages (`pyproject.toml`, `uv.lock`) and the GitHub Actions of the workflows once a week and opens one pull request per ecosystem with all available updates.
 * Releases: [release-please](https://github.com/googleapis/release-please) (`.github/workflows/release-please.yml`, release type `simple`) reads the commit messages on `main` in the [Conventional Commits](https://www.conventionalcommits.org) format and opens a release pull request with the next version and the changelog. Merging it creates the tag, the GitHub release and the entry in `CHANGELOG.md`.

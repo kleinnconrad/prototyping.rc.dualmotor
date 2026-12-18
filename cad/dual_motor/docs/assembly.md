@@ -20,9 +20,9 @@ Results of `generate_dual_motor.py`:
 |:---|:---|
 | Interference of the 20 new and changed parts (chassis plate, dual motor mount, 2 motors, 2 motor shafts, 2 pinions, spur gear 64T, front splitter with screws and body posts, 2 centre shaft supports with bearings and sleeves) with all 205 parts of the assembly | largest overlap 0 mm³ |
 | Motor to chassis plate | 0.04 mm (between the face of the mount and the start of the window, the same as with the single mount) |
-| Motor to top brace | 3.01 mm |
-| Motor to cup joint End B | 6.14 mm |
-| Between the motors | 21.98 mm |
+| Motor to top brace | 3.33 mm |
+| Motor to cup joint End B | 6.67 mm |
+| Between the motors | 23.04 mm |
 | Pinion to spur gear | 0.02 mm (simplified teeth with 0.15 mm backlash on the centre distance) |
 | Pinion to bulkheads End B | 4.37 mm |
 | Pinion to dual motor mount | 0.55 mm |

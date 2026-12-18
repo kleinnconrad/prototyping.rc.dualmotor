@@ -14,9 +14,10 @@ spec:
       energy: 33.3 Wh
       discharge_rate_continuous: 50C
       max_continuous_amp_draw: 150A (manufacturer rating)
-      load_note: 'Estimate: approx. 36 to 48 A per pack at 152.5 km/h (12 to 16C; spec_brushless_combo.yaml). Each ESC
-        cuts off at the low voltage of its own pack: use 2 packs of the same type and age and charge both to the same
-        voltage, so that both motors give the same power.'
+      load_note: 'Estimate: approx. 41 to 55 A per pack at the top speed at 11.1 V with the pinions 47T (14 to 18C),
+        56 to 74 A with the speed pinions 52T (19 to 25C; spec_brushless_combo.yaml). Each ESC cuts off at the low
+        voltage of its own pack: use 2 packs of the same type and age and charge both to the same voltage, so that both
+        motors give the same power.'
     connectors:
       main_power: XT60 (Plug & Play with the Hobbywing QuicRun WP 10BL120 G2 ESC)
       balancer: XH (Standard balancer for the charger)

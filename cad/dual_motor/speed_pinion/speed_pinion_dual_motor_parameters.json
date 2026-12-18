@@ -1,0 +1,80 @@
+{
+  "part": "Speed pinion 52T 48DP of the dual motor setup: optional pinion for the motor shaft 3.175 mm (Hobbywing QuicRun 3652SL G2), fixed with an M3 grub screw, on the spur gear 64T (Kimbrough KIM300). Own part of the dual motor setup (owner, 2026-12-18): no 48DP pinion above 48T with a 1/8 inch bore is available. CNC part: turned blank, teeth hobbed (48DP, 20 deg) or cut by wire EDM, aluminium 7075 hard anodised.",
+  "units": "mm",
+  "coordinate_system": "Part coordinates: z along the axis of the pinion, z = 0 outer face of the teeth (away from the motor), the hub toward the motor (+z); the grub screw along +x. In the car the outer face of the teeth lies 0.25 beyond the far face of the spur gear (y = 51.88 in the chassis plate coordinates) and the hub ends 4.5 in front of the face of the motor.",
+  "design": "Teeth 4.5 wide over the spur gear (4.0 wide) with 0.25 on each side. The hub points toward the motor: the motor shaft (15 long from the face of the motor) ends 1.65 behind the spur gear, so a hub on the other side would not lie on the shaft. The hub reaches 1.5 into the long hole (13.0 wide) of the dual motor mount; the grub screw lies in front of the mount plate, so that the hex key reaches it. Check of the speed pinions on both motors (motor axes 30.84 from the pinion axis) against the assembly: generate_speed_pinion_dual_motor.py.",
+  "source_codes": {
+    "owner": "Answer of the owner",
+    "standard": "Standard part or standard size",
+    "design": "Design choice for the function (own design, not measured)",
+    "derived": "Calculated from the parts of the assembly",
+    "spec": "Specification of the repository (specs)"
+  },
+  "parameters": {
+    "teeth": {
+      "value": 52,
+      "source": "owner",
+      "note": "Number of teeth (owner, 2026-12-18): speed pinion 52T on the spur gear 64T, the same tooth sum as 72T + 44T of the Carten motor mount."
+    },
+    "diametral_pitch": {
+      "value": 48,
+      "source": "standard",
+      "note": "48DP (module 25.4 / 48 = 0.5292 mm), as the spur gear Kimbrough KIM300 and the pinions RRP1347."
+    },
+    "pressure_angle": {
+      "value": 20.0,
+      "source": "standard",
+      "note": "Pressure angle in degrees of the 48 pitch RC gears. To be confirmed for the spur gear Kimbrough KIM300 before the order."
+    },
+    "addendum_dedendum": {
+      "value": [1.0, 1.25],
+      "source": "standard",
+      "note": "Addendum and dedendum in modules (full depth involute teeth, standard tooth thickness: half the circular pitch on the pitch circle). The backlash comes from the centre distance (backlash)."
+    },
+    "spur_teeth": {
+      "value": 64,
+      "source": "spec",
+      "note": "Spur gear 64T 48DP Kimbrough KIM300 (spec_gearing.yaml)."
+    },
+    "backlash": {
+      "value": 0.15,
+      "source": "design",
+      "note": "Centre distance above the standard value (as in the CAD model of the pinions 47T): motor axes 30.69 + 0.15 = 30.84 from the pinion axis, within the long holes of the dual motor mount (24.60 to 33.85)."
+    },
+    "face_width": {
+      "value": 4.5,
+      "source": "design",
+      "note": "Width of the teeth: the spur gear is 4.0 wide (y = 52.13 to 56.13), the teeth cover it with 0.25 on each side (y = 51.88 to 56.38)."
+    },
+    "hub": {
+      "value": [10.0, 4.6],
+      "source": "design",
+      "note": "Hub toward the motor: diameter and length (z = 4.5 to 9.1, in the car y = 56.38 to 60.98). The hub reaches 1.5 into the long hole 13.0 of the mount plate (front face at y = 59.48); the end of the hub lies 4.5 in front of the face of the motor (the bearing boss of the motor must be lower)."
+    },
+    "bore": {
+      "value": [3.175, 0.005, 0.015],
+      "source": "standard",
+      "note": "Bore for the motor shaft 1/8 inch: nominal diameter and the upper and lower deviation of the slip fit (3.180 to 3.190)."
+    },
+    "grub_screw": {
+      "value": [3.0, 2.5, 3.0, 1.5],
+      "source": "standard",
+      "note": "Grub screw ISO 4029 M3x3 with cup point (hex key 1.5): thread diameter, tap drill, length of the screw, hex key. Medium-strength threadlocker; the screw presses on the flat of the motor shaft."
+    },
+    "grub_screw_z": {
+      "value": 6.12,
+      "source": "design",
+      "note": "Axis of the grub screw from the outer face of the teeth (in the car y = 58.00): 0.12 between the thread and the teeth, 0.73 between the hex key and the mount plate, 1.48 of hub beyond the thread toward the motor."
+    },
+    "material": {
+      "value": ["EN AW-7075-T6", 2.81],
+      "source": "design",
+      "note": "Aluminium 7075-T6 and its density in g/cm3, hard anodised after the teeth are cut (as the purchased hard coated aluminium pinions). On the plastic spur gear KIM300 an aluminium pinion is used."
+    },
+    "drive": {
+      "value": [4000.0, 11.1, 12.6],
+      "source": "spec",
+      "note": "For the speed of the centre driveshaft: KV of the motors 3652SL G2, nominal and full voltage of the packs 3S (spec_brushless_combo.yaml). The shaft turns with the spur gear: KV x voltage x pinion / spur."
+    }
+  }
+}

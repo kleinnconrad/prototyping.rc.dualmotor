@@ -16,6 +16,7 @@ Part of the [CAD documentation](../readme.md).
 | `front_splitter` | `front_splitter_dual_motor_plate.step`, `.stl`, `.dxf`, `_geometry.json` and `front_splitter_dual_motor_mounting_plate.step`, `.stl`, `.dxf`, `_geometry.json` (STEP, STL and geometry data in the position in the car, DXF for the order); parameters `front_splitter_dual_motor_parameters.json` with their sources |
 | `assembly` | `dual_motor_assembly.step`: assembly of the speedrun chassis with the parts of the dual motor setup (see [assembly and checks](assembly.md)); assembly drawing `dual_motor_assembly_technical_drawing.pdf` with the sheet as PNG |
 | `shaft_support` | `shaft_support_dual_motor_1.step`, `.stl` and `shaft_support_dual_motor_2.step`, `.stl` (2 identical supports, 47 mm apart) in the coordinates of the chassis plate and `shaft_support_dual_motor_sleeve_half.step`, `.stl` (one half of the split sleeve, axis along y from y = 0); parameters `shaft_support_dual_motor_parameters.json` (list "supports") with their sources; technical drawing `shaft_support_dual_motor_technical_drawing.pdf` with the sheets as PNG |
+| `speed_pinion` | `speed_pinion_dual_motor.step`, `.stl`, `.dxf` (tooth profile) in the part coordinates; parameters `speed_pinion_dual_motor_parameters.json`; technical drawing `speed_pinion_dual_motor_technical_drawing.pdf` with the sheets as PNG (drawing number RC-SR-SP-DM) |
 | `docs` | Documentation of the parts, the checks, the electronics layout and the scripts |
 
 Each part folder contains a `readme.md` that shows its technical drawing (generated with the drawings).
@@ -29,6 +30,7 @@ Technical drawings for the order (A3, first angle projection; the STEP file is t
 | Chassis plate | Carbon 3.0 mm, 2D milling (DXF) | [chassis_plate](../chassis_plate/readme.md) |
 | Dual motor mount | EN AW-7075-T6, CNC | [motor_mount](../motor_mount/readme.md) |
 | Centre shaft support (2 identical pieces) | Nylon PA12, MJF 3D print | [shaft_support](../shaft_support/readme.md) |
+| Speed pinion 52T (optional, 2 identical pieces) | Aluminium 7075-T6, CNC, hard anodised | [speed_pinion](../speed_pinion/readme.md) |
 | Battery tray (left as drawn, right mirrored) | Nylon PA12, MJF 3D print | [battery_tray](../battery_tray/readme.md) |
 | Front splitter plate and mounting plate | Carbon 3.0 mm, 2D milling (DXF) | [front_splitter](../front_splitter/readme.md) |
 

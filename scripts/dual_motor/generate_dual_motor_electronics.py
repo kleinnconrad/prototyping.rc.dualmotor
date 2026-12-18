@@ -45,7 +45,7 @@ import generate_battery_trays_dual_motor as BTD  # noqa: E402
 PLATE_TOP = 2.0
 _DP = load_params(D.PARAMS)
 _LAY = D.layout(_DP, load_params(D.LOWER))
-MOTOR_X = (G.SPUR_TEETH + G.PINION_TEETH) / 2 * D.INCH / _DP["spur_dp"] + G.BACKLASH   # motor axes (45T on 64T): 28.99
+MOTOR_X = (G.SPUR_TEETH + G.PINION_TEETH) / 2 * D.INCH / _DP["spur_dp"] + G.BACKLASH   # motor axes (47T on 64T): 29.52
 MOTOR_Z, MOTOR_R, MOTOR_END = _LAY["z"], G.MOTOR_D / 2, _LAY["mount"][1] + G.MOTOR_L   # end of the motors: y = 114.98
 ESC = (52.8, 39.8, 38.2)               # Hobbywing QuicRun WP 10BL120 G2: length, width, height with the fan shroud
 ESC_FAN = (36.0, 8.2)                  # fan shroud on the top: size, height (assumed, within the total height)

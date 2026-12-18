@@ -8,8 +8,9 @@ cad/dual_motor/shaft_support/shaft_support_dual_motor_parameters.json (one entry
 * Layout B of the study scripts/dual_motor/study_second_shaft_bearing.py (owner, 2026-12-16): support 1 stands behind
   the motors (Hobbywing QuicRun 3652SL G2, 52 mm long), the ESCs (Hobbywing QuicRun WP 10BL120 G2, crosswise, 39.8 mm
   along the car) follow toward End A, support 2 stands between the ESCs and the servo mount, 4.5 mm beyond mid-span
-  of the shaft. With the spur gear 64T the motor axes lie 1.06 mm nearer to the shaft: the upright of support 1 stands
-  beside the chamfer of the motor ends (bearing y = 120.0). In front of the ESCs there is no space for a bearing (servo mount, servo, steering).
+  of the shaft. With the spur gear 64T the motor axes lie up to 1.06 mm nearer to the shaft (pinions 45T): the
+  upright of support 1 stands beside the chamfer of the motor ends (bearing y = 120.0; pinions 47T: x = 29.52). In
+  front of the ESCs there is no space for a bearing (servo mount, servo, steering).
 * Each support: bar below the shaft, fixed with 2 countersunk screws M3x10 from below through 2 holes of the chassis
   plate 8.0 mm in front of and behind the bearing (H46 and H47, H48 and H49; the speedrun script places the bearing in
   the middle between the holes). The blind holes lie below the trough of the bearing path.
@@ -52,7 +53,8 @@ import paths as PA  # noqa: E402
 
 PLATE_THICKNESS = 3.0          # carbon chassis plate of the dual motor setup: the screws M3x10 reach 7.0 into the support
 SERIES_STIFFNESS = 85.0        # N/mm: support in series with its O-ring seat (speedrun support, estimate of the speedrun repository)
-TOP_SPEED = 152.5              # km/h: theoretical top speed at 11.1 V (3652SL G2 4000KV, 45T on 64T; spec_gearing.yaml)
+MOTOR_KV, VOLTAGE = 4000.0, 11.1   # motors 3652SL G2 4000KV on 3S, nominal voltage (spec_brushless_combo.yaml): the centre
+                                   # driveshaft turns with the spur gear, KV x voltage x pinion / spur (no load)
 OWN = ("centre shaft support", "bearing of the centre shaft support", "split sleeve of the centre shaft support")
 TOUCHING = {("split sleeve of the centre shaft support", "centre driveshaft"),
             ("split sleeve of the centre shaft support", "bearing of the centre shaft support"),
@@ -178,7 +180,7 @@ def critical_speed(p, g, bearings, n=336):
 
 def check(own, p, assembly, plate_geom):
     """Overlaps, clearances, wall, thread and critical speed; returns the list of errors."""
-    from generate_dual_motor import MOTOR_NAME, read_assembly
+    from generate_dual_motor import MOTOR_NAME, PINION_TEETH, SPUR_TEETH, read_assembly
     import generate_dual_motor_electronics as E
     t0 = time.time()
     base = [(n, s) for n, s in ((nm.replace("_", " ").rsplit(" ", 1)[0], s) for nm, s, _ in read_assembly(assembly))
@@ -244,17 +246,16 @@ def check(own, p, assembly, plate_geom):
         vol = sup.Volume() / 1000
         print(f"  support {name}: valid {sup.isValid()}, {vol:.2f} cm3, PA12 {vol * SS.PA12:.1f} g")
     g = SS.layout(supports(p)[0][1])                                         # pins and shaft (the same for both)
-    speed = p["shaft_speed"]
-    top = speed * TOP_SPEED / 130.0
+    top = MOTOR_KV * VOLTAGE * PINION_TEETH / SPUR_TEETH
     print(f"critical speed of the centre driveshaft, bearings at y = {', '.join(f'{y:.2f}' for y in bearings)} mm "
-          f"(shaft speed {speed:,.0f} rpm at 130 km/h, {top:,.0f} rpm at {TOP_SPEED:g} km/h):")
+          f"(shaft speed {top:,.0f} rpm at {VOLTAGE:g} V: {MOTOR_KV:.0f}KV, pinions {PINION_TEETH}T on {SPUR_TEETH}T, no load):")
     for k in [SERIES_STIFFNESS] + list(p["support_stiffness"]):
         n2 = critical_speed(p, g, [(y, k) for y in bearings])
         n1 = critical_speed(p, g, [(bearings[0], k)])
-        print(f"  {k:g} N/mm per bearing: {n2:,.0f} rpm, approx. {n2 / speed * 130:.0f} km/h ({n2 / top:.2f} x the shaft "
-              f"speed at {TOP_SPEED:g} km/h; with support 1 only {n1:,.0f} rpm)")
+        print(f"  {k:g} N/mm per bearing: {n2:,.0f} rpm ({n2 / top:.2f} x the shaft speed at {VOLTAGE:g} V; with support 1 "
+              f"only {n1:,.0f} rpm)")
         if k == SERIES_STIFFNESS and n2 < 1.2 * top:
-            errors.append(f"critical speed {n2:,.0f} rpm less than 1.2 x the shaft speed at {TOP_SPEED:g} km/h")
+            errors.append(f"critical speed {n2:,.0f} rpm less than 1.2 x the shaft speed at {VOLTAGE:g} V")
     return errors
 
 

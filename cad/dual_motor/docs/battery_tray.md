@@ -34,7 +34,7 @@ Results of `generate_battery_trays_dual_motor.py`:
 | Tray, battery and straps to the steering (servo, links, bellcranks, bridge) | 2.90 mm (servo) |
 | Tray right to floating post of the servo mount | 1.70 mm |
 | Battery right to top plate of the servo mount | 4.20 mm |
-| Tray to motor | 18.11 mm |
+| Tray to motor | 17.58 mm |
 | Tray to ESC (electronics layout) | 2.30 mm (ears at the straps) |
 
 ## Fit of other battery sizes

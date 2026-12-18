@@ -6,10 +6,11 @@ spec:
     description: Specification of the brushless powertrain of the dual motor setup on 3S (2 motors on one spur gear,
       one 3S LiPo per combo).
     decision_status: 'Owner, 2026-12-16: Hobbywing QuicRun combo instead of the Castle combo, for the costs: EUR 87 to
-      99 per combo (EUR 174 to 198 for 2) against approx. USD 300 per Castle combo (approx. USD 600 for 2). Pinions 45T
-      (RRP1345) on the spur gear 64T (Kimbrough KIM300; spec_gearing.yaml): theoretical top speed approx. 152.5 km/h at
-      11.1 V and 173.1 km/h at 12.6 V (Castle combo with the spur gear 68T 165 km/h at 11.1 V). Alternative: Castle
-      combo (spec_brushless_combo_alternative_castle.yaml).'
+      99 per combo (EUR 174 to 198 for 2) against approx. USD 300 per Castle combo (approx. USD 600 for 2). Pinions 47T
+      (RRP1347, owner 2026-12-18) on the spur gear 64T (Kimbrough KIM300; spec_gearing.yaml): theoretical top speed
+      approx. 171.6 km/h at 11.1 V and 194.8 km/h at 12.6 V; with the optional speed pinions 52T approx. 189.8 km/h and
+      215.5 km/h (RC top speed calculator of SoDialed, tyres 65 mm). Alternative: Castle combo
+      (spec_brushless_combo_alternative_castle.yaml).'
     selection_note: 'Survey of combos with high KV on 3S (2026-12-16). Within the limits of the manufacturers on 3S:
       Castle 1406 4600KV with Mamba X (approx. USD 300 per combo), Hobbywing EZRun 3652SD G3 4100KV with EZRun MAX10 G2
       80A (max. 4200KV on 3S; EUR 124 to 142 per combo; motor 37 mm over the cooling fins: the motor windows of
@@ -57,31 +58,31 @@ spec:
       no_load_current: 5.3 A (manufacturer manual)
       motor_rpm: 44,400 RPM at 11.1 V, 50,400 RPM at 12.6 V (no load; no maximum rpm published)
       reference_model: Hobbywing QuicRun 3652SL G2 4000KV (30404401)
-      thermal_tolerance: 'Estimate: 2 motors share the load, wheel load per motor approx. 14.2 % (100 / (2 x 3.51)).
-        Current per ESC at 152.5 km/h approx. 36 to 48 A (drag area 0.012 to 0.016 m2, 72 % efficiency in total),
-        within the 120 A of the ESC. Not verified: check the temperature after each run, keep the motor below 80 degC.'
+      thermal_tolerance: 'Estimate: 2 motors share the load, wheel load per motor approx. 14.9 % (100 / (2 x 3.36)).
+        Current per ESC at the top speed at 11.1 V approx. 41 to 55 A with the pinions 47T and 56 to 74 A with the speed
+        pinions 52T (drag area 0.012 to 0.016 m2, 72 % efficiency in total), within the 120 A of the ESC. Not verified: check the temperature after each run, keep the motor below 80 degC.'
       mounting_note: 'Shaft length 15 mm: 14.35 mm are needed from the motor face to the far face of a pinion 6.0 mm
-        wide centred on the spur gear (CAD model; check with the real pinion). Clearance 0.57 mm between the motors and
-        the upright of centre shaft support 1 (CAD check, spur gear 64T). To be checked: screw pattern of the motor against the long
-        holes of the dual motor mount (25 mm, M3).'
+        wide centred on the spur gear (CAD model; check with the real pinion). Clearance 0.94 mm between the motors and
+        the upright of centre shaft support 1 (CAD check, pinions 47T on 64T). To be checked: screw pattern of the motor
+        against the long holes of the dual motor mount (25 mm, M3).'
       shopping_item:
         add_to_list: false
     motor_pinion:
       type: Pinion gear, 1/8 inch bore
       pitch_profile: 48dp
-      tooth_count: 45T
+      tooth_count: 47T
       bore: 3.175 mm (1/8 inch, for the shaft of the Hobbywing 3652SL G2)
       material: Hard coated aluminium
       material_note: On the plastic spur gear 64T (Kimbrough KIM300, spec_gearing.yaml) the hard coated aluminium
-        pinion is used. No hardened steel 45T 48dp pinion with 1/8 inch bore was found (2026-12-16; the steel 45T
-        RRP2045 has a 5 mm bore); on the steel spur gear 68T (fallback, Castle alternative) the aluminium pinion is a
-        wear part. Check the teeth after each session; secure the set screw with medium-strength threadlocker on the
-        flat of the shaft.
-      reference_model: Robinson Racing RRP1345 (48P hard coated aluminium pinion, 45T, 1/8 inch bore)
+        pinion is used. No hardened steel 47T 48dp pinion with 1/8 inch bore was found; on the steel spur gear 68T
+        (fallback) the aluminium pinion is a wear part. Check the teeth after each session; secure the set screw with
+        medium-strength threadlocker on the flat of the shaft. Optional speed pinion 52T as own part
+        (cad/dual_motor/speed_pinion, spec_gearing.yaml).
+      reference_model: Robinson Racing RRP1347 (48P hard coated aluminium pinion, 47T, 1/8 inch bore)
       shopping_item:
         add_to_list: true
         quantity: 2
-        item_name: Robinson Racing RRP1345 48P hard coated aluminium pinion 45T (1/8 inch bore)
+        item_name: Robinson Racing RRP1347 48P hard coated aluminium pinion 47T (1/8 inch bore)
         category: Drivetrain & Mechanics
-        reference_link: https://www.towerhobbies.com/product/48p-hard-coated-aluminum-pinion-gear-45t/RRP1345.html
+        reference_link: https://www.horizonhobby.com/product/48p-hard-coated-aluminum-pinion-gear-47t/RRP1347.html
         estimated_price_eur: null
