@@ -10,6 +10,7 @@ Dual motor variant of the 1:10 onroad speedrun chassis of the repository [protot
 * [Design](#design)
 * [Assembly drawing](#assembly-drawing)
 * [Wiring of the ESCs](#wiring-of-the-escs)
+* [Why one ESC for both motors does not work](#why-one-esc-for-both-motors-does-not-work)
 * [Parts](#parts)
 * [Generating the files](#generating-the-files)
 * [Copyright](#copyright)
@@ -37,6 +38,17 @@ Main dimensions and the PDF file: [assembly drawing](cad/dual_motor/assembly/rea
 ![Y harness: receiver channel 1 to the steering servo, channel 2 through the servo Y cable to the 2 ESCs; red wire of ESC right removed; plug face of a servo plug and the plug of ESC right with the removed contact](docs/dual_motor_y_harness.svg)
 
 Both ESCs get the throttle signal of receiver channel 2 through a servo Y cable. Only ESC left supplies the BEC: the red wire (+) of ESC right is removed. Setup steps: [connection and setup of the ESCs](cad/dual_motor/docs/electronics.md#connection-and-setup-of-the-escs).
+
+## Why one ESC for both motors does not work
+A brushless motor is a synchronous machine: the ESC switches the 3 phases according to the position of the rotor. One ESC gives one switching sequence, and it fits one rotor position only.
+
+* **Fixed offset:** the spur gear couples the 2 rotors, so their angle to each other is fixed at the assembly and is not zero in general. One tooth of a pinion 47T is 7.7 degrees at the shaft, with 4 poles 15.3 electrical degrees.
+* **Circulating current:** with an offset, the voltages that the 2 turning motors generate (back-EMF) are out of phase. Their difference drives a current from one motor into the other through the common wires. Only the low resistance and inductance of the windings limit it; it produces heat and no drive.
+* **Less torque:** the motor with the offset gets its current at the wrong time.
+* **Rotor position:** a sensorless ESC measures the back-EMF to find the rotor position. With 2 motors it measures a mix of both voltages and can lose the position.
+* **Current:** one ESC would carry the current of both motors.
+
+Each motor therefore has its own ESC, and both ESCs get the same throttle signal.
 
 ## Parts
 | Part | Qty | Source | Status | Order | Mass |
