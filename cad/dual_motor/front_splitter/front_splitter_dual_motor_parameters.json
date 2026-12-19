@@ -21,7 +21,7 @@
     "mount_t": {
       "value": 2.0,
       "source": "owner",
-      "note": "Thickness of the mounting plate: carbon 2.0 mm (owner, 2026-12-19: 3 mm is not necessary for the mounting plates), as on the speedrun front splitter. Before: 3.0, as the splitter plate. The same part carries the rear splitter (second piece)."
+      "note": "Thickness of the mounting plate: carbon 2.0 mm (owner, 2026-12-19: 3 mm is not necessary for the mounting plates), as on the speedrun front splitter. Before: 3.0, as the splitter plate. The mounting plate of the rear splitter has the same thickness, outline and hole pattern, without the holes of the body posts."
     },
     "rear_y": {
       "value": 314.0,

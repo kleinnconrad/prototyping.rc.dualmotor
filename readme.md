@@ -55,12 +55,13 @@ Each motor therefore has its own ESC, and both ESCs get the same throttle signal
 ## Parts
 | Part | Qty | Source | Status | Order | Mass |
 |:---|---:|:---|:---|:---|---:|
-| [Chassis plate with 2 motor windows](cad/dual_motor/chassis_plate) | 1 | Own part | Designed | Carbon plate 3.0 mm (2D milling, DXF) | 198&nbsp;g |
+| [Chassis plate with 2 motor windows](cad/dual_motor/chassis_plate) | 1 | Own part | Designed | Carbon plate 3.0 mm (2D milling, DXF) | 199&nbsp;g |
 | [Dual motor mount](cad/dual_motor/motor_mount) | 1 | Own part | Designed | CNC part (aluminium 7075) | 34&nbsp;g |
 | [Battery tray](cad/dual_motor/battery_tray) | 2 | Own part, derived from the speedrun battery tray | Designed | MJF 3D print (nylon PA12) | 2&nbsp;x&nbsp;15&nbsp;g |
 | [Front splitter plate](cad/dual_motor/front_splitter) | 1 | Own part, holes of the speedrun front splitter | Designed | Carbon plate 3.0 mm (2D milling, DXF) | 65&nbsp;g |
-| [Mounting plate of the front splitter](cad/dual_motor/front_splitter) | 2 | Own part, derived from the speedrun front splitter; the second piece carries the rear splitter | Designed | Carbon plate 2.0 mm (2D milling, DXF) | 2&nbsp;x&nbsp;10&nbsp;g |
+| [Mounting plate of the front splitter](cad/dual_motor/front_splitter) | 1 | Own part, derived from the speedrun front splitter | Designed | Carbon plate 2.0 mm (2D milling, DXF) | 10&nbsp;g |
 | [Rear splitter plate](cad/dual_motor/rear_splitter) | 1 | Own part | Designed | Carbon plate 3.0 mm (2D milling, DXF) | 31&nbsp;g |
+| [Mounting plate of the rear splitter](cad/dual_motor/rear_splitter) | 1 | Own part: outline and hole pattern of the mounting plate of the front splitter, without the holes of the body posts | Designed | Carbon plate 2.0 mm (2D milling, DXF) | 10&nbsp;g |
 | [Centre shaft support](cad/dual_motor/shaft_support) | 2 | Own part, derived from the speedrun centre shaft support | Designed | MJF 3D print (nylon PA12); bearing 6700ZZ, split sleeve | 2&nbsp;x&nbsp;4.5&nbsp;g |
 | [Speed pinion 52T (optional)](cad/dual_motor/speed_pinion) | 2 | Own part | Designed | CNC part (aluminium 7075, hard anodised; teeth hobbed or wire EDM) | 2&nbsp;x&nbsp;8&nbsp;g |
 | [Speedrun top brace](https://github.com/kleinnconrad/prototyping.rc.speedrun/tree/main/cad/speedrun_parts/chassis/top_brace_speedrun) | 1 | Speedrun repository (linked); fits the Carten stock bulkheads (owner) | Verified in the speedrun car | Carbon plate 2.0 mm | 14&nbsp;g |

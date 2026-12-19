@@ -1,5 +1,5 @@
 {
- "basis": "dual motor setup: speedrun wide (outline from chassis_plate_T410R_speedrun_wide.step; holes, cutouts and thickness from the chassis plate, caliper-corrected: sx=1.00522, sy=1.00609) + motor window +10 mm toward End A; motor window 8.42 mm shorter at its end toward End A (3 mm beyond the motors 3652), second motor window on the left side (mirrored), new hole H37 (H09 mirrored), holes H11, H12, H14, H15 closed (motor window), holes H13, H16, H20 closed (not used); holes H38 to H45 of the 2 battery trays on the outer parts; holes H46 to H49 of the 2 centre shaft supports; rear end extended to y = -16.75 with the shape of the front end, holes H50 to H52 of the rear splitter (H34 to H36 mirrored); carbon plate 3.0 mm, bottom face 1.0 mm below the bottom face of the speedrun plate; outline between the axles extended: full width from y = 64 to 234.5 (5 mm to the tyres)",
+ "basis": "dual motor setup: speedrun wide (outline from chassis_plate_T410R_speedrun_wide.step; holes, cutouts and thickness from the chassis plate, caliper-corrected: sx=1.00522, sy=1.00609) + motor window +10 mm toward End A; motor window 8.42 mm shorter at its end toward End A (3 mm beyond the motors 3652), second motor window on the left side (mirrored), new hole H37 (H09 mirrored), holes H11, H12, H14, H15 closed (motor window), holes H13, H16, H18, H19, H20, H22, H23 closed (not used); holes H38 to H45 of the 2 battery trays on the outer parts; holes H46 to H49 of the 2 centre shaft supports; rear end extended to y = -16.75 with the shape of the front end, holes H50 to H52 of the rear splitter (H34 to H36 mirrored); carbon plate 3.0 mm, bottom face 1.0 mm below the bottom face of the speedrun plate; outline between the axles extended: full width from y = 64 to 234.5 (5 mm to the tyres)",
  "units": "mm",
  "thickness": 3.0,
  "hole_d": 3.2,
@@ -1335,29 +1335,9 @@
    "y": 174.149
   },
   {
-   "id": "H18",
-   "x": -42.459,
-   "y": 175.641
-  },
-  {
-   "id": "H19",
-   "x": -22.435,
-   "y": 175.663
-  },
-  {
    "id": "H21",
    "x": 7.998,
    "y": 199.153
-  },
-  {
-   "id": "H22",
-   "x": -22.516,
-   "y": 218.107
-  },
-  {
-   "id": "H23",
-   "x": -42.575,
-   "y": 218.131
   },
   {
    "id": "H24",

@@ -28,7 +28,7 @@ Results of `generate_dual_motor.py`:
 | Pinion to dual motor mount | 0.55 mm |
 | Dual motor mount to top brace | 1.08 mm |
 | Mass of the dual motor mount | 34.1 g in 7075 (single mount 18.2 g) |
-| Mass of the chassis plate | 198 g (124.00 cm³) in carbon 3.0 mm (speedrun plate with one motor window, 6082 2.0 mm: 217 g) |
+| Mass of the chassis plate | 199 g (124.16 cm³) in carbon 3.0 mm (speedrun plate with one motor window, 6082 2.0 mm: 217 g) |
 | Chassis plate to the tyres (plan view, front tyres turned ±45 degrees) | 5.14 mm (required 5.0 mm; see [outline between the axles](chassis_plate.md#outline-between-the-axles)) |
 | Changed edges of the chassis plate to the parts that move with the wheels (plan view) | 5.14 mm (required 5.0 mm) |
 

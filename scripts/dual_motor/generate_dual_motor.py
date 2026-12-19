@@ -6,8 +6,8 @@
   bearing seat and cap unchanged. Threads M3 from below on H09, H10 and a new hole H37 (H09 mirrored). Aluminium 7075.
 * Chassis plate: speedrun chassis plate (wide) with the longer motor window, shortened so that it ends 3.0 mm beyond
   the motors 3652 (owner, 2026-12-19), plus the mirrored motor window on the left side (-x) and the new hole H37. The holes H12 and H15 lie in the new window; the holes H11 and H14 keep a thin
-  wall only and their countersinks open into the window: these 4 holes are closed. The holes H13, H16 and H20 are not
-  used in the dual motor setup and are closed as well (owner, 2026-12-15). Carbon plate 3.0 mm (owner,
+  wall only and their countersinks open into the window: these 4 holes are closed. The holes H13, H16 and H20 (owner,
+  2026-12-15) and H18, H19, H22 and H23 (owner, 2026-12-19) are not used in the dual motor setup and are closed as well. Carbon plate 3.0 mm (owner,
   2026-12-15; the speedrun plate is aluminium 6082, 2.0 mm): the top face stays at z = 2.0, the bottom face lies at
   z = -1.0, so all parts on the plate keep their positions. Holes H38 to H45 for the 2 battery trays on the outer
   parts of the plate (generate_battery_trays_dual_motor.py), holes H46 to H49 for the 2 centre shaft supports
@@ -78,7 +78,9 @@ MOTOR_SHAFT_LEN = 15.0                  # length of the motor shaft from the fac
 MOTOR_NAME = "motor 3652SL"
 NEW_HOLE = {"id": "H37", "x": -45.333, "y": 62.475}   # H09 mirrored
 CLOSED_HOLES = ("H11", "H12", "H14", "H15")       # in or beside the new motor window
-UNUSED_HOLES = ("H13", "H16", "H20")               # not used in the dual motor setup: closed (owner, 2026-12-15)
+# not used in the dual motor setup: closed. H13, H16, H20: owner, 2026-12-15. H18, H19, H22, H23: owner, 2026-12-19 (H22
+# and H23 carried the battery tray of the speedrun car, which the dual motor setup does not have).
+UNUSED_HOLES = ("H13", "H16", "H18", "H19", "H20", "H22", "H23")
 # holes of the 2 battery trays on the outer parts (battery_tray_dual_motor_parameters.json): left tray H38 to H41,
 # right tray H42 to H45 (mirrored); under the end stops of the trays
 # Owner (2026-12-15): the trays as far toward End A as possible without touching the steering. The slanted front edge
@@ -301,7 +303,7 @@ def dual_plate_geometry(motor_end):
     shorter = max(q["end"][1] for q in g0["cutouts"]["window"]) - (motor_end + WINDOW_CLEAR)
     assert shorter >= 0, "the motor window of the speedrun plate ends before the motors"
     g["basis"] = ("dual motor setup: " + g0["basis"] + f"; motor window {shorter:.2f} mm shorter at its end toward End A ({WINDOW_CLEAR:g} mm beyond the motors 3652), second motor window on the left side (mirrored), new hole H37 (H09 "
-                  "mirrored), holes H11, H12, H14, H15 closed (motor window), holes H13, H16, H20 closed (not used); holes H38 to H45 of the 2 battery trays on the outer parts; holes H46 "
+                  "mirrored), holes H11, H12, H14, H15 closed (motor window), holes H13, H16, H18, H19, H20, H22, H23 closed (not used); holes H38 to H45 of the 2 battery trays on the outer parts; holes H46 "
                   "to H49 of the 2 centre shaft supports; rear end extended to y = "
                   f"{mirror_y(g0) - max(q['end'][1] for q in g0['outline']):.2f} with the shape of the front end, holes "
                   "H50 to H52 of the rear splitter (H34 to H36 mirrored); carbon "

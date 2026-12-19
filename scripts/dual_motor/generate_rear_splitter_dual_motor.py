@@ -1,18 +1,17 @@
-"""Generate the rear splitter of the dual motor setup (End B): short splitter plate from carbon 3.0 mm.
+"""Generate the rear splitter of the dual motor setup (End B): short splitter plate (carbon 3.0 mm) and mounting plate (2.0 mm).
 
 Own part (owner, 2026-12-19): a plate as the front splitter, at the rear, about 3 cm long behind the rear wheels; it
 keeps clear of the rear wheels and of the dampers. It is mounted as the front splitter:
 
 * Splitter plate 3.0 mm in the plane of the chassis plate (z = -1.0 to 2.0), with a notch for the rear end of the
   chassis plate.
-* Mounting plate 2.0 mm on the top faces of the chassis plate and of the splitter plate (z = 2.0 to 4.0): the mounting
-  plate of the front splitter (same part, second piece; cad/dual_motor/front_splitter). The chassis plate has the holes
-  H50, H51, H52 at End B for it: H34, H35, H36 mirrored on the line in the middle between the lower bulkheads
-  (generate_dual_motor.py).
+* Mounting plate 2.0 mm on the top faces of the chassis plate and of the splitter plate (z = 2.0 to 4.0): own part
+  with the outline and the holes M1 to M3 and J1 to J5 of the mounting plate of the front splitter, mirrored to End B,
+  without the 2 holes of the body posts (P1, P2; owner, 2026-12-19: obsolete at the rear, 5 screws are enough for the
+  joint; the rear body posts stay on the shock tower). The chassis plate has the holes H50, H51, H52 at End B for it:
+  H34, H35, H36 mirrored on the line in the middle between the lower bulkheads (generate_dual_motor.py).
 * Countersunk screws M3x10 from below with hex nuts M3 on the mounting plate: 3 through the chassis plate, 5 through the
-  splitter plate (joints J1 to J5). The 2 holes of the body posts of the mounting plate (P1, P2) are not used at the
-  rear (owner, 2026-12-19: 5 screws are enough; the rear body posts stay on the shock tower): the splitter plate has no
-  holes there.
+  splitter plate (joints J1 to J5).
 
 The parts are built with the script of the speedrun front splitter (scripts/cad/generate_front_splitter.py, copy,
 unchanged) in the mirrored frame (y -> s - y, s = y of H03 + y of H30), with the values of the front splitter
@@ -21,7 +20,8 @@ cad/dual_motor/rear_splitter/rear_splitter_dual_motor_parameters.json, and mirro
 
 Checks: no overlap of the plates and the screws with each other, with the chassis plate and with the parts of the
 assembly at End B; bottom and top faces flush with the chassis plate; plan view clearance to the rear tyres (at any height of the wheel) and to the parts that move
-with the rear wheels; the mounting holes at End B match the mounting plate of the front splitter. The edge of the body
+with the rear wheels; the holes of the chassis plate at End B have the pattern of the holes of the front end. The edge
+of the body
 at the rear (ZooRacing Hellcat) is not measured and not checked.
 
 Usage (from the root directory of the repository, after generate_dual_motor.py):
@@ -29,7 +29,8 @@ Usage (from the root directory of the repository, after generate_dual_motor.py):
 
 Outputs (below cad/dual_motor or the root folder given with --root; paths.py):
 * rear_splitter/rear_splitter_dual_motor_plate.step / .stl / .dxf and _geometry.json
-  (STEP, STL and geometry data in the position in the car; the DXF file for the order in the frame of the plate)
+* rear_splitter/rear_splitter_dual_motor_mounting_plate.step / .stl / .dxf and _geometry.json
+  (STEP, STL and geometry data in the position in the car; the DXF files for the order in the frame of the plate)
 
 Requires the packages cadquery, ezdxf and matplotlib.
 """
@@ -51,6 +52,7 @@ from generate_solid import plate_solid  # noqa: E402
 import paths as PA  # noqa: E402
 
 STEM = PA.REAR_SPLITTER + "_plate"
+STEM_MOUNT = PA.REAR_SPLITTER + "_mounting_plate"
 TOP = 2.0                      # top face of the chassis plate (as the speedrun chassis plate): the other parts stand on it
 RUNNING_GEAR = "cad/generic_parts/running_gear_parameters.json"
 OWN_PREFIX = "rear_splitter"   # names of these parts in the assembly
@@ -58,7 +60,7 @@ NAMES = {"splitter": "rear splitter plate (dual motor) End B",
          "splitter_mount": "rear splitter mounting plate (dual motor) End B",
          "splitter_screws": "rear splitter screws M3 and hex nuts End B"}
 FIXED = ("sway bar holder", "inner hinge pin", "body post")     # parts of a corner that are fixed to the chassis
-UNUSED = "P"                   # holes of the body posts in the mounting plate (P1, P2): not used at the rear
+UNUSED = "P"                   # holes of the body posts of the front splitter (P1, P2): not on the plates at the rear
 
 
 # ------------------------------------------------------------------ mirrored frame
@@ -110,7 +112,7 @@ def setup(plate_geom=None):
 
 def mount_deviation(pm, geom, geom_m):
     """Largest distance between the holes of the chassis plate at End B (mirrored) and the holes of the front end that
-    carry the mounting plate of the front splitter: 0 if the same mounting plate fits at both ends."""
+    carry the mounting plate of the front splitter: 0 if both ends have the same hole pattern."""
     front = {h["id"]: (h["x"], h["y"]) for h in geom["holes"]}
     return max(float(np.hypot(h["x"] - front[h["id"]][0], h["y"] - front[h["id"]][1])) for h in geom_m["holes"])
 
@@ -119,13 +121,13 @@ def geometry_data(pm, which, geom_m, s):
     """Geometry data of a plate in chassis plate coordinates (format of the chassis plates)."""
     g = FS.geometry(pm, which, geom_m)
     g["outline"] = mirrored(g["outline"], s)
-    g["holes"] = [dict(h, y=round(s - h["y"], 3)) for h in g["holes"]
-                  if which == "mount" or not h["id"].startswith(UNUSED)]
+    g["holes"] = [dict(h, y=round(s - h["y"], 3)) for h in g["holes"] if not h["id"].startswith(UNUSED)]
     g["basis"] = ("Rear splitter plate of the dual motor setup (End B): carbon 3.0 mm in the plane of the chassis plate "
                   "(z = -1.0 to 2.0 in the car), countersinks on the bottom face" if which == "splitter" else
-                  "Mounting plate of the rear splitter of the dual motor setup (End B): the mounting plate of the front "
-                  f"splitter (same part), on the top faces of the chassis plate and of the splitter plate (z = {TOP:g} to "
-                  f"{TOP + pm['mount_t']:g} in the car), no countersinks")
+                  f"Mounting plate of the rear splitter of the dual motor setup (End B): carbon {pm['mount_t']:g} mm on the top "
+                  f"faces of the chassis plate and of the splitter plate (z = {TOP:g} to {TOP + pm['mount_t']:g} in the car), "
+                  "outline and holes M1 to M3 and J1 to J5 of the mounting plate of the front splitter, mirrored; no holes of "
+                  "body posts, no countersinks")
     return g
 
 
@@ -153,8 +155,7 @@ def car_parts(plate_geom=None):
     sp = plate_solid(gs).val().translate(cq.Vector(0, 0, TOP - pm["plate_t"]))
     mp = plate_solid(gm).val().translate(cq.Vector(0, 0, TOP))
     return [(NAMES["splitter"], "splitter", sp), (NAMES["splitter_mount"], "splitter_mount", mp),
-            (NAMES["splitter_screws"], "splitter_screws",
-             fasteners(pm, [h for h in gm["holes"] if not h["id"].startswith(UNUSED)]))]
+            (NAMES["splitter_screws"], "splitter_screws", fasteners(pm, gm["holes"]))]
 
 
 # ------------------------------------------------------------------ checks
@@ -207,10 +208,10 @@ def check(own, pr, gs, geom, assembly, deviation):
           f"and {cp[1]:.2f}")
     if abs(sp[0] - cp[0]) > 1e-6 or abs(sp[1] - cp[1]) > 1e-6:
         errors.append("splitter plate not flush with the chassis plate")
-    print(f"  mounting plate: the holes H50 to H52 at End B match the mounting plate of the front splitter (largest "
-          f"deviation {deviation:.4f} mm)")
+    print(f"  mounting holes: H50 to H52 at End B have the pattern of H34 to H36 at End A (largest deviation "
+          f"{deviation:.4f} mm)")
     if deviation > 1e-3:
-        errors.append("the mounting plate of the front splitter does not fit at End B")
+        errors.append("the holes at End B do not have the pattern of the holes at End A")
     outline = FS.dense_points(gs["outline"], 0.1)
     # rear tyres: plan view (any height of the wheel) and distance in space
     width, hub_to_centre, need, droop = pr["tyre_check"]
@@ -257,17 +258,17 @@ def main():
     pr, pm, geom, geom_m, s = setup(PA.plate_geom(args.root))
     own = car_parts(PA.plate_geom(args.root))
     sol = {k: q for _, k, q in own}
-    gs = geometry_data(pm, "splitter", geom_m, s)
-    stem = PA.out(args.root, STEM)
-    origin, size = FS.write_plate(gs, sol["splitter"], stem + "_geometry.json", stem)
-    vol = sol["splitter"].Volume() / 1000
-    ys = [q["end"][1] for q in gs["outline"]]
-    print(f"{STEM}: valid {sol['splitter'].isValid()}, {vol:.2f} cm3, carbon {vol * pr['density']:.1f} g; y = "
-          f"{min(ys):.2f} to {max(ys):.2f} mm; DXF {size[0]:.2f} x {size[1]:.2f} mm, lower left corner at "
-          f"({origin[0]:.3f}, {origin[1]:.3f})")
-    vm = sol["splitter_mount"].Volume() / 1000
-    print(f"mounting plate (part of the front splitter, second piece): {vm:.2f} cm3, carbon {vm * pr['density']:.1f} g; "
-          f"{len(gs['holes']) + len(pr['mount_holes'])} screws M3x{pm['screws'][0]:g} with hex nuts")
+    gs, gm = (geometry_data(pm, which, geom_m, s) for which in ("splitter", "mount"))
+    for stem_rel, g, kind in ((STEM, gs, "splitter"), (STEM_MOUNT, gm, "splitter_mount")):
+        stem = PA.out(args.root, stem_rel)
+        origin, size = FS.write_plate(g, sol[kind], stem + "_geometry.json", stem)
+        vol = sol[kind].Volume() / 1000
+        ys = [q["end"][1] for q in g["outline"]]
+        print(f"{stem_rel}: valid {sol[kind].isValid()}, {vol:.2f} cm3, carbon {vol * pr['density']:.1f} g; "
+              f"{len(g['holes'])} holes; y = {min(ys):.2f} to {max(ys):.2f} mm; DXF {size[0]:.2f} x {size[1]:.2f} mm, lower "
+              f"left corner at ({origin[0]:.3f}, {origin[1]:.3f})")
+    print(f"screws: {len(gm['holes'])} countersunk screws M3x{pm['screws'][0]:g} with hex nuts ({len(pr['mount_holes'])} "
+          f"through the chassis plate, {len(gs['holes'])} through the splitter plate)")
     print(f"wrote the rear splitter below {args.root} ({time.time() - t0:.0f} s)")
     if args.no_check:
         return

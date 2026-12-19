@@ -1,8 +1,9 @@
-# Rear splitter for the dual motor setup: technical drawing
+# Rear splitter for the dual motor setup: technical drawings
 
 ## Table of contents
 * [Overview](#overview)
 * [Rear splitter plate for the dual motor setup](#rear-splitter-plate-for-the-dual-motor-setup)
+* [Mounting plate of the rear splitter for the dual motor setup](#mounting-plate-of-the-rear-splitter-for-the-dual-motor-setup)
 * [Files](#files)
 * [Generating the drawings](#generating-the-drawings)
 
@@ -24,17 +25,30 @@ Material: Carbon plate 3.0 mm. Quantity: 1. Status: designed, not manufactured. 
 
 ![Rear splitter plate for the dual motor setup, technical drawing, sheet 2](rear_splitter_dual_motor_plate_technical_drawing_sheet_2.png)
 
+## Mounting plate of the rear splitter for the dual motor setup
+Material: Carbon plate 2.0 mm. Quantity: 1. Status: designed, not manufactured. Scale of the views: 2:1. 8 holes in the hole table.
+
+**Sheet 1:** views, main dimensions, labels of the holes
+
+![Mounting plate of the rear splitter for the dual motor setup, technical drawing, sheet 1](rear_splitter_dual_motor_mounting_plate_technical_drawing_sheet_1.png)
+
+**Sheet 2:** hole table and notes
+
+![Mounting plate of the rear splitter for the dual motor setup, technical drawing, sheet 2](rear_splitter_dual_motor_mounting_plate_technical_drawing_sheet_2.png)
+
 ## Files
 | File | Content |
 |:---|:---|
 | `rear_splitter_dual_motor_plate_technical_drawing.pdf` | Rear splitter plate for the dual motor setup: technical drawing, 2 sheets A3 |
 | `rear_splitter_dual_motor_plate_technical_drawing_sheet_1.png`, `rear_splitter_dual_motor_plate_technical_drawing_sheet_2.png` | The sheets as images (150 dpi) |
 | `rear_splitter_dual_motor_plate.step` | Master geometry of the part |
-| `rear_splitter_dual_motor_plate.stl` | Mesh of the plate |
-| `rear_splitter_dual_motor_plate.dxf` | Outline and holes for the order (2D milling) |
-| `rear_splitter_dual_motor_plate_geometry.json` | Geometry data of the plate |
+| `rear_splitter_dual_motor_mounting_plate_technical_drawing.pdf` | Mounting plate of the rear splitter for the dual motor setup: technical drawing, 2 sheets A3 |
+| `rear_splitter_dual_motor_mounting_plate_technical_drawing_sheet_1.png`, `rear_splitter_dual_motor_mounting_plate_technical_drawing_sheet_2.png` | The sheets as images (150 dpi) |
+| `rear_splitter_dual_motor_mounting_plate.step` | Master geometry of the part |
+| `rear_splitter_dual_motor_plate.stl`, `rear_splitter_dual_motor_mounting_plate.stl` | Meshes of the plates |
+| `rear_splitter_dual_motor_plate.dxf`, `rear_splitter_dual_motor_mounting_plate.dxf` | Outlines and holes for the order (2D milling) |
+| `rear_splitter_dual_motor_plate_geometry.json`, `rear_splitter_dual_motor_mounting_plate_geometry.json` | Geometry data of the plates |
 | `rear_splitter_dual_motor_parameters.json` | Parameters of the rear splitter with their sources |
-| Mounting plate | Second piece of the mounting plate of the front splitter: drawing and files in [`front_splitter`](../front_splitter/readme.md) |
 
 ## Generating the drawings
 The drawings are generated from the STEP files (from the root directory of the repository; packages cadquery and matplotlib). After a change of a part, its generator runs first, then:
@@ -43,4 +57,4 @@ The drawings are generated from the STEP files (from the root directory of the r
 python scripts/cad/generate_technical_drawings.py
 ```
 
-The option `--part` generates the drawings of the given parts (keys separated by commas: `rear_splitter_plate`), the option `--date` sets the date in the title block.
+The option `--part` generates the drawings of the given parts (keys separated by commas: `rear_splitter_plate`, `rear_splitter_mount`), the option `--date` sets the date in the title block.
