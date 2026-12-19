@@ -282,9 +282,9 @@ def parts():
                     "plate (second machining step).",
                     "Holes: J1 to J5 joints to the mounting plate (countersunk screws M3x10 from below, hex nuts M3 on the "
                     "mounting plate), P1 and P2 screws of the body posts.",
-                    "Outer form (owner, 2026-12-19): along the edge of the body, approx. 10 outside it at the front and 4 at "
-                    "the rear end of the sides; straight sides and a straight front edge, each outer front corner cut off "
-                    "with 2 slanted edges, corner radius 3.0."]),
+                    "Outer form (owner, 2026-12-15): shape of the splitter of the repository prototyping.rc.leanbuild, "
+                    "straight sides and a straight front edge, the outer front corners cut off 40 across and 38 along the "
+                    "car, corner radius 3.0."]),
         dict(key="front_splitter_mount", folder="cad/dual_motor/front_splitter",
              step="front_splitter_dual_motor_mounting_plate.step", stem="front_splitter_dual_motor_mounting_plate",
              title="Mounting plate of the front splitter for the dual motor setup", number="FS-M-DM", flat=True,

@@ -26,7 +26,7 @@ Dual motor variant of the 1:10 onroad speedrun chassis of the repository [protot
 * **Dual motor mount:** the verified motor mount of the speedrun chassis with the tall part mirrored to the left side, aluminium 7075. Details: [dual motor mount and drive](cad/dual_motor/docs/motor_mount.md).
 * **Chassis plate:** carbon 3.0 mm, the speedrun chassis plate (wide) with a second motor window and a larger outline between the axles. Details: [chassis plate](cad/dual_motor/docs/chassis_plate.md).
 * **Centre shaft supports:** 2 supports with one ball bearing each on the centre driveshaft, behind the motors and between the ESCs and the servo mount. Details: [centre shaft support](cad/dual_motor/docs/shaft_support.md).
-* **Front splitter:** carbon 3.0 mm, flush with the chassis plate, along the edge of the body (approx. 10 mm outside it at the front), with straight edges and cut corners. Details: [front splitter](cad/dual_motor/docs/front_splitter.md).
+* **Front splitter:** carbon 3.0 mm, flush with the chassis plate, in the shape of the splitter of the repository [prototyping.rc.leanbuild](https://github.com/kleinnconrad/prototyping.rc.leanbuild). Details: [front splitter](cad/dual_motor/docs/front_splitter.md).
 * **Rear splitter:** carbon 3.0 mm, flush with the chassis plate, a short plate (30 mm) behind the rear tyres with the width of the front splitter; mounted as the front splitter. Details: [rear splitter](cad/dual_motor/docs/rear_splitter.md).
 * **Body shell:** ZooRacing Hellcat (190 mm, 0.7 mm), as on the speedrun car. Spec: [`spec_body.yaml`](specs/mechanics/spec_body.yaml).
 * Overview, documents of the parts and their open points: [dual motor setup](cad/dual_motor/readme.md). More views: [renders](renders).
@@ -58,7 +58,7 @@ Each motor therefore has its own ESC, and both ESCs get the same throttle signal
 | [Chassis plate with 2 motor windows](cad/dual_motor/chassis_plate) | 1 | Own part | Designed | Carbon plate 3.0 mm (2D milling, DXF) | 199&nbsp;g |
 | [Dual motor mount](cad/dual_motor/motor_mount) | 1 | Own part | Designed | CNC part (aluminium 7075) | 34&nbsp;g |
 | [Battery tray](cad/dual_motor/battery_tray) | 2 | Own part, derived from the speedrun battery tray | Designed | MJF 3D print (nylon PA12) | 2&nbsp;x&nbsp;15&nbsp;g |
-| [Front splitter plate](cad/dual_motor/front_splitter) | 1 | Own part, holes of the speedrun front splitter | Designed | Carbon plate 3.0 mm (2D milling, DXF) | 65&nbsp;g |
+| [Front splitter plate](cad/dual_motor/front_splitter) | 1 | Own part, holes of the speedrun front splitter | Designed | Carbon plate 3.0 mm (2D milling, DXF) | 73&nbsp;g |
 | [Mounting plate of the front splitter](cad/dual_motor/front_splitter) | 1 | Own part, derived from the speedrun front splitter | Designed | Carbon plate 2.0 mm (2D milling, DXF) | 10&nbsp;g |
 | [Rear splitter plate](cad/dual_motor/rear_splitter) | 1 | Own part | Designed | Carbon plate 3.0 mm (2D milling, DXF) | 31&nbsp;g |
 | [Mounting plate of the rear splitter](cad/dual_motor/rear_splitter) | 1 | Own part: outline and hole pattern of the mounting plate of the front splitter, without the holes of the body posts | Designed | Carbon plate 2.0 mm (2D milling, DXF) | 10&nbsp;g |
