@@ -9,9 +9,10 @@ keeps clear of the rear wheels and of the dampers. It is mounted as the front sp
   plate of the front splitter (same part, second piece; cad/dual_motor/front_splitter). The chassis plate has the holes
   H50, H51, H52 at End B for it: H34, H35, H36 mirrored on the line in the middle between the lower bulkheads
   (generate_dual_motor.py).
-* Countersunk screws M3x10 from below with hex nuts M3 on the mounting plate: 3 through the chassis plate, 7 through the
-  splitter plate (the 2 holes of the body posts of the mounting plate take screws of the joint; the rear body posts
-  stay on the shock tower).
+* Countersunk screws M3x10 from below with hex nuts M3 on the mounting plate: 3 through the chassis plate, 5 through the
+  splitter plate (joints J1 to J5). The 2 holes of the body posts of the mounting plate (P1, P2) are not used at the
+  rear (owner, 2026-12-19: 5 screws are enough; the rear body posts stay on the shock tower): the splitter plate has no
+  holes there.
 
 The parts are built with the script of the speedrun front splitter (scripts/cad/generate_front_splitter.py, copy,
 unchanged) in the mirrored frame (y -> s - y, s = y of H03 + y of H30), with the values of the front splitter
@@ -57,6 +58,7 @@ NAMES = {"splitter": "rear splitter plate (dual motor) End B",
          "splitter_mount": "rear splitter mounting plate (dual motor) End B",
          "splitter_screws": "rear splitter screws M3 and hex nuts End B"}
 FIXED = ("sway bar holder", "inner hinge pin", "body post")     # parts of a corner that are fixed to the chassis
+UNUSED = "P"                   # holes of the body posts in the mounting plate (P1, P2): not used at the rear
 
 
 # ------------------------------------------------------------------ mirrored frame
@@ -117,7 +119,8 @@ def geometry_data(pm, which, geom_m, s):
     """Geometry data of a plate in chassis plate coordinates (format of the chassis plates)."""
     g = FS.geometry(pm, which, geom_m)
     g["outline"] = mirrored(g["outline"], s)
-    g["holes"] = [dict(h, y=round(s - h["y"], 3)) for h in g["holes"]]
+    g["holes"] = [dict(h, y=round(s - h["y"], 3)) for h in g["holes"]
+                  if which == "mount" or not h["id"].startswith(UNUSED)]
     g["basis"] = ("Rear splitter plate of the dual motor setup (End B): carbon 3.0 mm in the plane of the chassis plate "
                   "(z = -1.0 to 2.0 in the car), countersinks on the bottom face" if which == "splitter" else
                   "Mounting plate of the rear splitter of the dual motor setup (End B): the mounting plate of the front "
@@ -128,8 +131,8 @@ def geometry_data(pm, which, geom_m, s):
 
 # ------------------------------------------------------------------ parts
 def fasteners(pm, holes):
-    """Countersunk screws M3 from below and hex nuts M3 on the mounting plate, on all holes of the mounting plate (one
-    solid, assembly only)."""
+    """Countersunk screws M3 from below and hex nuts M3 on the mounting plate, on the given holes (one solid, assembly
+    only)."""
     length, d, head_d, nut_af, nut_h = pm["screws"]
     z0, z_top = TOP - pm["plate_t"], TOP + pm["mount_t"]
     k = (head_d - d) / 2                                      # height of the 90 degree head
@@ -143,13 +146,15 @@ def fasteners(pm, holes):
 
 
 def car_parts(plate_geom=None):
-    """Splitter plate, mounting plate, screws and nuts in chassis plate coordinates: list of (name, kind, solid)."""
+    """Splitter plate, mounting plate, screws and nuts (on the holes of the chassis plate and on the joints J1 to J5) in
+    chassis plate coordinates: list of (name, kind, solid)."""
     _, pm, _, geom_m, s = setup(plate_geom)
     gs, gm = (geometry_data(pm, which, geom_m, s) for which in ("splitter", "mount"))
     sp = plate_solid(gs).val().translate(cq.Vector(0, 0, TOP - pm["plate_t"]))
     mp = plate_solid(gm).val().translate(cq.Vector(0, 0, TOP))
     return [(NAMES["splitter"], "splitter", sp), (NAMES["splitter_mount"], "splitter_mount", mp),
-            (NAMES["splitter_screws"], "splitter_screws", fasteners(pm, gm["holes"]))]
+            (NAMES["splitter_screws"], "splitter_screws",
+             fasteners(pm, [h for h in gm["holes"] if not h["id"].startswith(UNUSED)]))]
 
 
 # ------------------------------------------------------------------ checks

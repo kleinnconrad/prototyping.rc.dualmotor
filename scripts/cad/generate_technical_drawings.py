@@ -149,7 +149,8 @@ def parts():
              end_labels=("End B (rear)", "End A (front)"),
              notes=["The speedrun chassis plate (wide) with the longer motor window "
                     "(drawing RC-SR-CP), with the right motor window mirrored to the left side (x = -40.06 to -16.59, "
-                    "y = 65.63 to 128.90, corner radius 3.0) and the new hole H37 (H09 mirrored, x = -45.33).",
+                    "y = 65.63 to 120.48, corner radius 3.0) and the new hole H37 (H09 mirrored, x = -45.33). Both windows are "
+                    "8.42 shorter than the window of the speedrun plate: they end 3.0 beyond the motors 3652.",
                     "Carbon plate 3.0 mm (owner), 2D milling: outline, windows and holes as in the DXF file "
                     "chassis_plate_dual_motor.dxf; countersinks from the bottom face.",
                     "The holes H11, H12, H14 and H15 are closed (H12 and H15 lie in the new window, the countersinks of "
@@ -302,7 +303,7 @@ def parts():
                     "Screws: countersunk screws M3x10 from below, hex nuts M3 on this plate; the screws of the body posts end "
                     "in the posts.",
                     "Second piece for the rear splitter (End B): the plate turned over, M1 to M3 on H50, H51 and H52 of the "
-                    "chassis plate, P1 and P2 with countersunk screws M3x10 and hex nuts M3 as the joints (no body posts)."]),
+                    "chassis plate, J1 to J5 joints to the rear splitter plate; P1 and P2 are not used there (no body posts)."]),
         dict(key="rear_splitter_plate", folder="cad/dual_motor/rear_splitter", step="rear_splitter_dual_motor_plate.step",
              stem="rear_splitter_dual_motor_plate", title="Rear splitter plate for the dual motor setup", number="RS-P-DM",
              flat=True, frame=(np.eye(3), np.array([0.0, rs_y0, PLATE_T - ss_t])), material="Carbon plate 3.0 mm",
@@ -318,7 +319,7 @@ def parts():
                     "front edge takes the rear end of the chassis plate.",
                     "Countersinks Ø6.2 x 90 deg on the bottom face for countersunk screws M3 (ISO 10642), as the chassis "
                     "plate (second machining step).",
-                    "Holes: J1 to J5, P1 and P2 joints to the mounting plate (countersunk screws M3x10 from below, hex nuts "
+                    "Holes: J1 to J5 joints to the mounting plate (countersunk screws M3x10 from below, hex nuts "
                     "M3 on the mounting plate). Mounting plate: second piece of the mounting plate of the front splitter "
                     "(drawing FS-M-DM), turned over.",
                     "Outer form (owner, 2026-12-19): short plate, 30.0 long behind the rear tyres; front edge 9.9 behind the "

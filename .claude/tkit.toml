@@ -32,7 +32,7 @@ doc_globs = ["*.md", "docs/**/*.md", "cad/dual_motor/readme.md", "cad/dual_motor
 [targets.dual-motor]
 cmd = "uv run python scripts/dual_motor/generate_dual_motor.py --root out/dual_motor --docs out/docs"
 success = "checks: passed"
-summary = ["motor axes", "motor shaft", "valid", "closed holes", "interference check", "clearance", "wrote", "checks"]
+summary = ["motor axes", "motor shaft", "valid", "closed holes", "motor windows", "interference check", "clearance", "wrote", "checks"]
 inputs = [
     "cad/assembly/speedrun_chassis_T410R.step",
     "cad/generic_parts/driveshaft/driveshaft_parameters.json",

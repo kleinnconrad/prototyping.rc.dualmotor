@@ -1,5 +1,5 @@
 {
- "basis": "dual motor setup: speedrun wide (outline from chassis_plate_T410R_speedrun_wide.step; holes, cutouts and thickness from the chassis plate, caliper-corrected: sx=1.00522, sy=1.00609) + motor window +10 mm toward End A; second motor window on the left side (mirrored), new hole H37 (H09 mirrored), holes H11, H12, H14, H15 closed (motor window), holes H13, H16, H20 closed (not used); holes H38 to H45 of the 2 battery trays on the outer parts; holes H46 to H49 of the 2 centre shaft supports; rear end extended to y = -16.75 with the shape of the front end, holes H50 to H52 of the rear splitter (H34 to H36 mirrored); carbon plate 3.0 mm, bottom face 1.0 mm below the bottom face of the speedrun plate; outline between the axles extended: full width from y = 64 to 234.5 (5 mm to the tyres)",
+ "basis": "dual motor setup: speedrun wide (outline from chassis_plate_T410R_speedrun_wide.step; holes, cutouts and thickness from the chassis plate, caliper-corrected: sx=1.00522, sy=1.00609) + motor window +10 mm toward End A; motor window 8.42 mm shorter at its end toward End A (3 mm beyond the motors 3652), second motor window on the left side (mirrored), new hole H37 (H09 mirrored), holes H11, H12, H14, H15 closed (motor window), holes H13, H16, H20 closed (not used); holes H38 to H45 of the 2 battery trays on the outer parts; holes H46 to H49 of the 2 centre shaft supports; rear end extended to y = -16.75 with the shape of the front end, holes H50 to H52 of the rear splitter (H34 to H36 mirrored); carbon plate 3.0 mm, bottom face 1.0 mm below the bottom face of the speedrun plate; outline between the axles extended: full width from y = 64 to 234.5 (5 mm to the tyres)",
  "units": "mm",
  "thickness": 3.0,
  "hole_d": 3.2,
@@ -928,26 +928,26 @@
     ],
     "end": [
      40.05794230904577,
-     125.89916792007617
+     117.47999999999999
     ]
    },
    {
     "type": "arc",
     "start": [
      40.05794230904577,
-     125.89916792007617
+     117.47999999999999
     ],
     "mid": [
      39.179262652605416,
-     128.0204882636358
+     119.60132034355962
     ],
     "end": [
      37.05794230904577,
-     128.89916792007617
+     120.47999999999999
     ],
     "center": [
      37.05794230904577,
-     125.89916792007617
+     117.47999999999999
     ],
     "r": 3.0
    },
@@ -955,30 +955,30 @@
     "type": "line",
     "start": [
      37.05794230904577,
-     128.89916792007617
+     120.47999999999999
     ],
     "end": [
      19.58609907400891,
-     128.89916792007617
+     120.47999999999999
     ]
    },
    {
     "type": "arc",
     "start": [
      19.58609907400891,
-     128.89916792007617
+     120.47999999999999
     ],
     "mid": [
      17.464778730449268,
-     128.0204882636358
+     119.60132034355962
     ],
     "end": [
      16.58609907400891,
-     125.89916792007617
+     117.47999999999999
     ],
     "center": [
      19.58609907400891,
-     125.89916792007617
+     117.47999999999999
     ],
     "r": 3.0
    },
@@ -986,7 +986,7 @@
     "type": "line",
     "start": [
      16.58609907400891,
-     125.89916792007617
+     117.47999999999999
     ],
     "end": [
      16.58609907400891,
@@ -1180,26 +1180,26 @@
     ],
     "end": [
      -40.05794230904577,
-     125.89916792007617
+     117.47999999999999
     ]
    },
    {
     "type": "arc",
     "start": [
      -40.05794230904577,
-     125.89916792007617
+     117.47999999999999
     ],
     "mid": [
      -39.179262652605416,
-     128.0204882636358
+     119.60132034355962
     ],
     "end": [
      -37.05794230904577,
-     128.89916792007617
+     120.47999999999999
     ],
     "center": [
      -37.05794230904577,
-     125.89916792007617
+     117.47999999999999
     ],
     "r": 3.0
    },
@@ -1207,30 +1207,30 @@
     "type": "line",
     "start": [
      -37.05794230904577,
-     128.89916792007617
+     120.47999999999999
     ],
     "end": [
      -19.58609907400891,
-     128.89916792007617
+     120.47999999999999
     ]
    },
    {
     "type": "arc",
     "start": [
      -19.58609907400891,
-     128.89916792007617
+     120.47999999999999
     ],
     "mid": [
      -17.464778730449268,
-     128.0204882636358
+     119.60132034355962
     ],
     "end": [
      -16.58609907400891,
-     125.89916792007617
+     117.47999999999999
     ],
     "center": [
      -19.58609907400891,
-     125.89916792007617
+     117.47999999999999
     ],
     "r": 3.0
    },
@@ -1238,7 +1238,7 @@
     "type": "line",
     "start": [
      -16.58609907400891,
-     125.89916792007617
+     117.47999999999999
     ],
     "end": [
      -16.58609907400891,

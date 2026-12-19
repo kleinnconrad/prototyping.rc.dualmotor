@@ -4,8 +4,8 @@
   symmetric: the tall part with the long holes of the motor shaft and of the motor screws on both sides of the bearing
   seat; the hook beside the bearing seat is replaced by the mirrored tall part. Plate 6.0 mm at y = 59.48 to 65.48 mm,
   bearing seat and cap unchanged. Threads M3 from below on H09, H10 and a new hole H37 (H09 mirrored). Aluminium 7075.
-* Chassis plate: speedrun chassis plate (wide) with the longer motor window, plus the mirrored motor window on the
-  left side (-x) and the new hole H37. The holes H12 and H15 lie in the new window; the holes H11 and H14 keep a thin
+* Chassis plate: speedrun chassis plate (wide) with the longer motor window, shortened so that it ends 3.0 mm beyond
+  the motors 3652 (owner, 2026-12-19), plus the mirrored motor window on the left side (-x) and the new hole H37. The holes H12 and H15 lie in the new window; the holes H11 and H14 keep a thin
   wall only and their countersinks open into the window: these 4 holes are closed. The holes H13, H16 and H20 are not
   used in the dual motor setup and are closed as well (owner, 2026-12-15). Carbon plate 3.0 mm (owner,
   2026-12-15; the speedrun plate is aluminium 6082, 2.0 mm): the top face stays at z = 2.0, the bottom face lies at
@@ -104,6 +104,10 @@ SUPPORT_HOLES = [{"id": "H46", "x": -4.5, "y": 112.0}, {"id": "H47", "x": -4.5, 
 # bulkheads (MIRROR_HOLES: screws of the lower bulkheads End B and End A). New holes H50, H51, H52 = H34, H35, H36
 # mirrored, so the mounting plate of the front splitter fits at End B (generate_rear_splitter_dual_motor.py).
 MIRROR_HOLES = ("H03", "H30")
+# Motor windows (owner, 2026-12-19: the car runs motors 3652, so the windows are shorter): the window of the speedrun
+# plate (+10 mm toward End A for longer motors) ends WINDOW_CLEAR beyond the end of the motors (owner: 3 mm clearance
+# with the motors 3652 installed); its end toward End A is moved toward End B for this.
+WINDOW_CLEAR = 3.0
 REAR_MOUNT_HOLES = {"H50": "H34", "H51": "H35", "H52": "H36"}
 NEW_IDS = {"H37"} | {h["id"] for h in BATTERY_HOLES + SUPPORT_HOLES} | set(REAR_MOUNT_HOLES)
 # Outline (owner, 2026-12-16: the plate covers more of the space between the axles and keeps enough clearance to the
@@ -273,13 +277,30 @@ def rear_end(g0, narrow):
     return narrow[:4] + fillet_chain(pts, (arc1["r"], arc2["r"], arc2["r"], arc1["r"])) + narrow[7:]
 
 
-def dual_plate_geometry():
-    """Geometry data of the chassis plate with the longer motor window, the mirrored window, H37, the holes of the
-    battery trays and without the closed holes. Returns (geometry of the dual motor setup, original geometry)."""
+def shortened_window(contour, d):
+    """Motor window with its end toward End A moved by d toward End B (primitives of the speedrun plate)."""
+    ys = [q[k][1] for q in contour for k in ("start", "end")]
+    y_mid = (min(ys) + max(ys)) / 2
+    out = []
+    for q in contour:
+        m = dict(q)
+        for key in ("start", "mid", "end", "center"):
+            if key in m and m[key][1] > y_mid:
+                m[key] = [m[key][0], m[key][1] - d]
+        out.append(m)
+    return out
+
+
+def dual_plate_geometry(motor_end):
+    """Geometry data of the chassis plate with the motor window that ends WINDOW_CLEAR beyond the end of the motors
+    (motor_end: y), the mirrored window, H37, the holes of the battery trays and without the closed holes. Returns
+    (geometry of the dual motor setup, original geometry)."""
     with open(PLATE_GEOM, encoding="utf-8") as f:
         g0 = json.load(f)
     g = json.loads(json.dumps(g0))
-    g["basis"] = ("dual motor setup: " + g0["basis"] + "; second motor window on the left side (mirrored), new hole H37 (H09 "
+    shorter = max(q["end"][1] for q in g0["cutouts"]["window"]) - (motor_end + WINDOW_CLEAR)
+    assert shorter >= 0, "the motor window of the speedrun plate ends before the motors"
+    g["basis"] = ("dual motor setup: " + g0["basis"] + f"; motor window {shorter:.2f} mm shorter at its end toward End A ({WINDOW_CLEAR:g} mm beyond the motors 3652), second motor window on the left side (mirrored), new hole H37 (H09 "
                   "mirrored), holes H11, H12, H14, H15 closed (motor window), holes H13, H16, H20 closed (not used); holes H38 to H45 of the 2 battery trays on the outer parts; holes H46 "
                   "to H49 of the 2 centre shaft supports; rear end extended to y = "
                   f"{mirror_y(g0) - max(q['end'][1] for q in g0['outline']):.2f} with the shape of the front end, holes "
@@ -287,7 +308,8 @@ def dual_plate_geometry():
                   "plate 3.0 mm, bottom face 1.0 mm below the bottom face of the speedrun plate; outline between the "
                   f"axles extended: full width from y = {REAR_EDGE[1]:g} to {FRONT_EDGE[1]:g} (5 mm to the tyres)")
     g["outline"] = plate_outline(g0)
-    g["cutouts"]["window_left"] = mirrored_contour(g0["cutouts"]["window"])
+    g["cutouts"]["window"] = shortened_window(g0["cutouts"]["window"], shorter)
+    g["cutouts"]["window_left"] = mirrored_contour(g["cutouts"]["window"])
     g["thickness"] = PLATE_THICKNESS
     g["holes"] = ([h for h in g0["holes"] if h["id"] not in CLOSED_HOLES + UNUSED_HOLES] + [dict(NEW_HOLE)]
                   + [dict(h) for h in BATTERY_HOLES + SUPPORT_HOLES])
@@ -677,7 +699,8 @@ def build_and_check(out):
     x0, x1 = motor_axis_range(p)
     assert x0 <= centre <= x1, f"motor axis {centre:.2f} outside the range {x0:.2f} to {x1:.2f}"
     single, dual, cap = motor_mount_solid(p, lay), dual_mount_solid(p, lay), motor_mount_cap_solid(p, lay)
-    geom, geom0 = dual_plate_geometry()
+    motor_end = lay["mount"][1] + MOTOR_L                         # end of the motors (y)
+    geom, geom0 = dual_plate_geometry(motor_end)
     plate = plate_solid(geom).val().translate(cq.Vector(0, 0, PLATE_T - PLATE_THICKNESS))   # top face at z = PLATE_T
     plate0 = plate_solid(geom0).val()
     motors = motor_parts(p, lay, 1, centre) + motor_parts(p, lay, -1, centre)
@@ -708,6 +731,11 @@ def build_and_check(out):
     walls = {h["id"]: wx0 - h["x"] - geom["hole_d"] / 2 for h in geom0["holes"]
              if h["id"] in CLOSED_HOLES and h["x"] < wx0}
     print("closed holes: " + ", ".join(f"{h} wall {w:.2f} mm" for h, w in walls.items()) + "; the others lie in the window")
+    win_clear = wy1 - motor_end
+    win_shorter = max(q["end"][1] for q in geom0["cutouts"]["window"]) - wy1
+    print(f"motor windows: y = {wy0:.2f} to {wy1:.2f} mm ({wy1 - wy0:.2f} mm long, {win_shorter:.2f} mm shorter than the "
+          f"window of the speedrun plate); end of the motors ({MOTOR_L:g} mm) at y = {motor_end:.2f} mm: the windows reach "
+          f"{win_clear:.2f} mm beyond it (required {WINDOW_CLEAR:g} mm)")
     # assembly: chassis plate and dual motor mount instead of the parts of the speedrun chassis, motors added
     parts = []
     import generate_front_splitter_dual_motor as FSD
@@ -754,6 +782,8 @@ def build_and_check(out):
           f"{worst:.4f} mm3")
     names = {q[0]: q[2] for q in parts}
     errors = [f"interference {worst:.4f} mm3"] if worst > 1e-4 else []
+    if win_clear < WINDOW_CLEAR - 1e-6:
+        errors.append(f"motor windows {win_clear:.2f} mm beyond the end of the motors (required {WINDOW_CLEAR:g} mm)")
     wheel, wheel_errors = wheel_clearance(names, geom, geom0)
     errors += wheel_errors
     for item, side, d, need, (wx, wy) in wheel:
@@ -791,7 +821,9 @@ def build_and_check(out):
         f"{BACKLASH:.2f} mm backlash. Usable range of the long holes per side: {x0:.2f} to {x1:.2f} mm. Both motors "
         f"turn in the same direction.",
         f"* Chassis plate (carbon 3.0 mm): left motor window = right window mirrored (x = {wx0:.2f} to {wx1:.2f} mm, y = "
-        f"{wy0:.2f} to {wy1:.2f} mm). {closed.replace(', ', ' and ')} lie in the window; {thin} keep walls of "
+        f"{wy0:.2f} to {wy1:.2f} mm). Both windows are {win_shorter:.2f} mm shorter than the window of the speedrun plate "
+        f"(motors 3652) and reach {win_clear:.2f} mm beyond the end of the motors. "
+        f"{closed.replace(', ', ' and ')} lie in the window; {thin} keep walls of "
         f"{' and '.join(f'{w:.2f}' for w in walls.values())} mm and their countersinks open into the window: these {len(CLOSED_HOLES)} holes "
         f"are closed. {', '.join(UNUSED_HOLES[:-1])} and {UNUSED_HOLES[-1]} are not used and closed. New holes H38 to H45 for the 2 battery trays on the outer parts (x = +-{TRAY_HOLES_X[0]:g} and "
         f"+-{TRAY_HOLES_X[1]:g} mm, y = {TRAY_HOLES_Y[0]:g} and {TRAY_HOLES_Y[1]:g} mm), H46 to H49 for the 2 centre "
