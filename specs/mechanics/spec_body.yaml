@@ -1,0 +1,44 @@
+spec:
+  meta:
+    brand: ZooRacing
+    model: Hellcat
+    type: Body shell of the dual motor setup
+    vehicle_class: 1:10 On-Road Touring Car
+    width_mm: 190
+    wheelbase_mm: 258
+    material: Polycarbonate (Lexan)
+    material_thickness_mm: 0.7
+    decision_status: 'Owner, 2026-12-19: the car with the dual motor setup keeps the body shell of the speedrun car,
+      the ZooRacing Hellcat (spec_body of the repository prototyping.rc.speedrun; values copied from there). The body
+      shell Carten NHA901 (M3 GT2 TC body, 190 mm) was considered and rejected: it is not wide enough.'
+    shopping_item:
+      add_to_list: true
+      item_name: ZooRacing Hellcat 190mm Touring Car Body (0.7mm Regular)
+      category: Body & Aerodynamics
+      reference_link: Search at RC-KleinKram or Tonisport for 'ZooRacing Hellcat
+        0.7mm'
+      estimated_price_eur: 32.9
+  properties:
+    aerodynamic_features:
+      front: Low-drawn nose and gentle hood angle reduce dynamic pressure
+        and prevent lift.
+      roofline: Flat sloping roof guides the air laminar and undisturbed to the
+        rear wing.
+      rear_wing: Included high-downforce wing provides absolutely necessary rear stability
+        at high speed.
+    fit_on_the_car:
+      wheelbase_of_the_car_mm: 257.5
+      front_edge: 'Edge of the body at the front in the top view: measured in a top view photo of the owner with the body
+        on the speedrun car (2026-12-04; body_edge in
+        cad/dual_motor/front_splitter/front_splitter_dual_motor_parameters.json, copy of the speedrun value). Half width
+        98.4 mm beside the front tyres, front point 397.7 mm from End B of the speedrun chassis plate. The front splitter
+        follows this edge, approx. 10 mm outside it at the front and 4 mm at the sides.'
+      rear_edge: 'Not measured. The rear splitter is a short plate behind the rear tyres with the width of the front
+        splitter (cad/dual_motor/docs/rear_splitter.md).'
+      body_posts: 'Front: 2 posts on the mounting plate of the front splitter (65.6 mm apart). Rear: on the rear shock
+        tower (stock).'
+    open_points:
+      rear_edge: 'To be checked on the car before the rear splitter plate is ordered: width of the rear splitter against
+        the edge of the body behind the rear tyres (paper template of the outline).'
+      height: 'The splitter plates reach beyond the edge of the body: the lower edge of the body has to lie above the top
+        faces of the plates (z = 2.0 mm in chassis plate coordinates).'

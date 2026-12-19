@@ -11,7 +11,9 @@
   2026-12-15; the speedrun plate is aluminium 6082, 2.0 mm): the top face stays at z = 2.0, the bottom face lies at
   z = -1.0, so all parts on the plate keep their positions. Holes H38 to H45 for the 2 battery trays on the outer
   parts of the plate (generate_battery_trays_dual_motor.py), holes H46 to H49 for the 2 centre shaft supports
-  (generate_shaft_support_dual_motor.py).
+  (generate_shaft_support_dual_motor.py). Rear end (owner, 2026-12-19): extended beyond the lower bulkhead End B with
+  the shape of the front end, holes H50 to H52 (H34 to H36 mirrored) for the mounting plate of the rear splitter
+  (generate_rear_splitter_dual_motor.py).
 * 2 motors Hobbywing QuicRun 3652SL G2 4000KV (simple bodies: can 36 x 52 mm, shaft 3.175 mm;
   specs/electronics/brushless_combo)
   with pinions 47T 48DP (Robinson Racing RRP1347; simplified tooth profile as the spur gear) on the spur gear 64T Kimbrough KIM300 (plastic; the
@@ -26,7 +28,8 @@ Outputs (below cad/dual_motor, or the root folder given with --root; paths.py):
 * assembly/dual_motor_assembly.step: assembly of the speedrun chassis (cad/assembly/speedrun_chassis_T410R.step) with
   the chassis plate, the dual motor mount instead of the motor mount, the spur gear 64T instead of the spur gear 72T,
   the 2 motors, motor shafts and pinions and the
-  front splitter of the dual motor setup (generate_front_splitter_dual_motor.py) instead of the speedrun splitter and
+  front splitter of the dual motor setup (generate_front_splitter_dual_motor.py) instead of the speedrun splitter, the
+  rear splitter (generate_rear_splitter_dual_motor.py) and
   the centre shaft support of the dual motor setup (generate_shaft_support_dual_motor.py) instead of the speedrun
   support
 * docs/dual_motor_drawing.png (in the root directory of the repository, or in the folder given with --docs; not a
@@ -95,7 +98,14 @@ BATTERY_HOLES = [{"id": f"H{38 + 4 * k + j}", "x": sx * xh, "y": yh}
 # combos take 39.8 mm along the car; owner, 2026-12-16).
 SUPPORT_HOLES = [{"id": "H46", "x": -4.5, "y": 112.0}, {"id": "H47", "x": -4.5, "y": 128.0},
                  {"id": "H48", "x": -4.5, "y": 159.0}, {"id": "H49", "x": -4.5, "y": 175.0}]
-NEW_IDS = {"H37"} | {h["id"] for h in BATTERY_HOLES + SUPPORT_HOLES}
+# Rear end (owner, 2026-12-19: the rear splitter is mounted as the front splitter, so the plate gets the same 3
+# mounting holes at End B as at End A): the narrow part at End B is extended beyond the lower bulkhead with the shape of
+# the front end (H34, H35, H36 in front of the lower bulkhead End A), mirrored on the line in the middle between the 2
+# bulkheads (MIRROR_HOLES: screws of the lower bulkheads End B and End A). New holes H50, H51, H52 = H34, H35, H36
+# mirrored, so the mounting plate of the front splitter fits at End B (generate_rear_splitter_dual_motor.py).
+MIRROR_HOLES = ("H03", "H30")
+REAR_MOUNT_HOLES = {"H50": "H34", "H51": "H35", "H52": "H36"}
+NEW_IDS = {"H37"} | {h["id"] for h in BATTERY_HOLES + SUPPORT_HOLES} | set(REAR_MOUNT_HOLES)
 # Outline (owner, 2026-12-16: the plate covers more of the space between the axles and keeps enough clearance to the
 # wheels; in doubt more clearance). The narrow parts at both ends (bulkheads, pivot blocks) are those of the speedrun
 # plate; its 4 slanted edges are replaced by 2 edges per corner (right side, the left side is the mirror image):
@@ -231,7 +241,36 @@ def plate_outline(g0):
     chain = [rear0, (xr, REAR_CORNER_Y), REAR_EDGE, (side, REAR_EDGE[1]), (side, FRONT_EDGE[1]), FRONT_EDGE,
              (xf, FRONT_SLANT - xf), front0]
     right = fillet_chain(chain, OUTLINE_RADII)
-    return o[4:15] + right + o[24:39] + mirrored_chain(right)
+    return rear_end(g0, o[4:15]) + right + o[24:39] + mirrored_chain(right)
+
+
+def mirror_y(g0):
+    """Sum s of the y positions of MIRROR_HOLES: y -> s - y maps End A to End B (line in the middle between the lower
+    bulkheads)."""
+    hy = {h["id"]: h["y"] for h in g0["holes"]}
+    return hy[MIRROR_HOLES[0]] + hy[MIRROR_HOLES[1]]
+
+
+def rear_end(g0, narrow):
+    """Narrow part of the plate at End B (primitives of the speedrun plate, counterclockwise from the left side to the
+    right side) with the rear end extended: the 2 corners and the end edge are replaced by the shape of the front end
+    of the plate (side edges, 2 slanted edges, short end edge, the same radii), mirrored to End B with mirror_y. The
+    side edges of the speedrun plate stay separate primitives (plan view check: changed edges)."""
+    s = mirror_y(g0)
+    nose = [q for q in g0["outline"] if min(q["start"][1], q["end"][1]) > 285.0
+            and max(abs(q["start"][0]), abs(q["end"][0])) < 25.0]
+    side, arc1, slant, arc2, end = nose[:5]                    # right side of the front end, counterclockwise
+    assert [q["type"] for q in nose[:5]] == ["line", "arc", "line", "arc", "line"] and side["start"][0] > 0, \
+        "front end of the chassis plate"
+    old = [i for i, q in enumerate(narrow) if max(q["start"][1], q["end"][1]) < 3.1]
+    assert old == [4, 5, 6], "rear end of the speedrun chassis plate"
+    xs, y3 = narrow[7]["start"]                                # right side edge of the narrow part at End B
+    (ax, ay), (bx, by) = slant["start"], slant["end"]
+    y1 = ay + (xs - ax) * (by - ay) / (bx - ax)                # slanted edge at the side edge of End B
+    ye = end["start"][1]
+    x2 = ax + (ye - ay) * (bx - ax) / (by - ay)                # slanted edge at the end edge
+    pts = [(-xs, y3), (-xs, s - y1), (-x2, s - ye), (x2, s - ye), (xs, s - y1), (xs, y3)]
+    return narrow[:4] + fillet_chain(pts, (arc1["r"], arc2["r"], arc2["r"], arc1["r"])) + narrow[7:]
 
 
 def dual_plate_geometry():
@@ -242,7 +281,9 @@ def dual_plate_geometry():
     g = json.loads(json.dumps(g0))
     g["basis"] = ("dual motor setup: " + g0["basis"] + "; second motor window on the left side (mirrored), new hole H37 (H09 "
                   "mirrored), holes H11, H12, H14, H15 closed (motor window), holes H13, H16, H20 closed (not used); holes H38 to H45 of the 2 battery trays on the outer parts; holes H46 "
-                  "to H49 of the 2 centre shaft supports; carbon "
+                  "to H49 of the 2 centre shaft supports; rear end extended to y = "
+                  f"{mirror_y(g0) - max(q['end'][1] for q in g0['outline']):.2f} with the shape of the front end, holes "
+                  "H50 to H52 of the rear splitter (H34 to H36 mirrored); carbon "
                   "plate 3.0 mm, bottom face 1.0 mm below the bottom face of the speedrun plate; outline between the "
                   f"axles extended: full width from y = {REAR_EDGE[1]:g} to {FRONT_EDGE[1]:g} (5 mm to the tyres)")
     g["outline"] = plate_outline(g0)
@@ -250,6 +291,9 @@ def dual_plate_geometry():
     g["thickness"] = PLATE_THICKNESS
     g["holes"] = ([h for h in g0["holes"] if h["id"] not in CLOSED_HOLES + UNUSED_HOLES] + [dict(NEW_HOLE)]
                   + [dict(h) for h in BATTERY_HOLES + SUPPORT_HOLES])
+    front, s = {h["id"]: h for h in g0["holes"]}, mirror_y(g0)
+    g["holes"] += [{"id": new, "x": front[src]["x"], "y": round(s - front[src]["y"], 3)}
+                   for new, src in REAR_MOUNT_HOLES.items()]
     return g, g0
 
 
@@ -479,7 +523,8 @@ def drawing(path, r):
     ax.text(bb.xmax + 1.5, m0 - 1.0, "dual motor\nmount", ha="left", va="top", fontsize=7)
     ids = {h["id"] for h in geom["holes"]}
     drawn = [(q["x"], q["y"]) for q in geom["holes"] if q["y"] <= 236]
-    for h in g0["holes"] + [dict(NEW_HOLE)] + [dict(q) for q in BATTERY_HOLES + SUPPORT_HOLES]:
+    for h in (g0["holes"] + [dict(NEW_HOLE)] + [dict(q) for q in BATTERY_HOLES + SUPPORT_HOLES]
+              + [q for q in geom["holes"] if q["id"] in REAR_MOUNT_HOLES]):
         if h["y"] > 236:
             continue
         x, y = h["x"], h["y"]
@@ -519,10 +564,10 @@ def drawing(path, r):
                 (-98, 160), fontsize=7.5, color="#c0392b", arrowprops=dict(arrowstyle="-", lw=0.6, color="#c0392b"))
     ax.text(-98, 236, "outer parts: 2 battery trays,\nholes H38 to H45 (new)", fontsize=7.5, va="top", color="#1e8449")
     ax.set_xlim(-102, 102)
-    ax.set_ylim(-4, 238)
+    ax.set_ylim(-22, 238)
     ax.set_aspect("equal")
     ax.grid(True, color="#eeeeee", lw=0.5)
-    ax.set_title("Chassis plate, y = 0 to 236 mm, top view", fontsize=10, loc="left")
+    ax.set_title("Chassis plate, y = -17 to 236 mm, top view", fontsize=10, loc="left")
     ax.set_xlabel("x [mm] (+ right side)", fontsize=8)
     ax.set_ylabel("y [mm] (End B at y = 0)", fontsize=8)
     # ---- notes: headings and items ("* ...")
@@ -667,7 +712,8 @@ def build_and_check(out):
     parts = []
     import generate_front_splitter_dual_motor as FSD
     import generate_shaft_support_dual_motor as SSD
-    splitter = FSD.car_parts(PA.plate_geom(out))
+    import generate_rear_splitter_dual_motor as RSD
+    splitter = FSD.car_parts(PA.plate_geom(out)) + RSD.car_parts(PA.plate_geom(out))
     support = SSD.car_parts(PA.plate_geom(out))
     for nm, s, col in read_assembly(ASSEMBLY):
         if nm.startswith(BUILD_BATTERY):
@@ -750,11 +796,14 @@ def build_and_check(out):
         f"are closed. {', '.join(UNUSED_HOLES[:-1])} and {UNUSED_HOLES[-1]} are not used and closed. New holes H38 to H45 for the 2 battery trays on the outer parts (x = +-{TRAY_HOLES_X[0]:g} and "
         f"+-{TRAY_HOLES_X[1]:g} mm, y = {TRAY_HOLES_Y[0]:g} and {TRAY_HOLES_Y[1]:g} mm), H46 to H49 for the 2 centre "
         f"shaft supports (x = {SUPPORT_HOLES[0]['x']:g} mm, y = " + ", ".join(f"{h['y']:g}" for h in SUPPORT_HOLES) + " mm). "
+        f"Rear end: extended to y = {min(q['end'][1] for q in geom['outline']):.2f} mm with the shape of the front end; "
+        f"new holes {', '.join(REAR_MOUNT_HOLES)} for the mounting plate of the rear splitter "
+        f"({', '.join(REAR_MOUNT_HOLES.values())} mirrored to End B). "
         f"Outline: the corners between the axles are extended, full width from y = {REAR_EDGE[1]:g} to "
         f"{FRONT_EDGE[1]:g} mm (speedrun plate: {side0['start'][1]:.1f} to {side0['end'][1]:.1f} mm).",
         "Checks",
         f"* No overlap of the new or changed parts (plate, mount, spur gear, 2 motors, 2 shafts, 2 pinions, front "
-        f"splitter, 2 centre shaft supports) with the "
+        f"splitter, rear splitter, 2 centre shaft supports) with the "
         f"{len(parts) - len(new)} other parts of the assembly (largest {worst:.4f} mm3).",
         f"* Wheel clearance of the chassis plate (plan view): {tyre_min:.2f} mm to the tyres (front tyres turned "
         f"+-{STEER:g} deg; required {TYRE_CLEAR:g} mm), {part_min:.2f} mm from the changed edges to the parts that move "

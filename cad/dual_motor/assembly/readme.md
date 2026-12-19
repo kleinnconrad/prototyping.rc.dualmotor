@@ -9,7 +9,7 @@
 
 ## Overview
 * Assembly drawing of the speedrun chassis with the dual motor setup: views and main dimensions, one sheet A3, first angle projection, scale 1:2.
-* The views are projected from the assembly STEP file and the STEP files of the 2 battery trays (hidden line removal) and show 207 parts. Not shown: the bodies of the electronics layout (ESCs, batteries, wires, receiver), which are not part of the build. All dimensions are read from the model.
+* The views are projected from the assembly STEP file and the STEP files of the 2 battery trays (hidden line removal) and show 210 parts. Not shown: the bodies of the electronics layout (ESCs, batteries, wires, receiver), which are not part of the build. All dimensions are read from the model.
 * Views: side view from the left side of the car (End A left), top view below it, view from End A (front) right of it.
 * The wheels are not modelled. The side view shows the tyres as phantom lines and the ground, from which the ride height is measured. Heights are measured from z = 0, the bottom face of the speedrun chassis plate (the carbon chassis plate of the dual motor setup lies at z = -1.0 to 2.0).
 * Description of the parts, status and check results: [dual motor setup](../readme.md). Technical drawings of the parts: readme of the directory of each part.
@@ -18,13 +18,13 @@
 ## Main dimensions
 | Dimension | Value | Reference |
 |:---|:---|:---|
-| Overall length | 421.1 mm | Sway bar holder (End B) to front splitter plate (dual motor) (End A) |
-| Overall width | 205.4 mm | Front splitter plate (dual motor) |
+| Overall length | 452.6 mm | Rear splitter plate (dual motor) (End B) to front splitter plate (dual motor) (End A) |
+| Overall width | 205.4 mm | Front splitter plate (dual motor), rear splitter plate (dual motor) |
 | Width of the chassis plate | 200.0 mm | Chassis plate |
 | Overall height | 61.5 mm | From z = 0 to the top of the rear shock tower |
 | Wheelbase | 257.5 mm | Axle axes at the outer faces of the hex hubs |
 | Front overhang | 122.8 mm | Front axle axis to the front splitter plate (dual motor) |
-| Rear overhang | 40.8 mm | Rear axle axis to the sway bar holder |
+| Rear overhang | 72.4 mm | Rear axle axis to the rear splitter plate (dual motor) |
 | Track front (End A) | 177.7 mm | Outer face to outer face of the hex hubs |
 | Track rear (End B) | 173.7 mm | Outer face to outer face of the hex hubs |
 | Axle height front | 23.9 mm | From z = 0 |

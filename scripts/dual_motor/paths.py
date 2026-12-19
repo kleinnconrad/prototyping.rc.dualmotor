@@ -13,6 +13,7 @@ PLATE = "chassis_plate/chassis_plate_dual_motor"                 # + .step, .stl
 MOUNT = "motor_mount/dual_motor_mount"                            # + .step, .stl
 TRAY = "battery_tray/battery_tray_dual_motor"                     # + _left / _right .step, .stl
 SPLITTER = "front_splitter/front_splitter_dual_motor"             # + _plate / _mounting_plate .step, .stl, .dxf
+REAR_SPLITTER = "rear_splitter/rear_splitter_dual_motor"         # + _plate .step, .stl, .dxf, _geometry.json
 SUPPORT = "shaft_support/shaft_support_dual_motor"               # + _1, _2 (supports), _sleeve_half: .step, .stl
 SPEED_PINION = "speed_pinion/speed_pinion_dual_motor"           # + .step, .stl, .dxf (tooth profile)
 ASSEMBLY = "assembly/dual_motor_assembly.step"
@@ -22,6 +23,7 @@ ELECTRONICS = "dual_motor_electronics.png"                        # wiring diagr
 Y_HARNESS = "dual_motor_y_harness.svg"                            # schematic of the Y harness, in DOCS
 TRAY_PARAMS = os.path.join(ROOT, "battery_tray", "battery_tray_dual_motor_parameters.json")
 SPLITTER_PARAMS = os.path.join(ROOT, "front_splitter", "front_splitter_dual_motor_parameters.json")
+REAR_SPLITTER_PARAMS = os.path.join(ROOT, "rear_splitter", "rear_splitter_dual_motor_parameters.json")
 SUPPORT_PARAMS = os.path.join(ROOT, "shaft_support", "shaft_support_dual_motor_parameters.json")
 SPEED_PINION_PARAMS = os.path.join(ROOT, "speed_pinion", "speed_pinion_dual_motor_parameters.json")
 

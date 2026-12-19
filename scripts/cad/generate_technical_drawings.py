@@ -1,5 +1,6 @@
 """Technical drawings of the parts of the dual motor setup: dual motor mount, chassis plate, centre shaft support,
-battery tray and front splitter (plate and mounting plate), and a readme.md per part directory that shows the sheets.
+battery tray, front splitter (plate and mounting plate) and rear splitter (plate), and a readme.md per part directory
+that shows the sheets.
 
 Reduced copy of scripts/cad/generate_technical_drawings.py of the repository prototyping.rc.speedrun: the drawing
 functions and the readme of each directory as there, the part definitions contain the parts of the dual motor setup
@@ -18,7 +19,8 @@ Usage (from the root directory of the repository, after scripts/dual_motor/gener
     python scripts/cad/generate_technical_drawings.py [--part KEY]
 
 Outputs: <part>_technical_drawing.pdf and <part>_technical_drawing_sheet_1.png / _sheet_2.png in the directory of
-each part (cad/dual_motor/motor_mount, chassis_plate, shaft_support, battery_tray, front_splitter) and readme.md in
+each part (cad/dual_motor/motor_mount, chassis_plate, shaft_support, battery_tray, front_splitter, rear_splitter) and
+readme.md in
 each of these directories (only if all parts of the directory are drawn in the run). The assembly drawing of the
 whole car: scripts/dual_motor/generate_assembly_drawing_dual_motor.py.
 
@@ -85,6 +87,12 @@ def splitter_names(name, folder="cad/dual_motor/front_splitter", y0=317.982):
 
 
 SPLITTER_Y0 = 317.982           # holes H34 and H35 of the chassis plate (frame origin of the front splitter)
+
+
+def rear_splitter_y0(path="cad/dual_motor/chassis_plate/chassis_plate_dual_motor_geometry.json"):
+    """y of the holes H50 and H51 of the chassis plate (frame origin of the rear splitter)."""
+    with open(path, encoding="utf-8") as f:
+        return {h["id"]: h["y"] for h in json.load(f)["holes"]}["H50"]
 PLATE_T = 2.0                   # top face of the chassis plate (z); the carbon plate lies at z = -1.0 to 2.0
 
 
@@ -116,6 +124,7 @@ def parts():
     bt_top = btp["floor_t"] + btp["wall"][1]                                 # top of the side walls above the plate
     bt_hd, bt_depth = btp["screw_hole"]
     bt_reach = 8.0 - ss_t                                                    # countersunk screws M3x8 through the plate
+    rs_y0 = rear_splitter_y0()                                               # rear splitter: frame origin (H50, H51)
     return [
         dict(key="dual_motor_mount", folder="cad/dual_motor/motor_mount", step="dual_motor_mount.step",
              stem="dual_motor_mount", title="Dual motor mount", number="DM-M", material="EN AW-7075-T6",
@@ -147,6 +156,9 @@ def parts():
                     "H11 and H14 would open into it). The holes H13, H16 and H20 are closed (not used in the dual motor "
                     "setup). New holes H38 to H45 for the 2 battery trays on the outer parts and "
                     "H46 to H49 for the 2 centre shaft supports.",
+                    "Rear end (End B): extended beyond the lower bulkhead with the shape of the front end; new holes H50, "
+                    "H51 and H52 for the mounting plate of the rear splitter (H34, H35 and H36 mirrored on the line in the "
+                    "middle between the lower bulkheads, y = 154.433).",
                     "Countersinks Ø6.2 x 90 deg on the bottom face for countersunk screws M3 (ISO 10642). Hole names as "
                     "in the geometry data of the plate."]),
         dict(key="shaft_support", folder="cad/dual_motor/shaft_support", step="shaft_support_dual_motor_1.step",
@@ -269,15 +281,15 @@ def parts():
                     "plate (second machining step).",
                     "Holes: J1 to J5 joints to the mounting plate (countersunk screws M3x10 from below, hex nuts M3 on the "
                     "mounting plate), P1 and P2 screws of the body posts.",
-                    "Outer form (owner, 2026-12-15): shape of the splitter of the repository prototyping.rc.leanbuild, "
-                    "straight sides and a straight front edge, the outer front corners cut off 40 across and 38 along the "
-                    "car, corner radius 3.0."]),
+                    "Outer form (owner, 2026-12-19): along the edge of the body, approx. 10 outside it at the front and 4 at "
+                    "the rear end of the sides; straight sides and a straight front edge, each outer front corner cut off "
+                    "with 2 slanted edges, corner radius 3.0."]),
         dict(key="front_splitter_mount", folder="cad/dual_motor/front_splitter",
              step="front_splitter_dual_motor_mounting_plate.step", stem="front_splitter_dual_motor_mounting_plate",
              title="Mounting plate of the front splitter for the dual motor setup", number="FS-M-DM", flat=True,
              frame=(np.eye(3), np.array([0.0, SPLITTER_Y0, PLATE_T])), material="Carbon plate 3.0 mm", density=1.6,
-             density_txt="carbon", quantity="1", tol=GENERAL_CNC, edges="edges broken 0.1 to 0.2",
-             status="designed, not manufactured",
+             density_txt="carbon", quantity="2 (front splitter and rear splitter)", tol=GENERAL_CNC,
+             edges="edges broken 0.1 to 0.2", status="designed, not manufactured",
              names=splitter_names("front_splitter_dual_motor_mounting_plate_geometry.json"), label_names=True,
              frame_note="Drawing frame: origin O in the middle between the holes H34 and H35 of the chassis plate, on the "
                         "bottom face of the mounting plate (top face of the chassis plate); axes as in the chassis plate "
@@ -288,7 +300,30 @@ def parts():
                     "H34, H35 and H36 of the chassis plate, J1 to J5 joints to the splitter plate, P1 and P2 body posts "
                     "(the posts stand on this plate).",
                     "Screws: countersunk screws M3x10 from below, hex nuts M3 on this plate; the screws of the body posts end "
-                    "in the posts."]),
+                    "in the posts.",
+                    "Second piece for the rear splitter (End B): the plate turned over, M1 to M3 on H50, H51 and H52 of the "
+                    "chassis plate, P1 and P2 with countersunk screws M3x10 and hex nuts M3 as the joints (no body posts)."]),
+        dict(key="rear_splitter_plate", folder="cad/dual_motor/rear_splitter", step="rear_splitter_dual_motor_plate.step",
+             stem="rear_splitter_dual_motor_plate", title="Rear splitter plate for the dual motor setup", number="RS-P-DM",
+             flat=True, frame=(np.eye(3), np.array([0.0, rs_y0, PLATE_T - ss_t])), material="Carbon plate 3.0 mm",
+             density=1.6, density_txt="carbon", quantity="1", tol=GENERAL_CNC, edges="edges broken 0.1 to 0.2",
+             status="designed, not manufactured",
+             names=splitter_names("rear_splitter_dual_motor_plate_geometry.json", "cad/dual_motor/rear_splitter", rs_y0),
+             label_names=True,
+             frame_note="Drawing frame: origin O in the middle between the holes H50 and H51 of the chassis plate, on the "
+                        "bottom face; axes as in the chassis plate coordinates (the STEP file is in the assembly position: "
+                        f"O = (0, {rs_y0:g}, {PLATE_T - ss_t:g})).",
+             notes=["Carbon plate 3.0 mm, 2D milling: outline and holes as in the DXF file rear_splitter_dual_motor_plate.dxf. "
+                    "The plate is as thick as the chassis plate and lies in its plane (bottom faces flush); the notch in the "
+                    "front edge takes the rear end of the chassis plate.",
+                    "Countersinks Ø6.2 x 90 deg on the bottom face for countersunk screws M3 (ISO 10642), as the chassis "
+                    "plate (second machining step).",
+                    "Holes: J1 to J5, P1 and P2 joints to the mounting plate (countersunk screws M3x10 from below, hex nuts "
+                    "M3 on the mounting plate). Mounting plate: second piece of the mounting plate of the front splitter "
+                    "(drawing FS-M-DM), turned over.",
+                    "Outer form (owner, 2026-12-19): short plate, 30.0 long behind the rear tyres; front edge 9.9 behind the "
+                    "rear tyres, straight sides (width of the front splitter) and a straight rear edge, the outer rear "
+                    "corners cut off 6 across and 6 along the car, corner radius 3.0."]),
         speed_pinion_part(),
     ]
 
@@ -375,7 +410,8 @@ def layout_3d(bb):
 def layout_flat(bb, rotate, edge_view):
     long_, short = (bb.ylen, bb.xlen) if rotate else (bb.xlen, bb.ylen)
     hmax = 168.0 if edge_view else 201.0
-    s = next((s for s in SCALES if long_ * s <= 340 and short * s <= hmax), SCALES[-1])
+    # 345: the chassis plate with the rear end for the rear splitter (342.4 long) stays at 1:1 (speedrun script: 340)
+    s = next((s for s in SCALES if long_ * s <= 345 and short * s <= hmax), SCALES[-1])
     xdir = (0, 1, 0) if rotate else (1, 0, 0)
     h = short * s
     bottom = 74.0 + (hmax - h) / 2 if not edge_view else 80.0
@@ -735,6 +771,8 @@ FOLDERS = {
     "cad/dual_motor/battery_tray": ("Battery trays for the dual motor setup: technical drawing", "../docs/battery_tray.md"),
     "cad/dual_motor/front_splitter": ("Front splitter for the dual motor setup: technical drawings",
                                       "../docs/front_splitter.md"),
+    "cad/dual_motor/rear_splitter": ("Rear splitter for the dual motor setup: technical drawing",
+                                     "../docs/rear_splitter.md"),
     "cad/dual_motor/shaft_support": ("Centre shaft supports for the dual motor setup: technical drawing",
                                      "../docs/shaft_support.md"),
     "cad/dual_motor/speed_pinion": ("Speed pinion 52T for the dual motor setup: technical drawing",
@@ -765,6 +803,13 @@ FOLDER_EXTRA = {
         "| `front_splitter_dual_motor_plate_geometry.json`, `front_splitter_dual_motor_mounting_plate_geometry.json` | "
         "Geometry data of the plates |",
         "| `front_splitter_dual_motor_parameters.json` | Parameters of the front splitter with their sources |"],
+    "cad/dual_motor/rear_splitter": [
+        "| `rear_splitter_dual_motor_plate.stl` | Mesh of the plate |",
+        "| `rear_splitter_dual_motor_plate.dxf` | Outline and holes for the order (2D milling) |",
+        "| `rear_splitter_dual_motor_plate_geometry.json` | Geometry data of the plate |",
+        "| `rear_splitter_dual_motor_parameters.json` | Parameters of the rear splitter with their sources |",
+        "| Mounting plate | Second piece of the mounting plate of the front splitter: drawing and files in "
+        "[`front_splitter`](../front_splitter/readme.md) |"],
     "cad/dual_motor/shaft_support": [
         "| `shaft_support_dual_motor_1.stl` | Mesh of the support (3D print, 2 pieces) |",
         "| `shaft_support_dual_motor_2.step`, `.stl` | Support 2: the same part between the ESCs and the servo mount (assembly position) |",
