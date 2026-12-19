@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.0](https://github.com/kleinnconrad/prototyping.rc.dualmotor/compare/v1.1.0...v1.2.0) (2026-12-19)
+
+
+### Features
+
+* **cad:** front splitter with the outline of 2026-12-15 again ([aa5f81e](https://github.com/kleinnconrad/prototyping.rc.dualmotor/commit/aa5f81e86e6733a561ec54e95eac70052faa6a42))
+
 ## [1.1.0](https://github.com/kleinnconrad/prototyping.rc.dualmotor/compare/v1.0.0...v1.1.0) (2026-12-19)
 
 
