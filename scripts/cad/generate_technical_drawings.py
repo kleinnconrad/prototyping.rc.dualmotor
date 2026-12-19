@@ -288,14 +288,14 @@ def parts():
         dict(key="front_splitter_mount", folder="cad/dual_motor/front_splitter",
              step="front_splitter_dual_motor_mounting_plate.step", stem="front_splitter_dual_motor_mounting_plate",
              title="Mounting plate of the front splitter for the dual motor setup", number="FS-M-DM", flat=True,
-             frame=(np.eye(3), np.array([0.0, SPLITTER_Y0, PLATE_T])), material="Carbon plate 3.0 mm", density=1.6,
+             frame=(np.eye(3), np.array([0.0, SPLITTER_Y0, PLATE_T])), material="Carbon plate 2.0 mm", density=1.6,
              density_txt="carbon", quantity="2 (front splitter and rear splitter)", tol=GENERAL_CNC,
              edges="edges broken 0.1 to 0.2", status="designed, not manufactured",
              names=splitter_names("front_splitter_dual_motor_mounting_plate_geometry.json"), label_names=True,
              frame_note="Drawing frame: origin O in the middle between the holes H34 and H35 of the chassis plate, on the "
                         "bottom face of the mounting plate (top face of the chassis plate); axes as in the chassis plate "
                         f"coordinates (the STEP file is in the assembly position: O = (0, {SPLITTER_Y0:g}, {PLATE_T:g})).",
-             notes=["Carbon plate 3.0 mm, 2D milling: outline and holes as in the DXF file "
+             notes=["Carbon plate 2.0 mm (owner, 2026-12-19; before 3.0 mm), 2D milling: outline and holes as in the DXF file "
                     "front_splitter_dual_motor_mounting_plate.dxf. No countersinks.",
                     "The plate lies on the top faces of the chassis plate and of the splitter plate. Holes: M1 to M3 on "
                     "H34, H35 and H36 of the chassis plate, J1 to J5 joints to the splitter plate, P1 and P2 body posts "

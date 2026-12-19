@@ -1,4 +1,4 @@
-"""Generate the front splitter of the dual motor setup (End A): splitter plate and mounting plate from carbon 3.0 mm.
+"""Generate the front splitter of the dual motor setup (End A): splitter plate (carbon 3.0 mm) and mounting plate (2.0 mm).
 
 Own part, derived from the speedrun front splitter (repository prototyping.rc.speedrun): the same holes and the same
 rear part of the outline (neck beside the front end of the chassis plate, rear edge in front of the front tyres),
@@ -10,10 +10,10 @@ front corner cut off with 2 slanted edges.
 
 * Splitter plate 3.0 mm in the plane of the chassis plate (3.0 mm): bottom faces flush at z = -1.0, top
   faces at z = 2.0 (the top face of the speedrun chassis plate, on which all other parts stand).
-* Mounting plate 3.0 mm on the top faces of the chassis plate and of the splitter plate (z = 2.0 to 5.0); both plates
-  can be cut from one carbon plate.
-* Countersunk screws M3x10 from below with hex nuts M3 on the mounting plate; body posts on the mounting plate (1.0 mm
-  higher than on the speedrun front splitter).
+* Mounting plate 2.0 mm (owner, 2026-12-19; before 3.0 mm) on the top faces of the chassis plate and of the splitter
+  plate (z = 2.0 to 4.0).
+* Countersunk screws M3x10 from below with hex nuts M3 on the mounting plate; body posts on the mounting plate (at the
+  height of the speedrun front splitter).
 
 Checks: no overlap of the plates, the screws and the body posts with each other, with the chassis plate and with the
 parts of the assembly at End A; the edge of the body (top view) inside the outline of the splitter plate. Not checked here: the clearance to the front tyres (the
@@ -73,8 +73,9 @@ def geometry_data(p, which, geom):
     g = FS.geometry(p, which, geom)
     g["basis"] = ("Front splitter plate of the dual motor setup (End A): carbon 3.0 mm in the plane of the chassis plate "
                   "(z = -1.0 to 2.0 in the car), countersinks on the bottom face" if which == "splitter" else
-                  "Mounting plate of the front splitter of the dual motor setup (End A): carbon 3.0 mm on the top faces "
-                  "of the chassis plate and of the splitter plate (z = 2.0 to 5.0 in the car), no countersinks")
+                  f"Mounting plate of the front splitter of the dual motor setup (End A): carbon {p['mount_t']:g} mm on the top "
+                  f"faces of the chassis plate and of the splitter plate (z = {TOP:g} to {TOP + p['mount_t']:g} in the car), "
+                  "no countersinks")
     return g
 
 

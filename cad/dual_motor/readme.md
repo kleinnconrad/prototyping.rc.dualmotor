@@ -26,7 +26,7 @@ This directory contains the CAD model of the dual motor setup on the speedrun ch
 | `chassis_plate` | Chassis plate with 2 motor windows | Carbon 3.0 mm, 2D milling (DXF) |
 | `motor_mount` | Dual motor mount | EN AW-7075-T6, CNC |
 | `battery_tray` | 2 battery trays (left as drawn, right mirrored) | Nylon PA12, MJF 3D print |
-| `front_splitter` | Splitter plate and mounting plate of the front splitter | Carbon 3.0 mm, 2D milling (DXF) |
+| `front_splitter` | Splitter plate and mounting plate of the front splitter | Carbon 3.0 mm (splitter plate) and 2.0 mm (mounting plate), 2D milling (DXF) |
 | `rear_splitter` | Splitter plate of the rear splitter (the mounting plate is the part in `front_splitter`) | Carbon 3.0 mm, 2D milling (DXF) |
 | `shaft_support` | 2 identical centre shaft supports, half of the split sleeve | Nylon PA12, MJF 3D print |
 | `speed_pinion` | 2 optional speed pinions 52T 48dp (identical) | EN AW-7075-T6, CNC, hard anodised |

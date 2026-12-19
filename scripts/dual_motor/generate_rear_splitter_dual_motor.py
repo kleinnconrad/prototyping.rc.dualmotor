@@ -5,7 +5,7 @@ keeps clear of the rear wheels and of the dampers. It is mounted as the front sp
 
 * Splitter plate 3.0 mm in the plane of the chassis plate (z = -1.0 to 2.0), with a notch for the rear end of the
   chassis plate.
-* Mounting plate 3.0 mm on the top faces of the chassis plate and of the splitter plate (z = 2.0 to 5.0): the mounting
+* Mounting plate 2.0 mm on the top faces of the chassis plate and of the splitter plate (z = 2.0 to 4.0): the mounting
   plate of the front splitter (same part, second piece; cad/dual_motor/front_splitter). The chassis plate has the holes
   H50, H51, H52 at End B for it: H34, H35, H36 mirrored on the line in the middle between the lower bulkheads
   (generate_dual_motor.py).
@@ -124,8 +124,8 @@ def geometry_data(pm, which, geom_m, s):
     g["basis"] = ("Rear splitter plate of the dual motor setup (End B): carbon 3.0 mm in the plane of the chassis plate "
                   "(z = -1.0 to 2.0 in the car), countersinks on the bottom face" if which == "splitter" else
                   "Mounting plate of the rear splitter of the dual motor setup (End B): the mounting plate of the front "
-                  "splitter (same part), on the top faces of the chassis plate and of the splitter plate (z = 2.0 to 5.0 "
-                  "in the car), no countersinks")
+                  f"splitter (same part), on the top faces of the chassis plate and of the splitter plate (z = {TOP:g} to "
+                  f"{TOP + pm['mount_t']:g} in the car), no countersinks")
     return g
 
 

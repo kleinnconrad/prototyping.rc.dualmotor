@@ -6,7 +6,7 @@ Part of the [CAD documentation](../readme.md).
 * [Design of the front splitter](#design-of-the-front-splitter)
 * [Checks of the front splitter](#checks-of-the-front-splitter)
 
-* **Description:** front splitter at End A from carbon 3.0 mm, flush with the chassis plate: splitter plate and mounting plate.
+* **Description:** front splitter at End A, flush with the chassis plate: splitter plate from carbon 3.0 mm and mounting plate from carbon 2.0 mm.
 * **Status:** designed, not manufactured. Technical drawings: [front_splitter](../front_splitter/readme.md).
 
 ## Design of the front splitter
@@ -15,9 +15,9 @@ Front splitter of the dual motor setup (owner, 2026-12-15): carbon 3.0 mm, so th
 | Part | Model | Source |
 |:---|:---|:---|
 | Splitter plate | Carbon 3.0 mm in the plane of the chassis plate: bottom faces flush at z = -1.0, top faces at z = 2.0. Outline: straight side at x = ±102.68 mm and straight front edge at y = 407.65 mm up to x = ±23 mm (width and length of the speedrun front splitter); each outer front corner cut off with 2 slanted edges (from the front edge to x = ±80 mm, y = 383 mm, then to the side at y = 350 mm), fitted to the edge of the body offset by 10 mm at the front and 4 mm at the rear end of the sides (largest deviation 1.65 mm); corner radius 3.0 mm; neck beside the front end of the chassis plate with the notch and straight rear edge at y = 330 mm in front of the front tyres, as on the speedrun splitter. Countersinks on the bottom face. 40.43 cm³, 64.7 g. | Owner (thickness, outline along the body), speedrun front splitter (edge of the body, rear edge, holes) |
-| Mounting plate | Carbon 3.0 mm on the top faces of the chassis plate and of the splitter plate (z = 2.0 to 5.0); both plates can be cut from one carbon plate. Holes M1 to M3 on H34, H35 and H36, joints J1 to J5, body posts P1 and P2. 8.91 cm³, 14.3 g. Quantity 2: the second piece (turned over) carries the [rear splitter](rear_splitter.md). | Speedrun front splitter |
-| Screws | Countersunk screws M3x10 from below with hex nuts M3 on the mounting plate (speedrun front splitter: M3x8); the screws of the body posts end in the posts | Derived (2 plates of 3.0 mm and the nut) |
-| Body posts | Stock parts on the mounting plate, 1.0 mm higher than on the speedrun front splitter | Speedrun front splitter |
+| Mounting plate | Carbon 2.0 mm (owner, 2026-12-19: 3 mm is not necessary for the mounting plates; before 3.0 mm) on the top faces of the chassis plate and of the splitter plate (z = 2.0 to 4.0). Holes M1 to M3 on H34, H35 and H36, joints J1 to J5, body posts P1 and P2. 5.94 cm³, 9.5 g. Quantity 2: the second piece (turned over) carries the [rear splitter](rear_splitter.md). | Owner (thickness), speedrun front splitter |
+| Screws | Countersunk screws M3x10 from below with hex nuts M3 on the mounting plate: plate 3.0 mm, mounting plate 2.0 mm and nut 2.4 mm, the screw stands 2.6 mm out of the nut (M3x8: 0.6 mm, within the length tolerances); the screws of the body posts end in the posts | Derived (plates and nut) |
+| Body posts | Stock parts on the mounting plate, at the height of the speedrun front splitter (z = 4.0) | Speedrun front splitter |
 
 ## Checks of the front splitter
 * Check of `generate_front_splitter_dual_motor.py`: no overlap of the plates, the screws and the body posts with each other, with the chassis plate and with the 30 parts of the assembly at End A; the bottom and top faces of the splitter plate and of the chassis plate are flush; the edge of the body lies 9.9 mm inside the outline on the centre line, 5.5 mm at the rear end of the sides and 8.5 to 11.7 mm around the front corners.

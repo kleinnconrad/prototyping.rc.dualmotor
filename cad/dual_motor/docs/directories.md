@@ -33,7 +33,7 @@ Technical drawings for the order (A3, first angle projection; the STEP file is t
 | Centre shaft support (2 identical pieces) | Nylon PA12, MJF 3D print | [shaft_support](../shaft_support/readme.md) |
 | Speed pinion 52T (optional, 2 identical pieces) | Aluminium 7075-T6, CNC, hard anodised | [speed_pinion](../speed_pinion/readme.md) |
 | Battery tray (left as drawn, right mirrored) | Nylon PA12, MJF 3D print | [battery_tray](../battery_tray/readme.md) |
-| Front splitter plate and mounting plate | Carbon 3.0 mm, 2D milling (DXF) | [front_splitter](../front_splitter/readme.md) |
+| Front splitter plate and mounting plate | Carbon 3.0 mm (splitter plate) and 2.0 mm (mounting plate, 2 pieces), 2D milling (DXF) | [front_splitter](../front_splitter/readme.md) |
 | Rear splitter plate (the mounting plate is the one of the front splitter) | Carbon 3.0 mm, 2D milling (DXF) | [rear_splitter](../rear_splitter/readme.md) |
 
 The cap of the motor mount is unchanged: drawing in [`cad/generic_parts/motor_mount`](https://github.com/kleinnconrad/prototyping.rc.speedrun/blob/main/cad/generic_parts/motor_mount/readme.md) of the speedrun repository.

@@ -59,7 +59,7 @@ Each motor therefore has its own ESC, and both ESCs get the same throttle signal
 | [Dual motor mount](cad/dual_motor/motor_mount) | 1 | Own part | Designed | CNC part (aluminium 7075) | 34&nbsp;g |
 | [Battery tray](cad/dual_motor/battery_tray) | 2 | Own part, derived from the speedrun battery tray | Designed | MJF 3D print (nylon PA12) | 2&nbsp;x&nbsp;15&nbsp;g |
 | [Front splitter plate](cad/dual_motor/front_splitter) | 1 | Own part, holes of the speedrun front splitter | Designed | Carbon plate 3.0 mm (2D milling, DXF) | 65&nbsp;g |
-| [Mounting plate of the front splitter](cad/dual_motor/front_splitter) | 2 | Own part, derived from the speedrun front splitter; the second piece carries the rear splitter | Designed | Carbon plate 3.0 mm (2D milling, DXF) | 2&nbsp;x&nbsp;14&nbsp;g |
+| [Mounting plate of the front splitter](cad/dual_motor/front_splitter) | 2 | Own part, derived from the speedrun front splitter; the second piece carries the rear splitter | Designed | Carbon plate 2.0 mm (2D milling, DXF) | 2&nbsp;x&nbsp;10&nbsp;g |
 | [Rear splitter plate](cad/dual_motor/rear_splitter) | 1 | Own part | Designed | Carbon plate 3.0 mm (2D milling, DXF) | 31&nbsp;g |
 | [Centre shaft support](cad/dual_motor/shaft_support) | 2 | Own part, derived from the speedrun centre shaft support | Designed | MJF 3D print (nylon PA12); bearing 6700ZZ, split sleeve | 2&nbsp;x&nbsp;4.5&nbsp;g |
 | [Speed pinion 52T (optional)](cad/dual_motor/speed_pinion) | 2 | Own part | Designed | CNC part (aluminium 7075, hard anodised; teeth hobbed or wire EDM) | 2&nbsp;x&nbsp;8&nbsp;g |

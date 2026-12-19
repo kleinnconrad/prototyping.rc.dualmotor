@@ -1,7 +1,7 @@
 {
- "basis": "Mounting plate of the front splitter of the dual motor setup (End A): carbon 3.0 mm on the top faces of the chassis plate and of the splitter plate (z = 2.0 to 5.0 in the car), no countersinks",
+ "basis": "Mounting plate of the front splitter of the dual motor setup (End A): carbon 2 mm on the top faces of the chassis plate and of the splitter plate (z = 2 to 4 in the car), no countersinks",
  "units": "mm",
- "thickness": 3.0,
+ "thickness": 2.0,
  "hole_d": 3.2,
  "csk_d": 0.0,
  "csk_angle": 90.0,
