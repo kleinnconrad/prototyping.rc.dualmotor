@@ -26,13 +26,13 @@ doc_globs = ["*.md", "docs/**/*.md", "cad/dual_motor/readme.md", "cad/dual_motor
 # `tkit publish NAME` copies the files whose geometry changed into cad/dual_motor. The parameter files of the battery
 # trays and the front splitter are inputs in cad/dual_motor and are never published.
 
-# Dual motor mount, chassis plate (carbon 3.0 mm, DXF), assembly with the front splitter, drawing picture. Fails if a new
+# Dual motor mount, chassis plate (carbon 3.0 mm, DXF), assembly with the front and the rear splitter, drawing picture. Fails if a new
 # or changed part overlaps with a part of the assembly, or if the outline of the chassis plate comes closer than 5 mm to
 # a tyre (front tyres turned +-45 degrees) or to a part that moves with the wheels (plan view).
 [targets.dual-motor]
 cmd = "uv run python scripts/dual_motor/generate_dual_motor.py --root out/dual_motor --docs out/docs"
 success = "checks: passed"
-summary = ["motor axes", "motor shaft", "valid", "closed holes", "interference check", "clearance", "wrote", "checks"]
+summary = ["motor axes", "motor shaft", "valid", "closed holes", "motor windows", "interference check", "clearance", "wrote", "checks"]
 inputs = [
     "cad/assembly/speedrun_chassis_T410R.step",
     "cad/generic_parts/driveshaft/driveshaft_parameters.json",
@@ -40,6 +40,7 @@ inputs = [
     "cad/speedrun_parts/bulkhead/bulkhead_upper_parameters.json",
     "cad/speedrun_parts/chassis/chassis_plate_speedrun_wide_motor10/chassis_plate_speedrun_wide_motor10_geometry.json",
     "cad/dual_motor/front_splitter/front_splitter_dual_motor_parameters.json",
+    "cad/dual_motor/rear_splitter/rear_splitter_dual_motor_parameters.json",
     "cad/dual_motor/shaft_support/shaft_support_dual_motor_parameters.json",
 ]
 timeout = 900
@@ -67,7 +68,7 @@ timeout = 900
 "out/dual_motor/battery_tray/battery_tray_dual_motor_left.*" = "cad/dual_motor/battery_tray/"
 "out/dual_motor/battery_tray/battery_tray_dual_motor_right.*" = "cad/dual_motor/battery_tray/"
 
-# Front splitter (carbon 3.0 mm, as the chassis plate; shape of the leanbuild splitter): geometry from
+# Front splitter (carbon 3.0 mm, as the chassis plate; straight edges along the edge of the body): geometry from
 # scripts/cad/generate_front_splitter.py with the parameters in cad/dual_motor/front_splitter. generate_dual_motor.py
 # builds the same parts into the assembly. Fails on an overlap, if the splitter plate is not flush with the chassis plate
 # or does not cover the edge of the body.
@@ -82,6 +83,25 @@ timeout = 900
 [targets.dual-motor-front-splitter.publish]
 "out/dual_motor/front_splitter/front_splitter_dual_motor_plate*" = "cad/dual_motor/front_splitter/"
 "out/dual_motor/front_splitter/front_splitter_dual_motor_mounting_plate*" = "cad/dual_motor/front_splitter/"
+
+# Rear splitter (carbon 3.0 mm, in the plane of the chassis plate; mounted as the front splitter with its own mounting
+# plate, carbon 2.0 mm, on the holes H50 to H52 of the chassis plate): geometry from scripts/cad/generate_front_splitter.py in
+# the mirrored frame with the parameters in cad/dual_motor/rear_splitter and cad/dual_motor/front_splitter.
+# generate_dual_motor.py builds the same parts into the assembly. Fails on an overlap, if the splitter plate is not
+# flush with the chassis plate, comes closer than 8 mm to a rear tyre or to a part that moves with the rear wheels
+# (plan view), or if the holes H50 to H52 do not have the pattern of the holes H34 to H36.
+[targets.dual-motor-rear-splitter]
+cmd = "uv run python scripts/dual_motor/generate_rear_splitter_dual_motor.py --root out/dual_motor"
+requires = ["dual-motor"]
+success = "checks: passed"
+summary = ["valid", "screws:", "mounting holes", "interference", "bottom faces", "rear tyre", "parts that move", "checks:"]
+inputs = ["cad/dual_motor/rear_splitter/rear_splitter_dual_motor_parameters.json",
+          "cad/dual_motor/front_splitter/front_splitter_dual_motor_parameters.json"]
+timeout = 900
+
+[targets.dual-motor-rear-splitter.publish]
+"out/dual_motor/rear_splitter/rear_splitter_dual_motor_plate*" = "cad/dual_motor/rear_splitter/"
+"out/dual_motor/rear_splitter/rear_splitter_dual_motor_mounting_plate*" = "cad/dual_motor/rear_splitter/"
 
 # 2 centre shaft supports, behind the motors and at mid-span (geometry from scripts/cad/generate_shaft_support.py with
 # the parameters in cad/dual_motor/shaft_support). generate_dual_motor.py builds the same parts into the assembly.
@@ -141,7 +161,7 @@ timeout = 120
 [targets.dual-motor-y-harness.publish]
 "out/docs/dual_motor_y_harness.svg" = "docs/"
 
-# Technical drawings of the parts (mount, plate, support, battery tray, front splitter, speed pinion) and the readme of each part
+# Technical drawings of the parts (mount, plate, support, battery tray, front splitter, rear splitter, speed pinion) and the readme of each part
 # folder, from the published STEP files. They rewrite committed files in place, so they run only when asked: after
 # `tkit publish` of the changed parts, `tkit run dual-motor-drawings`.
 [targets.dual-motor-drawings]
@@ -157,6 +177,8 @@ inputs = ["cad/dual_motor/motor_mount/dual_motor_mount.step", "cad/dual_motor/ch
           "cad/dual_motor/battery_tray/battery_tray_dual_motor_left.step",
           "cad/dual_motor/front_splitter/front_splitter_dual_motor_plate.step",
           "cad/dual_motor/front_splitter/front_splitter_dual_motor_mounting_plate.step",
+          "cad/dual_motor/rear_splitter/rear_splitter_dual_motor_plate.step",
+          "cad/dual_motor/rear_splitter/rear_splitter_dual_motor_mounting_plate.step",
           "cad/dual_motor/speed_pinion/speed_pinion_dual_motor.step",
           "cad/dual_motor/speed_pinion/speed_pinion_dual_motor_parameters.json"]
 timeout = 600
@@ -181,7 +203,8 @@ manual = true
 success = "Wrote renders/7_electronics.png"
 summary = ["Wrote"]
 inputs = ["cad/dual_motor/assembly/dual_motor_assembly.step", "cad/dual_motor/battery_tray/battery_tray_dual_motor_left.step",
-          "cad/dual_motor/front_splitter/front_splitter_dual_motor_plate.step", "scripts/cad/render_speedrun_assembly.py"]
+          "cad/dual_motor/front_splitter/front_splitter_dual_motor_plate.step",
+          "cad/dual_motor/rear_splitter/rear_splitter_dual_motor_plate.step", "scripts/cad/render_speedrun_assembly.py"]
 timeout = 3600
 
 # ---------------------------------------------------------------- bulkheads (CLAUDE.md, "CAD rules")

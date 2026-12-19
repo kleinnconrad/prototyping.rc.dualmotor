@@ -1,0 +1,92 @@
+{
+  "part": "Rear splitter of the dual motor setup (End B): short splitter plate from carbon 3.0 mm in the plane of the chassis plate, mounted as the front splitter (owner, 2026-12-19). Own part of this repository, with its own mounting plate from carbon 2.0 mm: the outline and the holes M1 to M3 and J1 to J5 of the mounting plate of the front splitter, mirrored to End B, without the holes of the body posts (P1, P2).",
+  "units": "mm",
+  "coordinate_system": "Chassis plate coordinates of the dual motor setup: x across the car, y along the car (End B at y = 0, the rear splitter lies at y < 0), z = 0 bottom face of the speedrun chassis plate. The chassis plate of the dual motor setup (3.0 mm) and the splitter plate lie at z = -1.0 to 2.0, the mounting plate (2.0 mm) at z = 2.0 to 4.0.",
+  "design": "Owner (2026-12-19): a plate as the front splitter, at the rear, short: about 3 cm. It lies behind the rear wheels and keeps clear of them and of the dampers. Mounting as at the front: the chassis plate gets the same 3 mounting holes at End B (H50, H51, H52 = H34, H35, H36 mirrored on the line in the middle between the 2 lower bulkheads; generate_dual_motor.py), a mounting plate with the outline and the hole pattern of the mounting plate of the front splitter lies on the top faces of the rear end of the chassis plate and of the splitter plate, countersunk screws M3 from below and hex nuts M3 on the mounting plate. Thickness of the plates, notch, holes, screws, outline and holes of the mounting plate: values of the front splitter (front_splitter_dual_motor_parameters.json), mirrored to End B. 5 screws (joints J1 to J5) join the splitter plate and the mounting plate (owner, 2026-12-19: 5 screws are enough). The rear body posts stay on the shock tower: the 2 holes of the body posts (P1, P2) are obsolete at the rear (owner, 2026-12-19), so neither the splitter plate nor the mounting plate of the rear splitter has them; the mounting plate of the rear splitter is therefore its own part. History (2026-12-19): the first versions reached 80 behind the chassis plate and followed the rear edge of a Carten body (NHA901) from a photo; the owner stays with the ZooRacing Hellcat (the Carten body is not wide enough) and wants a short rear splitter.",
+  "source_codes": {
+    "plate": "Hole pattern and outline of the chassis plate of the dual motor setup (chassis_plate_dual_motor_geometry.json)",
+    "owner": "Measurement or information of the owner",
+    "assumption": "Not measured, assumed for the model",
+    "design": "Design value of the own part",
+    "spec": "Specification files (specs/) and running gear parameters",
+    "photo": "Bottom view photo of the owner (2026-12-19) of the rear end of the speedrun car with the ZooRacing Hellcat, scaled with the screws H01 and H02 of the chassis plate"
+  },
+  "parameters": {
+    "mirror_holes": {
+      "value": [
+        "H03",
+        "H30"
+      ],
+      "source": "plate",
+      "note": "Holes of the chassis plate that define the mirror line between End A and End B: screws of the lower bulkheads End B (H03, y = 11.419) and End A (H30, y = 297.447). y -> 308.866 - y maps the front splitter to the rear end (the 2 lower bulkheads are mirror images on this line)."
+    },
+    "mount_holes": {
+      "value": [
+        "H50",
+        "H51",
+        "H52"
+      ],
+      "source": "owner",
+      "note": "Holes of the chassis plate for the mounting plate at End B (owner, 2026-12-19: the same three mounting holes as at the front): H50/H51 (x = +-16.677, y = -9.116) and H52 (x = -0.114, y = -12.358), the mirror images of H34, H35 and H36, in the order of mount_holes of the front splitter (M1 to M3). Countersunk screws M3 from below, hex nuts M3 on the mounting plate."
+    },
+    "splitter_outline": {
+      "value": [
+        [
+          40.0,
+          -5.134,
+          4.0
+        ],
+        [
+          48.0,
+          -15.0,
+          6.0
+        ],
+        [
+          102.68,
+          -15.0,
+          3.0
+        ],
+        [
+          102.68,
+          -39.0,
+          3.0
+        ],
+        [
+          96.68,
+          -45.0,
+          3.0
+        ],
+        [
+          0.0,
+          -45.0,
+          0.0
+        ]
+      ],
+      "source": "owner, design, photo",
+      "note": "Outline of the splitter plate, right half: vertices (x, y, fillet radius) from the front edge beside the rear end of the chassis plate to the rear point on the centre line (radius 0: the 2 edges are in line). Neck beside the rear end of the chassis plate: front edge at y = -5.134 (the edge of the mounting plate, 1.13 behind the lower bulkhead; the mirror image of rear_y = 314 of the front splitter) up to x = 40, under the mounting plate; from there a slanted edge to the edge across the car at y = -15.0, 9.9 behind the rear tyres in the plan view (owner, 2026-12-19: more clearance for the wheels and the dampers; tyre_check, part_check). Short plate (owner, 2026-12-19: about 3 cm): straight rear edge at y = -45.0, so the part behind the rear tyres is 30.0 long; the plate ends 28.25 behind the rear end of the chassis plate (y = -16.75) and 5.87 behind the mounting plate. Nearly rectangular (owner, 2026-12-19: a bit more rectangular, as the rear end of the body): straight side at x = 102.68 (the width of the front splitter), straight rear edge, the outer rear corners cut off 6 across and 6 along the car (form of the front splitter: straight edges, cut corners, radius 3.0; before: 15 by 15). Rear end of the ZooRacing Hellcat for comparison (bottom view photo of the owner, 2026-12-19, speedrun car with the body; scaled with the screws H01 and H02, not rectified, accuracy approx. +-4): nearly straight rear edge approx. 38 to 40 behind y = 0, half width approx. 96 to 100, nearly square corners. The plate reaches approx. 5 beyond the rear edge and approx. 3 to 7 beyond the sides of the body. The notch for the rear end of the chassis plate is cut into the front edge (notch of the front splitter)."
+    },
+    "tyre_check": {
+      "value": [
+        30.0,
+        6.35,
+        8.0,
+        4.0
+      ],
+      "source": "spec",
+      "note": "Check of the clearance to the rear tyres: tyre width (as the check of the chassis plate: 30), wheel centre plane inside the outer face of the rear hex hub (as the check of the chassis plate), required clearance in the plan view to the tyre at any height of the wheel (rectangle of the tyre diameter by the tyre width; owner, 2026-12-19: the wheels have enough space, more than the 5.0 of the chassis plate), droop of the wheel below the static ride height for the reported distance in space (assumption, as the front splitter). Tyre radius: wheel_r of running_gear_parameters.json (32.0)."
+    },
+    "part_check": {
+      "value": [
+        10.0,
+        8.0
+      ],
+      "source": "design",
+      "note": "Check of the clearance to the parts that move with the rear wheels (wishbones, hub carriers, dampers, drop links): the points of these parts that lie less than the first value above the bottom face of the speedrun chassis plate can reach the plane of the splitter plate with droop; required distance to the outline of the splitter plate in the plan view (second value; owner, 2026-12-19: more clearance for the dampers)."
+    },
+    "density": {
+      "value": 1.6,
+      "source": "spec",
+      "note": "Density of the carbon plate in g/cm3 (for the mass)."
+    }
+  }
+}

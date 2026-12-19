@@ -26,7 +26,7 @@ Material: Carbon plate 3.0 mm. Quantity: 1. Status: designed, not manufactured. 
 ![Front splitter plate for the dual motor setup, technical drawing, sheet 2](front_splitter_dual_motor_plate_technical_drawing_sheet_2.png)
 
 ## Mounting plate of the front splitter for the dual motor setup
-Material: Carbon plate 3.0 mm. Quantity: 1. Status: designed, not manufactured. Scale of the views: 2:1. 10 holes in the hole table.
+Material: Carbon plate 2.0 mm. Quantity: 1. Status: designed, not manufactured. Scale of the views: 2:1. 10 holes in the hole table.
 
 **Sheet 1:** views, main dimensions, labels of the holes
 

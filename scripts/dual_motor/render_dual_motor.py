@@ -6,19 +6,20 @@ with a 2x2 twill weave under a clear coat, machined aluminium, grey ground, 3 ar
 bodies for the picture only, as in the speedrun renders; the car stands on its tyres.
 
 Parts: the assembly of the dual motor setup (assembly/dual_motor_assembly.step: speedrun chassis with the chassis plate,
-the dual motor mount, the 2 motors and pinions and the front splitter of the dual motor setup) and the 2 battery trays
+the dual motor mount, the 2 motors and pinions, the front splitter and the rear splitter of the dual motor setup) and the
+2 battery trays
 (generate_battery_trays_dual_motor.py). Without the batteries and the straps, as in the speedrun renders; the view
 electronics adds the ESCs, the batteries, the straps, the receiver and the wires of the electronics layout
 (generate_dual_motor_electronics.py, simple bodies).
 
-Look of the parts (picture only): chassis plate, top brace, shock towers, front splitter and the top plate of the servo
+Look of the parts (picture only): chassis plate, top brace, shock towers, front and rear splitter and the top plate of the servo
 mount carbon (chassis plate of the dual motor setup: carbon 3.0 mm, owner); dual motor mount, bulkheads, pivot blocks,
 wishbones, running gear and steering aluminium; battery trays and centre shaft support PA12 (grey); motors dark metal.
 
 Outputs (renders/):
 * 1_car.png: view from the front right (End A), with the wheels; 1_car_no_tyres.png: the same without the wheels
 * 2_top.png: top view (parallel projection, End A at the top); 3_side.png: side view (parallel projection)
-* 4_end_b.png: End B from the outer end, without the wheels
+* 4_end_b.png: End B with the rear splitter from the outer end, without the wheels
 * 5_dual_motor.png: dual motor mount, motors, pinions and spur gear from the middle of the car, without the wheels, the
   top brace and the shock towers
 * 6_battery_trays.png: the battery tray of the right side, without the wheels
@@ -73,23 +74,27 @@ R.LOOK.update({"plate": "carbon", "motor": "motor", "esc": "motor", "escfan": "h
 ELEC_KEYS = ("esc", "escfan", "battery", "strap", "xt60", "receiver", "plug", "junction", "motorwire", "red", "black",
              "signal", "servocable")
 NO_WHEELS = R.WHEEL_KEYS + ELEC_KEYS
+# Positions in the frame of the pictures: x across the car, y along the car from the middle of its length (End A at +y),
+# z up. With the rear splitter (2026-12-19) the car is 31.5 mm longer at End B: its middle lies 15.77 mm nearer to End B
+# (YS); the views of a part of the car keep their position on the car, the views of the whole car show the longer car.
+YS = 15.77
 VIEWS = {
-    "car": dict(out="renders/1_car.png", hide=ELEC_KEYS, cam=(375, 428, 288), target=(0, 0, 18), lens=50,
+    "car": dict(out="renders/1_car.png", hide=ELEC_KEYS, cam=(388, 443, 298), target=(0, 0, 18), lens=50,
                 size=(1600, 1070)),
-    "carbare": dict(out="renders/1_car_no_tyres.png", hide=NO_WHEELS, cam=(375, 428, 288), target=(0, 0, 18), lens=50,
+    "carbare": dict(out="renders/1_car_no_tyres.png", hide=NO_WHEELS, cam=(388, 443, 298), target=(0, 0, 18), lens=50,
                     size=(1600, 1070)),
-    "top": dict(out="renders/2_top.png", hide=ELEC_KEYS, cam=(0, 0, 800), target=(0, 0, 0), lens=0, scale=500.0,
+    "top": dict(out="renders/2_top.png", hide=ELEC_KEYS, cam=(0, 0, 800), target=(0, 0, 0), lens=0, scale=535.0,
                 size=(1070, 1600), top=True),
-    "side": dict(out="renders/3_side.png", hide=ELEC_KEYS, cam=(800, 0, 26), target=(0, 0, 26), lens=0, scale=470.0,
+    "side": dict(out="renders/3_side.png", hide=ELEC_KEYS, cam=(800, 0, 26), target=(0, 0, 26), lens=0, scale=505.0,
                  size=(1600, 560)),
-    "end_b": dict(out="renders/4_end_b.png", hide=NO_WHEELS, cam=(-160, -414, 135), target=(-15, -186, 16), lens=50,
+    "end_b": dict(out="renders/4_end_b.png", hide=NO_WHEELS, cam=(-165, -425, 150), target=(-14, -185, 14), lens=50,
                   size=(1600, 1070)),
     "dual_motor": dict(out="renders/5_dual_motor.png", hide=NO_WHEELS + ("brace", "tower_front", "tower_rear"),
-                       cam=(-60, 40, 230), target=(0, -112, 20), lens=50, size=(1600, 1070)),
-    "battery": dict(out="renders/6_battery_trays.png", hide=NO_WHEELS, cam=(330, 120, 220), target=(70, -44, 10),
-                    lens=50, size=(1600, 1070)),
-    "electronics": dict(out="renders/7_electronics.png", hide=R.WHEEL_KEYS, cam=(195, 255, 300), target=(0, -50, 20),
-                        lens=50, size=(1600, 1070)),
+                       cam=(-60, 40 + YS, 230), target=(0, -112 + YS, 20), lens=50, size=(1600, 1070)),
+    "battery": dict(out="renders/6_battery_trays.png", hide=NO_WHEELS, cam=(330, 120 + YS, 220),
+                    target=(70, -44 + YS, 10), lens=50, size=(1600, 1070)),
+    "electronics": dict(out="renders/7_electronics.png", hide=R.WHEEL_KEYS, cam=(195, 255 + YS, 300),
+                        target=(0, -50 + YS, 20), lens=50, size=(1600, 1070)),
 }
 R.VIEWS = VIEWS                    # the render stage of the speedrun script reads the views from its module
 
