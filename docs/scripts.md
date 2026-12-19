@@ -1,6 +1,6 @@
 # Scripts
 
-Part of the [CAD documentation](../readme.md).
+Part of the [CAD documentation](../cad/dual_motor/readme.md).
 
 ## Table of contents
 * [Overview of the scripts](#overview-of-the-scripts)
@@ -27,7 +27,7 @@ The own scripts are in `scripts/dual_motor`; the scripts in `scripts/cad` are co
 | `paths.py` | Folders and file names (helper module) |
 
 ## Regenerating the files
-The scripts read the parameters of the drive line, the geometry data of the speedrun chassis plate with the longer motor window and the assembly `cad/assembly/speedrun_chassis_T410R.step`. These are copies from the speedrun repository, where `scripts/cad/generate_speedrun_assembly.py` generates the assembly (see [generating the files](../../../readme.md#generating-the-files)). Run the scripts from the root directory of the repository:
+The scripts read the parameters of the drive line, the geometry data of the speedrun chassis plate with the longer motor window and the assembly `cad/assembly/speedrun_chassis_T410R.step`. These are copies from the speedrun repository, where `scripts/cad/generate_speedrun_assembly.py` generates the assembly (see [generating the files](../readme.md#generating-the-files)). Run the scripts from the root directory of the repository:
 
 ```bash
 python scripts/dual_motor/generate_dual_motor.py
