@@ -68,7 +68,7 @@ timeout = 900
 "out/dual_motor/battery_tray/battery_tray_dual_motor_left.*" = "cad/dual_motor/battery_tray/"
 "out/dual_motor/battery_tray/battery_tray_dual_motor_right.*" = "cad/dual_motor/battery_tray/"
 
-# Front splitter (carbon 3.0 mm, as the chassis plate; straight edges along the edge of the body): geometry from
+# Front splitter (carbon 3.0 mm, as the chassis plate; shape of the leanbuild splitter): geometry from
 # scripts/cad/generate_front_splitter.py with the parameters in cad/dual_motor/front_splitter. generate_dual_motor.py
 # builds the same parts into the assembly. Fails on an overlap, if the splitter plate is not flush with the chassis plate
 # or does not cover the edge of the body.

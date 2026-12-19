@@ -4,9 +4,8 @@ Own part, derived from the speedrun front splitter (repository prototyping.rc.sp
 rear part of the outline (neck beside the front end of the chassis plate, rear edge in front of the front tyres),
 generated with its script scripts/cad/generate_front_splitter.py (copy, unchanged) and the parameters
 cad/dual_motor/front_splitter/front_splitter_dual_motor_parameters.json. Owner (2026-12-15): the splitter matches the
-carbon chassis plate (3.0 mm). Owner (2026-12-19): the outer edges run along the edge of the body as on the speedrun
-front splitter (approx. 10 mm outside it at the front), as straight edges: straight sides and front edge, each outer
-front corner cut off with 2 slanted edges.
+carbon chassis plate (3.0 mm), and its shape is the one of the splitter of the repository prototyping.rc.leanbuild:
+straight sides and front edge, the outer front corners cut off at an angle.
 
 * Splitter plate 3.0 mm in the plane of the chassis plate (3.0 mm): bottom faces flush at z = -1.0, top
   faces at z = 2.0 (the top face of the speedrun chassis plate, on which all other parts stand).

@@ -1,5 +1,5 @@
 {
-  "part": "Front splitter of the dual motor setup (End A): splitter plate from carbon 3.0 mm, as the chassis plate of the dual motor setup (owner, 2026-12-15), and mounting plate from carbon 2.0 mm (owner, 2026-12-19). Own part of this repository, derived from the speedrun front splitter (repository prototyping.rc.speedrun, cad/speedrun_parts/front_splitter): same holes, same rear part of the outline, outer edges as straight edges along the edge of the body, generated with its script (scripts/cad/generate_front_splitter.py).",
+  "part": "Front splitter of the dual motor setup (End A): splitter plate from carbon 3.0 mm, as the chassis plate of the dual motor setup (owner, 2026-12-15), and mounting plate from carbon 2.0 mm (owner, 2026-12-19). Own part of this repository, derived from the speedrun front splitter (repository prototyping.rc.speedrun, cad/speedrun_parts/front_splitter): same holes, outline in the shape of the leanbuild splitter, generated with its script (scripts/cad/generate_front_splitter.py).",
   "units": "mm",
   "coordinate_system": "Chassis plate coordinates of the dual motor setup: x across the car, y along the car (End B at y = 0), z = 0 bottom face of the speedrun chassis plate. The chassis plate of the dual motor setup (3.0 mm) and the splitter plate lie at z = -1.0 to 2.0, the mounting plate (2.0 mm) at z = 2.0 to 4.0.",
   "design": "Owner (2026-12-04): a closed plate under the whole front of the body, as a flat part. The splitter plate is as thick as the chassis plate and lies in its plane; its outer edge follows the edge of the body around the corners (10 at the front, 4 at the sides), its rear edge runs straight in front of the front tyres, so no gap shows between the body and the plate. A notch takes the front end of the chassis plate. The mounting plate lies on top of both plates: countersunk screws M3 from below and hex nuts M3 on the mounting plate join it to the chassis plate (H34, H35, H36) and to the splitter plate. The body posts stand on the mounting plate at the positions of the former body post mount.",
@@ -109,7 +109,7 @@
         70.0
       ],
       "source": "owner",
-      "note": "Distance of the outer edge of the splitter plate from the edge of the body: at the front (owner, 2026-12-04: the splitter peeks out about 1 cm), at the rear end of the sides (variant B of the sketch: the plate stays approx. 5 outside the tyres of 30), and the distance from the centre line where the blend from the front value to the side value starts. The straight edges of the outline of the dual motor setup are fitted to these distances (splitter_outline); the check reports the distances."
+      "note": "Distance of the outer edge of the splitter plate from the edge of the body: at the front (owner, 2026-12-04: the splitter peeks out about 1 cm), at the rear end of the sides (variant B of the sketch: the plate stays approx. 5 outside the tyres of 30), and the distance from the centre line where the blend from the front value to the side value starts. Not used for the outline of the dual motor setup (shape of the leanbuild splitter); the check reports the distances."
     },
     "body_edge": {
       "value": [
@@ -272,16 +272,11 @@
         ],
         [
           102.68,
-          350.0,
+          369.65,
           3.0
         ],
         [
-          80.0,
-          383.0,
-          3.0
-        ],
-        [
-          23.0,
+          62.68,
           407.65,
           3.0
         ],
@@ -291,8 +286,8 @@
           0.0
         ]
       ],
-      "source": "owner, speedrun, design",
-      "note": "Outline of the splitter plate, right half: vertices (x, y, fillet radius) from the rear edge beside the chassis plate to the front point on the centre line (radius 0: the 2 edges are in line). Outer edges (owner, 2026-12-19: straight edges along the edge of the body, as the speedrun front splitter, which fits the body and stands out approx. 10 at the front): straight side at x = 102.68 and straight front edge at y = 407.65 up to x = 23 (the width and the length of the speedrun front splitter), each outer front corner cut off with 2 slanted edges, from the front edge to (80, 383) and from there to the side at y = 350; corners with a radius of 3.0. The 3 vertices are fitted to the edge of the body (body_edge) offset by offsets (10 at the front, 4 at the rear end of the sides): the edge of the body lies 8.5 to 11.6 inside the front part of the outline and 4.3 to 7.7 inside the sides (largest deviation from the offset 1.65). Before (owner, 2026-12-15): the shape of the splitter of the repository prototyping.rc.leanbuild, one slanted edge per corner (40 across and 38 along the car), up to 22.8 outside the edge of the body. Rear part as on the speedrun front splitter: neck beside the front end of the chassis plate, straight rear edge at y = 330 in front of the front tyres (3.7 in front of the tyre of 30 at 45 degrees of steering and 4 of droop, at the height of the plate). The notch for the front end of the chassis plate is cut into the rear edge (notch)."
+      "source": "owner, speedrun",
+      "note": "Outline of the splitter plate, right half: vertices (x, y, fillet radius) from the rear edge beside the chassis plate to the front point on the centre line (radius 0: the 2 edges are in line). Shape of the splitter of the repository prototyping.rc.leanbuild (owner, 2026-12-15): straight side at x = 102.68 and straight front edge at y = 407.65 (the width and the length of the speedrun front splitter), the outer front corners cut off at an angle, 40 across and 38 along the car (the proportions of the leanbuild splitter: 60 x 50 on 155 x 101), corners with a radius of 3.0 (leanbuild: 3.0). History (2026-12-19): an outline with 2 slanted edges per front corner along the edge of the body (vertices at (102.68, 350), (80, 383) and (23, 407.65); 8.5 to 11.7 outside the edge of the body at the front) was tried and withdrawn by the owner on the same day: this shape is used again. Rear part as on the speedrun front splitter: neck beside the front end of the chassis plate, straight rear edge at y = 330 in front of the front tyres (3.7 in front of the tyre of 30 at 45 degrees of steering and 4 of droop, at the height of the plate). The notch for the front end of the chassis plate is cut into the rear edge (notch)."
     },
     "mount_outline": {
       "value": [
