@@ -4,7 +4,8 @@ The scripts write their files below a root folder: cad/dual_motor (default) or a
 subfolders (the tkit targets build into out/dual_motor and publish into cad/dual_motor). The parameter files are
 inputs: they are always read from cad/dual_motor. Pictures that are not CAD models (drawing picture of the mount and the
 plate, wiring diagram, schematic of the Y harness) are written to the folder docs in the root directory of the
-repository (tkit: out/docs, published into docs).
+repository (tkit: out/docs, published into docs), which also holds the documents of the parts: it is the only docs
+folder of the repository.
 """
 import os
 
@@ -17,7 +18,7 @@ REAR_SPLITTER = "rear_splitter/rear_splitter_dual_motor"         # + _plate / _m
 SUPPORT = "shaft_support/shaft_support_dual_motor"               # + _1, _2 (supports), _sleeve_half: .step, .stl
 SPEED_PINION = "speed_pinion/speed_pinion_dual_motor"           # + .step, .stl, .dxf (tooth profile)
 ASSEMBLY = "assembly/dual_motor_assembly.step"
-DOCS = "docs"                                                     # pictures that are not CAD models
+DOCS = "docs"                                                     # documents, and pictures that are not CAD models
 DRAWING = "dual_motor_drawing.png"                                # mount and plate with the check results, in DOCS
 ELECTRONICS = "dual_motor_electronics.png"                        # wiring diagram, in DOCS
 Y_HARNESS = "dual_motor_y_harness.svg"                            # schematic of the Y harness, in DOCS

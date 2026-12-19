@@ -1,6 +1,6 @@
 # Assembly and checks of the dual motor setup
 
-Part of the [CAD documentation](../readme.md).
+Part of the [CAD documentation](../cad/dual_motor/readme.md).
 
 ## Table of contents
 * [Assembly file](#assembly-file)
@@ -8,10 +8,10 @@ Part of the [CAD documentation](../readme.md).
 * [Open points of the assembly](#open-points-of-the-assembly)
 
 ## Assembly file
-* **File:** `dual_motor_assembly.step` in [`assembly`](../assembly/readme.md): assembly of the speedrun chassis with the chassis plate, the dual motor mount instead of the motor mount, the spur gear 64T, the 2 motors, motor shafts and pinions, the front splitter, the [rear splitter](rear_splitter.md) (splitter plate, mounting plate and screws) and the 2 centre shaft supports of the dual motor setup (STEP AP214, one solid per part, 208 parts; the battery trays are not in the assembly file).
+* **File:** `dual_motor_assembly.step` in [`assembly`](../cad/dual_motor/assembly/readme.md): assembly of the speedrun chassis with the chassis plate, the dual motor mount instead of the motor mount, the spur gear 64T, the 2 motors, motor shafts and pinions, the front splitter, the [rear splitter](rear_splitter.md) (splitter plate, mounting plate and screws) and the 2 centre shaft supports of the dual motor setup (STEP AP214, one solid per part, 208 parts; the battery trays are not in the assembly file).
 * **Base:** the assembly `cad/assembly/speedrun_chassis_T410R.step` of the speedrun chassis (copy from the speedrun repository); its parts are not changed.
 * **Top brace:** speedrun top brace (linked, not copied); it fits the Carten stock bulkheads (owner).
-* **Assembly drawing:** views and main dimensions, scale 1:2: [assembly](../assembly/readme.md).
+* **Assembly drawing:** views and main dimensions, scale 1:2: [assembly](../cad/dual_motor/assembly/readme.md).
 
 ## Checks of the assembly
 Results of `generate_dual_motor.py`:

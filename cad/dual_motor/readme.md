@@ -31,25 +31,25 @@ This directory contains the CAD model of the dual motor setup on the speedrun ch
 | `shaft_support` | 2 identical centre shaft supports, half of the split sleeve | Nylon PA12, MJF 3D print |
 | `speed_pinion` | 2 optional speed pinions 52T 48dp (identical) | EN AW-7075-T6, CNC, hard anodised |
 | `assembly` | Assembly of the speedrun chassis with the dual motor setup (STEP) and assembly drawing | |
-| `docs` | Documentation of the parts, the checks, the electronics layout and the scripts | |
 
-The directory of each part contains its STEP and STL files (the plates also DXF files), its parameter file or geometry data and its technical drawing. The full list: [directories and files](docs/directories.md).
+The directory of each part contains its STEP and STL files (the plates also DXF files), its parameter file or geometry data and its technical drawing. The full list: [directories and files](../../docs/directories.md).
 
 ## Documentation
+The documents are in [`docs`](../../docs) in the root directory of the repository.
 
 | Topic | Document |
 |:---|:---|
-| Dual motor mount, motors, pinions, speed pinion and spur gear | [Dual motor mount and drive](docs/motor_mount.md) |
-| Chassis plate with 2 motor windows, outline between the axles, wheel clearance, closed and new holes | [Chassis plate with 2 motor windows](docs/chassis_plate.md) |
-| Assembly file, interference check and clearances | [Assembly and checks](docs/assembly.md) |
-| Battery trays, fit of other battery sizes | [Battery trays](docs/battery_tray.md) |
-| Front splitter | [Front splitter](docs/front_splitter.md) |
-| Rear splitter | [Rear splitter](docs/rear_splitter.md) |
-| Centre shaft supports, critical speed of the centre driveshaft | [Centre shaft support](docs/shaft_support.md) |
-| Study of a second bearing of the centre driveshaft | [Second bearing of the centre driveshaft](docs/second_shaft_bearing.md) |
-| ESCs, batteries, wiring, setup of the ESCs | [Electronics layout](docs/electronics.md) |
-| Part folders, technical drawings, pictures | [Directories and files](docs/directories.md) |
-| Scripts, options and run times | [Scripts](docs/scripts.md) |
+| Dual motor mount, motors, pinions, speed pinion and spur gear | [Dual motor mount and drive](../../docs/motor_mount.md) |
+| Chassis plate with 2 motor windows, outline between the axles, wheel clearance, closed and new holes | [Chassis plate with 2 motor windows](../../docs/chassis_plate.md) |
+| Assembly file, interference check and clearances | [Assembly and checks](../../docs/assembly.md) |
+| Battery trays, fit of other battery sizes | [Battery trays](../../docs/battery_tray.md) |
+| Front splitter | [Front splitter](../../docs/front_splitter.md) |
+| Rear splitter | [Rear splitter](../../docs/rear_splitter.md) |
+| Centre shaft supports, critical speed of the centre driveshaft | [Centre shaft support](../../docs/shaft_support.md) |
+| Study of a second bearing of the centre driveshaft | [Second bearing of the centre driveshaft](../../docs/second_shaft_bearing.md) |
+| ESCs, batteries, wiring, setup of the ESCs | [Electronics layout](../../docs/electronics.md) |
+| Part folders, technical drawings, pictures | [Directories and files](../../docs/directories.md) |
+| Scripts, options and run times | [Scripts](../../docs/scripts.md) |
 
 The technical drawings of a part are shown in the readme of its directory. Open points are listed in the document of each part.
 
@@ -61,4 +61,4 @@ uv sync
 uv run python scripts/dual_motor/<script>.py
 ```
 
-The scripts, their order, their options and their outputs are listed in [scripts](docs/scripts.md).
+The scripts, their order, their options and their outputs are listed in [scripts](../../docs/scripts.md).

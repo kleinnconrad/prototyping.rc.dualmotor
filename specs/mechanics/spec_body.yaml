@@ -35,7 +35,7 @@ spec:
         covers this edge: the edge lies 9.9 mm inside its outline on the centre line, 5.5 mm at the rear end of the sides
         and 9.9 to 22.8 mm around the front corners.'
       rear_edge: 'Not measured. The rear splitter is a short plate behind the rear tyres with the width of the front
-        splitter (cad/dual_motor/docs/rear_splitter.md).'
+        splitter (docs/rear_splitter.md).'
       body_posts: 'Front: 2 posts on the mounting plate of the front splitter (65.6 mm apart). Rear: on the rear shock
         tower (stock).'
     open_points:

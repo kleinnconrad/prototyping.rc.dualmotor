@@ -4,7 +4,7 @@ profiles = ["cad"]
 
 [project]
 source_dirs = ["cad", "scripts"]
-doc_globs = ["*.md", "docs/**/*.md", "cad/dual_motor/readme.md", "cad/dual_motor/docs/*.md"]
+doc_globs = ["*.md", "docs/**/*.md", "cad/dual_motor/readme.md"]
 
 [guards]
 # large_file_lines = 300

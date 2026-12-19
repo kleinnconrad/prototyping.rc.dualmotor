@@ -1,6 +1,6 @@
 # Second bearing of the centre driveshaft
 
-Part of the [CAD documentation](../readme.md).
+Part of the [CAD documentation](../cad/dual_motor/readme.md).
 
 ## Table of contents
 * [Purpose of the study](#purpose-of-the-study)
@@ -11,7 +11,7 @@ Part of the [CAD documentation](../readme.md).
 ## Purpose of the study
 Study (owner, 2026-12-16: explore a second bearing further toward the front); layout B is built in the CAD model, see [centre shaft support](shaft_support.md). Script: `scripts/dual_motor/study_second_shaft_bearing.py`.
 
-In the study, with the Castle combos (1406 4600KV) and 45T on 68T (specs in [`specs`](../../../specs)) the theoretical top speed is approx. 165 km/h at 11.1 V. The centre driveshaft then turns at approx. 33,800 rpm, at its critical speed with the single support of the earlier layout (approx. 33,500 rpm, estimate with 85 N/mm).
+In the study, with the Castle combos (1406 4600KV) and 45T on 68T (specs in [`specs`](../specs)) the theoretical top speed is approx. 165 km/h at 11.1 V. The centre driveshaft then turns at approx. 33,800 rpm, at its critical speed with the single support of the earlier layout (approx. 33,500 rpm, estimate with 85 N/mm).
 
 ## Space in front of the ESCs
 Space in front of the ESCs (earlier layout): a test body with the size of the upright (22 x 6 mm around the shaft axis, from the chassis plate to 11.0 mm above the axis, 0.5 mm clearance) is moved along the shaft from y = 165 to 241 mm and checked against the parts of the assembly and the electronics layout.
