@@ -30,7 +30,7 @@ spec:
         width_mm: 46.5
         height_mm: 25
       packaging_note: Fits the battery trays of the dual motor setup (largest pack 96 x 47 x 25 mm, on edge on the outer
-        parts of the chassis plate, held by 2 crosswise straps 20 x 200 mm and 4 standoffs; 96 mm along the car, 25 mm
+        parts of the chassis plate, held by 2 crossing straps, 20 x 350 mm lengthwise and 20 x 225 mm crosswise; 96 mm along the car, 25 mm
         across the car, 46.5 mm high).
     shopping_item:
       add_to_list: true

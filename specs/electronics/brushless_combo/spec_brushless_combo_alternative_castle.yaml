@@ -25,9 +25,9 @@ spec:
       reference_model: Castle Creations Mamba X (010-0155-00)
       packaging_note: Fits the CAD model of the QuicRun combo (CAD check of 2026-12-16 with support 2 at y = 162.5
         mm). Crosswise behind the motors, x = +-9.0 to +-63.4 mm, y = 123.0 to 158.2 mm; 35.2 mm along the car (QuicRun
-        WP 10BL120 G2 39.8 mm), 1.70 mm to the battery tray plates (edge at x = +-65.1 mm) and 1.20 mm to a strap
-        3.0 mm thick (derived from the tray geometry, not recomputed; 0.70 mm to the ears of the former 3D printed
-        trays). With the Mamba X, support 2 could stand at mid-span
+        WP 10BL120 G2 39.8 mm), 1.70 mm to the battery tray plates (edge at x = +-65.1 mm) and 1.20 mm to the crosswise
+        strap 3.0 mm thick (y = 143.8 to 163.8 mm, x to +-64.6 mm;
+        derived from the tray geometry, not recomputed; 0.70 mm to the ears of the former 3D printed trays). With the Mamba X, support 2 could stand at mid-span
         (bearing y = 162.5 mm instead of 167.0 mm; holes H48 and H49 4.5 mm toward End B).
       data_logging: Current, voltage, rpm and temperature per ESC (Castle Link). Use it to compare the load and the
         temperature of the 2 motors and to read the motor rpm at top speed.

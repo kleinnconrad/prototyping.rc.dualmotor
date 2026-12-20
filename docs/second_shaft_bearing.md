@@ -31,7 +31,7 @@ Layout B: the Castle 1406 is 10.5 mm shorter than the 3660 and the Mamba X takes
 
 | Clearance (layout B, simple bodies) | Value |
 |:---|---:|
-| ESC to battery tray | 0.70 mm (3D printed trays, study of 2026-12-16). Carbon trays: 1.70 mm to the tray plate, 1.20 mm to a strap 3.0 mm thick (derived from the tray geometry, not recomputed) |
+| ESC to battery tray | 0.70 mm (3D printed trays, study of 2026-12-16). Carbon trays: 1.70 mm to the tray plate, 1.20 mm to the crosswise strap at the middle of the battery, 3.0 mm thick (derived from the tray geometry, not recomputed) |
 | Upright behind the motors to motor | 1.85 mm |
 | Upright at mid-span to ESC | 1.27 mm |
 | Bar at mid-span to the fixed post of the servo mount | 1.53 mm |
