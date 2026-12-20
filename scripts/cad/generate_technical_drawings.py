@@ -124,8 +124,10 @@ def parts():
         return (x - bto[0], y - bto[1], 0.0)
     bt_nl, bt_nd = btp["notch"][:2]                                          # notches: length, depth beyond the battery
     bt_na, bt_nb = btg["x_out"] + bt_nd, btg["x_in"] - bt_nd                 # bottoms of the notches (outer, inner)
-    bt_sd, bt_so = btp["spacer"][0], btp["standoff"]                         # spacers: diameter; standoffs
-    bt_stack = ss_t + btp["gap"] + btp["plate_t"]                            # chassis plate, spacer and tray plate
+    bt_sl, bt_sw = btp["slot"][:2]                                           # slots: length across, width along the car
+    bt_wd, _, bt_wt, bt_wn = btp["washers"]                                  # washers: diameter, bore, thickness, number
+    bt_stack = ss_t + btg["gap"] + btp["plate_t"] + btp["nut"][1]            # chassis plate, washers, tray plate, nut
+    bt_tc, bt_tl = btp["strap_cross"][2], btp["strap_long"][2]               # thickness of the straps
     rs_y0 = rear_splitter_y0()                                               # rear splitter: frame origin (H50, H51)
     return [
         dict(key="dual_motor_mount", folder="cad/dual_motor/motor_mount", step="dual_motor_mount.step",
@@ -220,39 +222,41 @@ def parts():
              stem="battery_tray_dual_motor", title="Battery tray for the dual motor setup", number="BT-DM",
              flat=True, rotate=True, edge_view=True, frame=(np.eye(3), bto), material=f"Carbon plate {btp['plate_t']:.1f} mm",
              density=1.6, density_txt="carbon", quantity="2 (right tray: this plate turned over)", tol=GENERAL_CNC,
-             edges="edges broken 0.1 to 0.2; edges of the notches rounded approx. 0.5", status="designed, not manufactured",
+             edges="edges broken 0.1 to 0.2; notches and slots rounded approx. 0.5", status="designed, not manufactured",
              names=[(h, btq(x, y)) for h, (x, y) in zip(btp["mount_holes"], btg["hs"])], label_names=True,
              end_labels=("End B (rear)", "End A (front)"),
              frame_note=f"Drawing frame: origin O in the middle between the holes {btp['mount_holes'][0]} to "
                         f"{btp['mount_holes'][-1]} of the chassis plate, on the bottom face of the tray plate; axes as in the "
                         f"chassis plate coordinates (the STEP file of the left tray is in the assembly position: "
                         f"O = ({bto[0]:.2f}, {bto[1]:.2f}, {bto[2]:.2f})).",
-             dims=[("T", btq(btg["xa"], btg["ys"][0]), btq(btg["xa"], btg["ys"][1]), "h", "below",
-                    f"{btg['ys'][1] - btg['ys'][0]:.2f} (straps)"),
-                   ("T", btq(btg["xb"], btg["ys"][0] - bt_nl / 2), btq(btg["xb"], btg["ys"][0] + bt_nl / 2), "h", "above",
+             dims=[("T", btq(btg["xa"], btg["by0"]), btq(btg["xa"], btg["by1"]), "h", "below",
+                    f"{btg['L']:.2f} (battery)"),
+                   ("T", btq(btg["xb"], btg["ym"] - bt_nl / 2), btq(btg["xb"], btg["ym"] + bt_nl / 2), "h", "above",
                     f"{bt_nl:.2f} (notch)"),
-                   ("T", btq(bt_na, btg["ys"][0]), btq(bt_nb, btg["ys"][0]), "v", "left",
+                   ("T", btq(bt_na, btg["ym"]), btq(bt_nb, btg["ym"]), "v", "left",
                     f"{bt_nb - bt_na:.2f} (between the notches)")],
              hole_note=lambda h: f"through hole for a countersunk screw M3x{btp['screw'][0]:g} from below (chassis plate "
-                                 f"{ss_t:.1f}, spacer {btp['gap']:g}, tray plate {btp['plate_t']:g}; standoff M3 on the plate)",
-             notes=[f"Carbon plate {btp['plate_t']:.1f} mm (owner, 2026-12-20), 2D milling: outline and holes as in the DXF "
-                    "file battery_tray_dual_motor.dxf. No countersinks. Quantity 2: the right tray (holes H42 to H45) is "
+                                 f"{ss_t:.1f}, washers {btg['gap']:g}, tray plate {btp['plate_t']:g}; hex nut M3 on the plate)",
+             notes=[f"Carbon plate {btp['plate_t']:.1f} mm (owner, 2026-12-20), 2D milling: outline, slots and holes as in the "
+                    "DXF file battery_tray_dual_motor.dxf. No countersinks. Quantity 2: the right tray (holes H42 to H45) is "
                     "this plate turned over (STEP file battery_tray_dual_motor_right.step).",
-                    f"The plate sits on 4 spacers M3 (aluminium, Ø{bt_sd:g}, {btp['gap']:g} high) above the chassis plate, so "
-                    f"that the battery straps (up to {btp['strap'][2]:g} thick) pass under it.",
+                    f"The plate sits on washers M3 (owner; {bt_wn} washers Ø{bt_wd:g} x {bt_wt:g} per screw, "
+                    f"{btg['gap']:g} high) above the chassis plate, so that the 2 battery straps pass under it. Height of the "
+                    f"stack: sum of the thicknesses of the 2 straps ({bt_tl:g} + {bt_tc:g}, assumed) plus 1.0.",
                     f"Fixing: 4 countersunk screws M3x{btp['screw'][0]:g} from below through {', '.join(btp['mount_holes'])} of "
-                    f"the chassis plate ({ss_t:.1f} mm), the spacers and the tray plate into 4 standoffs M3 with internal "
-                    f"thread (aluminium, Ø{bt_so[0]:g} x {bt_so[1]:g}) on the plate: {btp['screw'][0] - bt_stack:.1f} of "
-                    "thread in the standoff.",
+                    f"the chassis plate ({ss_t:.1f} mm), the washers and the tray plate, tightened with hex nuts M3 on the "
+                    f"plate (owner): the screw ends {btp['screw'][0] - bt_stack:.1f} above the nut.",
                     f"Battery shorty 3S (owner), up to {btg['L']:g} x {btg['H']:g} x {btg['W']:g}, on its narrow side on the "
-                    f"plate. The standoffs are its end stops along the car: "
-                    f"{(btg['y_f'] - btg['y_r'] - bt_so[0] - btg['L']) / 2:.1f} at each end of a battery {btg['L']:g} long.",
-                    f"Straps: 2 battery straps {btp['strap'][0]:g} x {btp['strap'][1]:g} crosswise, {btp['strap'][3]:g} "
-                    "apart: under the plate, up in the notches on both sides of the battery, closed over the battery (buckle "
-                    f"on the top or on the outer side). Notches {bt_nl:g} long; between them the plate is "
-                    f"{bt_nb - bt_na:g} wide, {bt_nd:g} narrower than the battery on each side, so that the strap lies on "
-                    "the battery.",
-                    "Round the edges of the notches by hand (abrasive paper): a sharp carbon edge wears the strap."]),
+                    "plate, between the 2 slots.",
+                    f"Straps (owner: they cross, one along and one across the car). Lengthwise strap "
+                    f"{btp['strap_long'][0]:g} x {btp['strap_long'][1]:g}: under the plate, up through the slots W1 and W2 "
+                    f"({bt_sl:g} x {bt_sw:g}) at the ends of the battery, closed over the battery. Crosswise strap "
+                    f"{btp['strap_cross'][0]:g} x {btp['strap_cross'][1]:g}: outside the lengthwise strap, up in the notches "
+                    f"({bt_nl:g} long) on both sides of the battery. Between the notches the plate is {bt_nb - bt_na:g} wide, "
+                    f"{bt_nd:g} narrower than the battery on each side; each slot reaches {btp['slot'][2]:g} under the end of "
+                    "the battery, so that the straps lie on the battery.",
+                    "Round the edges of the notches and of the slots by hand (abrasive paper): a sharp carbon edge wears "
+                    "the strap."]),
         dict(key="front_splitter_plate", folder="cad/dual_motor/front_splitter", step="front_splitter_dual_motor_plate.step",
              stem="front_splitter_dual_motor_plate", title="Front splitter plate for the dual motor setup", number="FS-P-DM",
              flat=True, frame=(np.eye(3), np.array([0.0, SPLITTER_Y0, PLATE_T - ss_t])), material="Carbon plate 3.0 mm",
@@ -798,8 +802,8 @@ FOLDER_EXTRA = {
     "cad/dual_motor/battery_tray": [
         "| `battery_tray_dual_motor_left.stl` | Mesh of the left tray |",
         "| `battery_tray_dual_motor_right.step`, `.stl` | Right tray in the assembly position: the same plate turned over |",
-        "| `battery_tray_dual_motor.dxf` | Outline and holes for the order (2D milling), 2 pieces |",
-        "| `battery_tray_dual_motor_geometry.json` | Geometry data of the left tray: outline, holes, thickness |",
+        "| `battery_tray_dual_motor.dxf` | Outline, slots and holes for the order (2D milling), 2 pieces |",
+        "| `battery_tray_dual_motor_geometry.json` | Geometry data of the left tray: outline, slots, holes, thickness |",
         "| `battery_tray_dual_motor_parameters.json` | Parameters of the trays with their sources |"],
     "cad/dual_motor/front_splitter": [
         "| `front_splitter_dual_motor_plate.stl`, `front_splitter_dual_motor_mounting_plate.stl` | Meshes of the plates |",

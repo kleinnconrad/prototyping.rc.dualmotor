@@ -8,7 +8,7 @@ bodies for the picture only, as in the speedrun renders; the car stands on its t
 Parts: the assembly of the dual motor setup (assembly/dual_motor_assembly.step: speedrun chassis with the chassis plate,
 the dual motor mount, the 2 motors and pinions, the front splitter and the rear splitter of the dual motor setup) and the
 2 battery trays
-(generate_battery_trays_dual_motor.py: carbon plates with their spacers, standoffs and screws). Without the batteries
+(generate_battery_trays_dual_motor.py: carbon plates with their washers, nuts and screws). Without the batteries
 and the straps, as in the speedrun renders; the view
 electronics adds the ESCs, the batteries, the straps, the receiver and the wires of the electronics layout
 (generate_dual_motor_electronics.py, simple bodies).
@@ -23,7 +23,7 @@ Outputs (renders/):
 * 4_end_b.png: End B with the rear splitter from the outer end, without the wheels
 * 5_dual_motor.png: dual motor mount, motors, pinions and spur gear from the middle of the car, without the wheels, the
   top brace and the shock towers
-* 6_battery_trays.png: the battery tray of the right side (plate, spacers and standoffs), without the wheels
+* 6_battery_trays.png: the battery tray of the right side (plate, washers and nuts), without the wheels
 * 7_electronics.png: the car with the electronics layout, without the wheels
 
 Usage (from the root directory of the repository, after generate_dual_motor.py, generate_battery_trays_dual_motor.py and
@@ -118,7 +118,7 @@ def parts(assembly, plate_geom):
         out.append((name, group(name), s))
     trays = BTD.car_parts(plate_geom)
     out += [(n, "battery_tray", s) for n, k, s in trays if k == "tray"]
-    out += [(n, "link", s) for n, k, s in trays if k in ("spacer", "standoff", "screw")]       # stock parts of the trays
+    out += [(n, "link", s) for n, k, s in trays if k in ("washer", "nut", "screw")]            # stock parts of the trays
     out += [(n, k, s) for n, k, s, _ in E.electronics(plate_geom) if k in ELEC_KEYS]
     return out
 

@@ -2,7 +2,7 @@
   "part": "Battery tray of the dual motor setup for a shorty LiPo hardcase (2S or 3S) on edge, 2 pieces: flat plate, carbon 2.0 mm. The right tray is the left tray turned over (mirror image; the plate has no countersinks). Own part of the dual motor setup (owner, 2026-12-20: carbon plates with crosswise battery straps instead of the 3D printed trays).",
   "units": "mm",
   "coordinate_system": "Chassis plate coordinates (assembly): x across the car (+x right side seen toward End A), y along the car (End B at y = 0, End A front), z = 0 bottom face of the chassis plate of the speedrun car (top face of the chassis plate at z = 2.0).",
-  "design": "One tray on each outer part of the chassis plate of the dual motor setup, outside the motors and the ESCs, on the holes H38 to H41 (left) or H42 to H45 (right). The tray plate sits on 4 spacers above the chassis plate, so that the battery straps pass under it (owner, 2026-12-20). The battery stands on its narrow side (on edge) on the plate. 2 battery straps 20 mm run crosswise: each strap passes under the plate, comes up in a notch of the plate edge on each side of the battery and closes over the battery. 4 threaded standoffs on the plate are the nuts of the 4 countersunk screws from below and the end stops of the battery along the car.",
+  "design": "One tray on each outer part of the chassis plate of the dual motor setup, outside the motors and the ESCs, on the holes H38 to H41 (left) or H42 to H45 (right). The tray plate sits on washers above the chassis plate, so that the battery straps pass under it (owner, 2026-12-20). The battery stands on its narrow side (on edge) on the plate. 2 battery straps cross each other (owner, 2026-12-20: one strap vertical and one strap horizontal in the top view): the crosswise strap runs across the car at the middle of the battery, under the plate and up in a notch of the plate edge on each side of the battery; the lengthwise strap runs along the car on the centre line of the battery, under the plate and up through a slot of the plate at each end of the battery. Both close over the battery. The lengthwise strap holds the battery along the car. 4 countersunk screws from below pass through the chassis plate, the washers and the tray plate and are tightened with hex nuts on the tray plate (owner, 2026-12-20).",
   "source_codes": {
     "owner": "Answer of the owner",
     "plate": "Hole pattern of the chassis plate of the dual motor setup (chassis_plate_dual_motor_geometry.json)",
@@ -19,7 +19,7 @@
         "H41"
       ],
       "source": "plate",
-      "note": "Holes of the chassis plate at the 2 ends of the left tray: H38 (-72.1, 101.9), H39 (-88.1, 101.9), H40 (-72.1, 205.7), H41 (-88.1, 205.7). The right tray sits on the mirrored holes H42 (72.1, 101.9), H43 (88.1, 101.9), H44 (72.1, 205.7), H45 (88.1, 205.7). Unchanged from the 3D printed trays: the chassis plate does not change."
+      "note": "Holes of the chassis plate at the 2 ends of the left tray: H38 (-72.1, 98.3), H39 (-88.1, 98.3), H40 (-72.1, 209.3), H41 (-88.1, 209.3). The right tray sits on the mirrored holes H42 (72.1, 98.3), H43 (88.1, 98.3), H44 (72.1, 209.3), H45 (88.1, 209.3). The holes lie 7.5 beyond the ends of the battery (3.9 with the 3D printed trays): the slot of the lengthwise strap lies between the battery and the holes."
     },
     "battery": {
       "value": [
@@ -29,22 +29,27 @@
         2.0
       ],
       "source": "owner",
-      "note": "Shorty LiPo hardcase, 2S or 3S (owner: shorty packs), on edge: length (along the car), thickness (across the car), width (vertical, on edge), radius of the vertical edges (assumed). Largest pack for the tray: 96 x 47 x 25 mm; selected pack Ruddog RP-0409 3S (96 x 46.5 x 25 mm). Leads (XT60, balancer) at the end face toward End B, above the end stops."
+      "note": "Shorty LiPo hardcase, 2S or 3S (owner: shorty packs), on edge: length (along the car), thickness (across the car), width (vertical, on edge), radius of the vertical edges (assumed). Largest pack for the tray: 96 x 47 x 25 mm; selected pack Ruddog RP-0409 3S (96 x 46.5 x 25 mm). Leads (XT60, balancer) at the end face toward End B."
     },
     "battery_x_inner": {
       "value": -67.6,
       "source": "derived",
-      "note": "Inner side of the battery of the left tray (toward the middle of the car), unchanged from the 3D printed trays: the battery stands in the middle between the holes of each end (x = -72.1 and -88.1). Outer side at -92.6."
+      "note": "Inner side of the battery of the left tray (toward the middle of the car), unchanged from the 3D printed trays: the battery stands in the middle between the holes of each end (x = -72.1 and -88.1) and of both ends (y = 153.8). Outer side at -92.6."
     },
     "plate_t": {
       "value": 2.0,
       "source": "owner",
       "note": "Thickness of the tray plate, carbon (owner, 2026-12-20: 2 mm is enough)."
     },
-    "gap": {
-      "value": 4.0,
-      "source": "design",
-      "note": "Distance between the top face of the chassis plate and the bottom face of the tray plate (height of the spacers): thickness of the thickest strap (3.0) plus 1.0. The battery stands 8.0 above the bottom face of the chassis plate of the speedrun car (z = 0), its top at 55.0."
+    "washers": {
+      "value": [
+        7.0,
+        3.2,
+        1.0,
+        7
+      ],
+      "source": "owner, design",
+      "note": "Washers M3 between the chassis plate and the tray plate (owner, 2026-12-20: the elevation is made with washers), 4 stacks per tray: outer diameter (6.0 to 7.0), bore, thickness, number per screw (for example 7 washers 1.0, or 3 washers 2.0 and 1 washer 1.0). Height of the stack 7.0: the 2 straps cross under the plate (2 x 3.0) plus 1.0. The stack follows the straps: sum of the thicknesses of the 2 straps plus 1.0 (5.0 with straps 2.0 thick). The battery stands 11.0 above the bottom face of the chassis plate of the speedrun car (z = 0), its top at 58.0."
     },
     "plate_margin": {
       "value": [
@@ -52,17 +57,25 @@
         4.0
       ],
       "source": "design",
-      "note": "Plate beyond the battery across the car (each side), plate beyond the centres of the holes along the car. Plate of the left tray: x = -95.1 to -65.1, y = 97.9 to 209.7 (the footprint of the 3D printed tray without its ears at the straps)."
+      "note": "Plate beyond the battery across the car (each side), plate beyond the centres of the holes along the car. Plate of the left tray: x = -95.1 to -65.1, y = 94.3 to 213.3."
     },
-    "strap": {
+    "strap_cross": {
       "value": [
         20.0,
-        200.0,
-        3.0,
-        50.0
+        225.0,
+        3.0
       ],
-      "source": "market, design",
-      "note": "Battery straps: width, length, largest thickness (model and checks), distance between the 2 straps along the car (symmetric to the middle of the battery, as on the 3D printed trays). First choice: strap 20 x 200 mm with a rubber coated inner side and a metal buckle (thickness not published; the stitched types with a silicone strip are 3.0 thick)."
+      "source": "owner, market, design",
+      "note": "Crosswise strap (across the car, at the middle of the battery): width, length, thickness (model and checks: 3.0, the only thickness that is published for a battery strap; to be measured). It lies outside the lengthwise strap where the 2 straps cross (on the battery and under the plate). Loop 172 with straps 3.0 thick."
+    },
+    "strap_long": {
+      "value": [
+        20.0,
+        350.0,
+        3.0
+      ],
+      "source": "owner, market, design",
+      "note": "Lengthwise strap (along the car, on the centre line of the battery): width, length, thickness (model and checks: 3.0, as the crosswise strap; to be measured). It lies on the battery and on the bottom face of the plate. Loop 302 with a strap 3.0 thick."
     },
     "notch": {
       "value": [
@@ -72,7 +85,17 @@
         0.5
       ],
       "source": "design",
-      "note": "Notches of the plate edges for the straps (open toward the side, so the thickness of the strap is not limited by the plate): length along the car (strap 20 plus 1.0 each side), depth beyond the side of the battery (the plate between 2 notches is 24.0 wide, 0.5 narrower than the battery on each side, so the strap lies on the battery), radius in the corners at the bottom of the notch (milling cutter 2.0), radius at the mouth."
+      "note": "Notches of the long plate edges for the crosswise strap (open toward the side, so the thickness of the strap is not limited by the plate): length along the car (strap 20 plus 1.0 each side), depth beyond the side of the battery (the plate between the 2 notches is 24.0 wide, 0.5 narrower than the battery on each side, so the strap lies on the battery), radius in the corners at the bottom of the notch (milling cutter 2.0), radius at the mouth."
+    },
+    "slot": {
+      "value": [
+        22.0,
+        4.0,
+        0.5,
+        1.0
+      ],
+      "source": "design",
+      "note": "Slots of the plate for the lengthwise strap, one at each end of the battery: length across the car (strap 20 plus 1.0 each side), width along the car (strap up to 3.0 thick), part of the width under the end of the battery (so the strap lies on the battery), corner radius (milling cutter 2.0). 2.4 of material between a slot and the holes."
     },
     "corner_radius": {
       "value": 2.0,
@@ -84,22 +107,14 @@
       "source": "plate",
       "note": "Through holes of the plate for the screws M3 (as the holes of the chassis plate), no countersinks."
     },
-    "spacer": {
+    "nut": {
       "value": [
-        6.0,
-        3.2
-      ],
-      "source": "design",
-      "note": "Spacers M3 between the chassis plate and the tray plate, aluminium, 4 per tray: outer diameter, bore. Height: gap (4.0; for example 2 spacers 3 x 6 x 2.0)."
-    },
-    "standoff": {
-      "value": [
-        6.0,
-        10.0,
+        5.5,
+        2.4,
         2.5
       ],
-      "source": "design",
-      "note": "Standoffs M3 with internal thread on the tray plate, aluminium, 4 per tray: outer diameter (round 6.0, or hexagon 5.5 across the flats), length, core hole of the thread (model). They are the nuts of the screws and the end stops of the battery: 0.9 between a standoff and the end of a battery 96.0 long."
+      "source": "owner, design",
+      "note": "Hex nuts M3 (ISO 4032) on the tray plate, 4 per tray (owner, 2026-12-20): width across the flats, height, core hole of the thread (model). Self-locking nuts (ISO 10511, 4.0 high) need screws M3x18 with washers 7.0."
     },
     "screw": {
       "value": [
@@ -108,7 +123,7 @@
         6.0
       ],
       "source": "design",
-      "note": "Countersunk screws M3x16 from below, 4 per tray: length (with the head), thread diameter, head diameter. Through the chassis plate (3.0), the spacer (4.0) and the tray plate (2.0): 7.0 of thread in the standoff."
+      "note": "Countersunk screws M3x16 from below, 4 per tray: length (with the head), thread diameter, head diameter. Through the chassis plate (3.0), the washers (7.0), the tray plate (2.0) and the nut (2.4): the screw ends 1.6 above the nut. With self-locking nuts (4.0 high) and washers 7.0: M3x18."
     }
   }
 }

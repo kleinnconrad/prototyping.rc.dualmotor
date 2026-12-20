@@ -32,8 +32,8 @@ Material: Carbon plate 2.0 mm. Quantity: 2 (right tray: this plate turned over).
 | `battery_tray_dual_motor_left.step` | Master geometry of the part |
 | `battery_tray_dual_motor_left.stl` | Mesh of the left tray |
 | `battery_tray_dual_motor_right.step`, `.stl` | Right tray in the assembly position: the same plate turned over |
-| `battery_tray_dual_motor.dxf` | Outline and holes for the order (2D milling), 2 pieces |
-| `battery_tray_dual_motor_geometry.json` | Geometry data of the left tray: outline, holes, thickness |
+| `battery_tray_dual_motor.dxf` | Outline, slots and holes for the order (2D milling), 2 pieces |
+| `battery_tray_dual_motor_geometry.json` | Geometry data of the left tray: outline, slots, holes, thickness |
 | `battery_tray_dual_motor_parameters.json` | Parameters of the trays with their sources |
 
 ## Generating the drawings

@@ -138,13 +138,15 @@ def electronics(plate_geom=None):
                    (x, MOTOR_END + 0.25 * gap, zt), (x, MOTOR_END - 1.5, zt), (x, MOTOR_END - 4.0, zs)]
             parts.append((f"motor wire {'ABC'[k]} {side}", "motorwire", tube(mirror_pts(pts, sx), 1.3),
                           (f"ESC {side}", motor)))
-        # battery leads: from the end of the battery to the XT60 pair, from the XT60 pair to the ESC
+        # battery leads: from the end of the battery to the XT60 pair, from the XT60 pair to the ESC. The lengthwise
+        # strap of the tray covers 20 of the 25 mm of the end face of the battery; where the leads leave the case of
+        # the pack is not known, so the leads may pass the strap in the model (open point, docs/battery_tray.md)
         xm = XT60_X0 + XT60[0] / 2
         # behind the XT60 pair (End B side): the battery ends in front of its rear face since the trays moved toward End A
         for colour, xb, zl, zb, ym in (("red", 70.0, 33.5, 43.0, XT60_Y0 - 5.0), ("black", 75.0, 26.0, 43.0, XT60_Y0 - 10.5)):
             pts = [(xb, bat_y0, zb), (xb, ym + 2.5, zb), (63.0, ym, (zb + zl) / 2), (xm, ym + 1.5, zl), (xm, XT60_Y0, zl)]
             parts.append((f"battery lead {colour} {side} (battery - XT60)", colour, tube(mirror_pts(pts, sx), 1.65),
-                          (f"battery {side}", f"XT60 {side}")))
+                          (f"battery {side}", f"XT60 {side}", f"lengthwise battery strap {side}")))
             pts = [(xm, XT60_Y0 + XT60[1], zl), (xm, (XT60_Y0 + XT60[1] + ESC_Y0) / 2, zl), (xm, ESC_Y0, zl)]
             parts.append((f"battery lead {colour} {side} (XT60 - ESC)", colour, tube(mirror_pts(pts, sx), 1.65),
                           (f"XT60 {side}", f"ESC {side}")))
@@ -246,7 +248,7 @@ def picture(out_png):
              "parallel.\nESC Hobbywing QuicRun WP 10BL120 G2 52.8 x 39.8 x 38.2 mm (manufacturer data), crosswise behind each motor "
              "(Hobbywing QuicRun 3652SL G2 4000KV, sensorless);\nbattery shorty 3S Ruddog RP-0409 3000 mAh 50C "
              "(96 x 46.5 x 25 mm; modelled with the largest size of the tray, 96 x 47 x 25 mm), on edge on a tray plate "
-             "(carbon, 2 crosswise straps) on each outer part of the chassis plate (holes H38 to H45).\nBattery leads with an XT60 connector pair beside each "
+             "(carbon, 2 straps that cross) on each outer part of the chassis plate (holes H38 to H45).\nBattery leads with an XT60 connector pair beside each "
              "motor; receiver (size assumed) on the top plate of the servo mount.\nNot modelled: body (190 mm wide), "
              "switches of the ESCs, antenna; the wires are simple bodies.")
     fig.text(0.02, 0.24, notes, fontsize=9, va="top", linespacing=1.6)
@@ -291,7 +293,8 @@ def main():
     by = {q[0]: q[2] for q in parts + [(n, k, s, None) for n, k, s, _ in new]}
     for a, b in (("ESC right", "running gear servo mount top plate"), ("ESC right", "speedrun top brace"),
                  ("battery tray right", "running gear servo mount floating post"),
-                 ("battery tray right", "ESC right"), ("battery tray left", "ESC left"), ("battery straps right", "ESC right"),
+                 ("battery tray right", "ESC right"), ("battery tray left", "ESC left"),
+                 ("crosswise battery strap right", "ESC right"), ("lengthwise battery strap right", "ESC right"),
                  ("battery right", "ESC right"), ("XT60 right", f"{G.MOTOR_NAME} right"), ("ESC right", "centre shaft support 1"), ("ESC right", "centre shaft support 2"),
                  ("ESC right", f"{G.MOTOR_NAME} right"), ("receiver", "speedrun top brace"),
                  ("Y junction", "speedrun top brace")):

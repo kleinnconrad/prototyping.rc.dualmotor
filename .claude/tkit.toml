@@ -53,15 +53,15 @@ timeout = 900
 "out/docs/dual_motor_drawing.png" = "docs/"
 
 # Battery trays (2 pieces, right = left turned over) for shorty packs on edge on the outer parts of the chassis plate:
-# carbon plates 2.0 mm on spacers, 2 crosswise straps each, standoffs as end stops (parameters in
-# cad/dual_motor/battery_tray). Fails on an overlap with the assembly, a clearance below 0.5 mm, less than 3 mm to the
-# front tyre over the steering range, less than 0.5 mm free under the plate beside the strap, a short strap or a short
-# thread of the screws in the standoffs.
+# carbon plates 2.0 mm on washers, 2 straps each that cross (one across, one along the car), screws from below with
+# hex nuts on the plate (parameters in cad/dual_motor/battery_tray). Fails on an overlap with the assembly, a clearance
+# below 0.5 mm, less than 3 mm to the front tyre over the steering range, less than 0.5 mm free under the plate below
+# the straps, a short strap, a short screw or less than 2 mm of material between a slot and a hole.
 [targets.dual-motor-battery-trays]
 cmd = "uv run python scripts/dual_motor/generate_battery_trays_dual_motor.py --root out/dual_motor"
 requires = ["dual-motor"]
 success = "checks: passed"
-summary = ["valid", "aluminium", "interference", "clearance", "strap", "screws M3", "standoffs", "battery:", "checks:"]
+summary = ["valid", "aluminium", "interference", "clearance", "strap", "screws M3", "material between", "battery:", "checks:"]
 inputs = ["cad/dual_motor/battery_tray/battery_tray_dual_motor_parameters.json"]
 timeout = 900
 

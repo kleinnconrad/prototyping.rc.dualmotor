@@ -1,90 +1,102 @@
 spec:
   meta:
-    brand: Rotorama (first choice), iFlight (alternative)
-    model: Battery strap 20 x 200 mm with a rubber coated inner side and a metal buckle
+    brand: RJXHobby (first choice), Rotorama (alternative)
+    model: Battery straps 20 mm with a metal buckle and a non-slip inner side, 2 lengths
     type: Battery straps and stock parts of the battery trays of the dual motor setup
-    part_number: Rotorama battery strap rubberized Kevlar 20x200 (first choice); iFlight Pro1640, 15 x 200 mm
-      (alternative)
+    part_number: RJXHobby RJX3701, 20 x 225 mm and 20 x 350 mm (first choice); Rotorama battery strap rubberized
+      Kevlar 20x250 and 20x350 (alternative)
     decision_status: 'Proposal, 2026-12-20 (not confirmed by the owner, not ordered). The battery trays are carbon plates
-      with 2 crosswise straps each (owner, 2026-12-20); cad/dual_motor/battery_tray, docs/battery_tray.md.'
-    data_source: 'Retailer and manufacturer pages, 2026-12-20. The values were read from search result extracts; the
-      product pages were not opened. The thickness of the selected straps and the size of the buckles are not
-      published: measure both before the tray plates are ordered.'
+      with 2 straps each that cross (owner, 2026-12-20: one strap along and one strap across the car);
+      cad/dual_motor/battery_tray, docs/battery_tray.md.'
+    data_source: 'Retailer and manufacturer pages, 2026-12-20. All values were read from search result extracts; no
+      product page was opened. Thickness: published for RJXHobby straps only (3.0 mm). Buckle sizes are not published.
+      Measure the straps before the tray plates are ordered.'
   properties:
     requirement:
-      loop_mm: 'Approx. 150 (inner side of the strap) to 160 (middle line of a strap 3.0 mm thick): around the battery on
-        edge (25 x 47 mm) and the tray plate (2.0 mm).'
-      length_mm: 200 (40 to 50 mm of overlap for the hook-and-loop closure; check of the generator, strap 3.0 mm
-        thick, 40 mm)
-      width_mm: 20 (notches of the tray plate 22 mm long; a strap 15 mm wide fits too)
-      thickness_mm: up to 3.0 (gap under the tray plate 4.0 mm; the notches are open toward the side)
-      buckle: 'Stays above the tray plate, on the top or on the outer side of the battery. It does not pass under the
-        plate: the free end of the strap is threaded.'
-      grip: Rubber or silicone coated inner side. The straps hold the battery across the car and against tipping; the
-        standoffs of the tray hold it along the car.
-      quantity: 4 (2 per battery)
+      crosswise_strap:
+        path: Across the car at the middle of the battery, around the battery on edge (25 x 47 mm) and the tray plate
+          (2.0 mm), outside the lengthwise strap where the 2 straps cross.
+        loop_mm: 172 with straps 3.0 mm thick (164 with straps 2.0 mm thick)
+        length_mm: 220 to 230 (at least 202); model 225
+        quantity: 2 (1 per battery)
+      lengthwise_strap:
+        path: Along the car on the centre line of the battery, around the length of the battery (96 x 47 mm) and the
+          tray plate, through the 2 slots of the plate.
+        loop_mm: 302 with a strap 3.0 mm thick (298 with a strap 2.0 mm thick)
+        length_mm: 350 to 400 (at least 332); model 350
+        quantity: 2 (1 per battery)
+      length_rule: 'Length of a strap = loop + overlap of the hook-and-loop closure. Overlap: at least 30 mm, 45 to 60
+        mm recommended. docs/battery_tray.md, section "Length of the battery straps".'
+      width_mm: 20 (notches and slots of the tray plate 22 mm long; a strap 15 or 16 mm wide fits too)
+      thickness_mm: 'Up to 3.0 (slots of the lengthwise strap 4.0 mm wide). The 2 straps cross under the tray plate: the
+        stack of washers is the sum of the 2 thicknesses plus 1.0 mm (7.0 mm with straps 3.0 mm thick).'
+      buckle: Stays above the tray plate. The free end of the strap is threaded under the plate.
+      grip: Rubber or silicone coated inner side.
     candidates:
-      - model: Rotorama battery strap rubberized Kevlar 20x200
-        size_mm: 20 x 200
-        thickness_mm: not published
-        weight_g: 6.5
-        buckle: metal, one piece (no weld)
-        grip: rubber threads woven into the strap
-        pack: 1 piece, approx. EUR 1.99
-        source: https://www.rotorama.com/baterie/rotorama-battery-strap-pogumovany-kevlar-20x200
-        assessment: 'First choice: length and width as required, shop in the EU (Czech Republic), listed in stock.'
-      - model: iFlight microfiber rubber battery strap 15 mm (Pro1640)
-        size_mm: 15 x 200 (also 15 x 150 and 15 x 250)
-        thickness_mm: not published
-        buckle: iron
-        grip: rubber coated side
-        pack: 5 pieces
-        source: https://www.fpv24.com/en/iflight/iflight-battery-strap-15x200mm-kevlar-5-pieces
-        assessment: 'Alternative: retailer in Germany, same length; 15 mm wide (3.5 mm of play along the car in each
-          notch).'
-      - model: RJXHobby Kevlar stitched non-slip silicone battery strap (RJX3701BK and similar)
-        size_mm: 20 x 220 or 20 x 225 (also 180 to 250)
-        thickness_mm: 3.0 (retailer page)
-        buckle: electroplated metal or zinc alloy
+      - model: RJXHobby RJX3701 (Kevlar stitched, silicone strip; also RJX3108 with rubber grip)
+        sizes_mm: 20 x 180, 200, 210, 220, 225, 230, 250, 300, 350, 400
+        thickness_mm: 3.0 (published for RJX3108; not stated for RJX3701)
+        buckle: zinc alloy, seamless
         grip: silicone strip
         pack: 2 pieces
-        source: https://rcdrone.top/products/src-rjx3701bk-200mm-rjxhobby-2pcs-kevlar-stitched-non-slip-silicone-battery-straps-width-20mm-length-180-200-210-220-225-230-250-300-350-400mm
-        assessment: 'If the overlap of a strap 200 mm long proves short: 60 to 65 mm of overlap. Import. Thickest strap
-          found: its 3.0 mm set the gap under the tray plate.'
-      - model: Velcro One-Wrap strap 20 x 200 mm (RS 198-5437 and similar)
-        size_mm: 20 x 200
-        thickness_mm: 2.35 (retailer page)
-        buckle: none
-        grip: none
-        pack: 25 pieces
-        source: https://de.rs-online.com/web/p/klettbaender/1985437
-        assessment: 'Not recommended: no buckle (the strap cannot be pulled tight against the buckle), no grip.'
+        source: https://www.rjxhobby.com/battery-straps
+        assessment: 'First choice: one series in both lengths (20 x 225 or 20 x 230 crosswise, 20 x 350 lengthwise; 20 x
+          400 if more overlap is wanted). No seller in the EU was found: import.'
+      - model: Rotorama battery strap rubberized Kevlar
+        sizes_mm: 20 x 200, 20 x 250, 20 x 350 (also 16 x 200, 16 x 250, 25 x 300)
+        thickness_mm: not published
+        buckle: metal, one piece (no weld)
+        grip: rubber threads woven into the strap
+        pack: 1 piece, approx. EUR 2.00 (250 mm), EUR 2.40 (350 mm)
+        source: https://www.rotorama.com/product/rotorama-battery-strap-pogumovany-kevlar-20x250
+        assessment: 'Alternative from a shop in the EU (Czech Republic): 20 x 250 crosswise (78 mm of overlap with a
+          strap 3.0 mm thick: the free end can be shortened; 20 x 200 is too short) and 20 x 350 lengthwise. One search
+          extract names the 350 mm strap as 25 x 350: check the width before the order (the slots take 20 mm).'
+      - model: Gemfan rubberized Kevlar strap
+        sizes_mm: 20 x 330
+        thickness_mm: not published
+        buckle: metal, one piece
+        grip: rubber
+        pack: 1 piece, approx. EUR 4.10 (rotorama.com)
+        assessment: 'Lengthwise strap for thin straps only: the overlap is 28 mm with a strap 3.0 mm thick, 32 mm with
+          2.0 mm.'
+      - model: RJXHobby RJX3107 (rubber grip)
+        sizes_mm: 16 x 150 to 400, including 350
+        thickness_mm: 3.0
+        buckle: zinc alloy, seamless
+        grip: silicone layer
+        pack: 2 pieces
+        assessment: 'Narrower lengthwise strap (16 x 350): it leaves 4.5 mm of the end face of the battery free on
+          each side for the leads.'
     rejected:
-      rc_car_straps: 'Straps of RC car brands (for example Team Corally C-50530, 20 x 250 mm) are 250 to 300 mm long, for
-        packs that lie flat: the free end (approx. 100 mm) is too long for a battery on edge. No strap of approx.
-        200 mm was found.'
-      straps_250_mm: FPV straps 20 x 250 mm (for example Ethix, TBS, Lumenier) are too long for the same reason.
+      straps_200_mm: 'Straps 20 x 200 mm (first proposal for 2 parallel straps across the car): too short for the
+        crosswise strap that runs over the lengthwise strap (28 mm of overlap with straps 3.0 mm thick).'
+      rc_car_straps: 'Team Corally C-50530 (20 x 250 mm) and C-50535 (20 x 300 mm): 300 mm is too short for the
+        lengthwise strap; no strap of 350 mm was found from RC car brands.'
+      one_wrap: Hook-and-loop tape without a buckle (Velcro One-Wrap) cannot be pulled tight against a buckle and has no
+        grip.
     shopping_item:
       add_to_list: true
-      quantity: 4
-      item_name: Rotorama battery strap rubberized Kevlar 20x200 (1 piece per pack; spares recommended)
+      quantity: 2
+      item_name: 'RJXHobby RJX3701 battery straps: 1 pack 20 x 225 mm and 1 pack 20 x 350 mm (2 pieces per pack)'
       category: Chassis & Mechanics
-      reference_link: https://www.rotorama.com/baterie/rotorama-battery-strap-pogumovany-kevlar-20x200
-      estimated_price_eur: 2.0
-      price_note: EUR 1.99 per piece (rotorama.com, search result extract, 2026-12-20)
+      reference_link: https://www.rjxhobby.com/battery-straps
+      estimated_price_eur: null
+      price_note: USD 11.99 per pack of 2 in one search extract (not confirmed, 2026-12-20)
     stock_parts_of_the_trays:
       description: Stock parts of the 2 battery trays (cad/dual_motor/battery_tray/battery_tray_dual_motor_parameters.json).
         No products selected.
-      spacers:
+      washers:
+        quantity: 56 washers 1.0 mm (7 per screw), or 24 washers 2.0 mm and 8 washers 1.0 mm
+        size: Washer M3, bore 3.2 mm, outer diameter 6 to 7 mm, aluminium or steel
+        function: Between the chassis plate and the tray plate (owner). Height of each stack 7.0 mm with straps 3.0 mm
+          thick; sum of the thicknesses of the 2 straps plus 1.0 mm.
+      nuts:
         quantity: 8
-        size: Aluminium spacer M3, outer diameter 6 mm, 4.0 mm high (or 16 spacers 3 x 6 x 2.0 mm)
-        function: Between the chassis plate and the tray plate (gap for the straps)
-      standoffs:
-        quantity: 8
-        size: Aluminium standoff M3 with internal thread, round 6 mm (or hexagon 5.5 mm across the flats), 10 mm long
-        function: Nuts of the screws and end stops of the battery along the car
+        size: Hex nut M3 (ISO 4032), 5.5 mm across the flats, 2.4 mm high
+        function: On the tray plate (owner). Self-locking nuts (4.0 mm high) need screws M3x18 with washers 7.0 mm.
       screws:
         quantity: 8
         size: Countersunk screw M3x16 (ISO 10642)
-        function: From below through the chassis plate (3.0 mm), the spacer and the tray plate; 7.0 mm of thread in the
-          standoff
+        function: From below through the chassis plate (3.0 mm), the washers (7.0 mm), the tray plate (2.0 mm) and
+          the nut; the screw ends 1.6 mm above the nut
