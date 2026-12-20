@@ -33,7 +33,7 @@ spec:
       packaging_note: Crosswise behind the motors (electronics layout of the CAD model, layout B), x = +-9.0 to +-61.8
         mm, y = 123.5 to 163.3 mm. 39.8 mm along the car (Castle Mamba X 35.2 mm), so centre shaft support 2 stands
         4.5 mm beyond mid-span of the centre driveshaft (bearing y = 167.0 mm, 0.65 mm to the fixed post of the servo
-        mount). Clearances 0.50 mm to the supports, 2.30 mm to the battery trays, 3.25 mm to the top brace.
+        mount). Clearances 0.50 mm to the supports, 3.30 mm to the battery trays (2.80 mm to the straps), 3.25 mm to the top brace.
       synchronisation: Both ESCs get the same throttle signal (Y cable on channel 2). Identical settings and throttle
         calibration on both ESCs. Sensorless motors - each ESC finds the position of its rotor from the voltage of the
         turning motor; the start from standstill is less smooth than with sensored motors. To be tested with the 2

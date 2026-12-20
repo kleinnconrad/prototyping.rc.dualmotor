@@ -18,7 +18,7 @@ One battery and one ESC per motor; both ESCs get the same throttle signal. The E
 | Part | Model | Source |
 |:---|:---|:---|
 | ESC (2 pieces) | Hobbywing QuicRun WP 10BL120 G2, 52.8 x 39.8 x 38.2 mm with the fan shroud, 119 g (manufacturer data; fan shroud 36 x 36 x 8.2 mm, assumed within the height). Crosswise behind each motor: x = ±9.0 to ±61.8 mm, y = 123.5 to 163.3 mm. Support 1 stands between the motors and the ESCs, support 2 between the ESCs and the servo mount. | Manufacturer (size) |
-| Battery (2 pieces) | Shorty 3S Ruddog RP-0409 (owner; 3000 mAh, 50C, XT60, 96 x 46.5 x 25 mm, 219 g, spec in [`specs/electronics/battery`](../specs/electronics/battery/spec_battery.yaml)), modelled with the largest size of the tray, 96 x 47 x 25 mm, on edge in the trays on the outer parts, outside the ESC: x = ±67.6 to ±92.6 mm, y = 105.8 to 201.8 mm (see [battery trays](battery_tray.md)) | Owner, manufacturer (size) |
+| Battery (2 pieces) | Shorty 3S Ruddog RP-0409 (owner; 3000 mAh, 50C, XT60, 96 x 46.5 x 25 mm, 219 g, spec in [`specs/electronics/battery`](../specs/electronics/battery/spec_battery.yaml)), modelled with the largest size of the tray, 96 x 47 x 25 mm, on edge on the tray plates on the outer parts, outside the ESC: x = ±67.6 to ±92.6 mm, y = 105.8 to 201.8 mm, z = 8.0 to 55.0 mm (see [battery trays](battery_tray.md)) | Owner, manufacturer (size) |
 | Battery leads | Each battery feeds the ESC on its side: leads from the end of the battery (End B side) behind the XT60 connector pair beside the motor (y = 92.6 to 116.6 mm, x = ±52.5 to ±60.5 mm) and into it, from there to the face of the ESC | Simple bodies |
 | Motor wires | A, B, C from the face of the ESC over the gap of 6.0 mm to the top of the motor near its end; the motors are sensorless, there are no sensor cables | Simple bodies |
 | Receiver | Konect RG4CHWP (4 channels), size 36 x 24 x 14 mm assumed, on the top plate of the servo mount; plugs of channel 1 and 2 on its inner face | Spec (model), assumed (size) |
@@ -29,7 +29,7 @@ One battery and one ESC per motor; both ESCs get the same throttle signal. The E
 
 ## Checks of the electronics layout
 * Interference check: 0 mm³; the new parts do not overlap with the parts of the assembly and with each other (each wire touches only the parts at its ends).
-* Clearances: ESC to support 1 0.50 / 0.52 mm, ESC to support 2 0.50 / 0.72 mm, ESC to servo mount top plate 7.35 mm, ESC to motor 6.02 mm, ESC to top brace 3.25 mm, ESC to battery tray 2.30 mm, battery to ESC 5.80 mm, battery tray to floating post of the servo mount 1.70 mm, XT60 to motor 5.15 mm, Y junction to top brace 0.20 mm.
+* Clearances: ESC to support 1 0.50 / 0.52 mm, ESC to support 2 0.50 / 0.72 mm, ESC to servo mount top plate 7.35 mm, ESC to motor 6.02 mm, ESC to top brace 3.25 mm, ESC to battery tray 3.30 mm, straps to ESC 2.80 mm, battery to ESC 5.80 mm, battery tray to floating post of the servo mount 1.70 mm, XT60 to motor 5.15 mm, Y junction to top brace 0.20 mm.
 * Current per ESC (estimate, 120 A ESC): at the top speed at 11.1 V approx. 41 to 55 A with the pinions 47T and 56 to 74 A with the speed pinions 52T; wheel load per motor 14.9 %. Battery Ruddog RP-0409: 14 to 18C (pinions 47T), 19 to 25C (speed pinions 52T).
 
 ## Connection and setup of the ESCs
