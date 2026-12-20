@@ -35,6 +35,7 @@ Outputs (below cad/dual_motor or the root folder given with --root; paths.py):
 Requires the packages cadquery and numpy.
 """
 import argparse
+import json
 import math
 import os
 import sys
@@ -47,7 +48,6 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.abspath("scripts/cad"))
 import generate_shaft_support as SS  # noqa: E402
-import generate_battery_tray as BT  # noqa: E402
 from generate_bulkhead_lower import load_params  # noqa: E402
 import paths as PA  # noqa: E402
 
@@ -60,14 +60,19 @@ TOUCHING = {("split sleeve of the centre shaft support", "centre driveshaft"),
             ("split sleeve of the centre shaft support", "bearing of the centre shaft support"),
             ("bearing of the centre shaft support", "centre shaft support")}
 
-_speedrun_layout = SS.layout
-
-
 def _layout(p):
-    """Layout of the speedrun script with the bearing at bearing_y (the upright and the bore follow yc)."""
-    g = _speedrun_layout(p)
-    g["yc"] = p.get("bearing_y", g["yc"])
-    return g
+    """Layout of the speedrun script (holes, shaft axis, bar) with the bearing at bearing_y (the upright and the bore
+    follow yc). Without the ear of the speedrun battery tray, which the speedrun layout reads for a relief of its
+    upright: the battery trays of the dual motor setup are carbon plates on the outer parts, far from the supports."""
+    with open(SS.PLATE_GEOM, encoding="utf-8") as f:
+        h = {q["id"]: (q["x"], q["y"]) for q in json.load(f)["holes"]}
+    hs = [h[k] for k in p["mount_holes"]]
+    dp = load_params(SS.D.PARAMS)
+    lay = SS.D.layout(dp, load_params(SS.D.LOWER))
+    bl, br, bh, be = p["bar"]
+    return dict(hs=hs, yc=p.get("bearing_y", (hs[0][1] + hs[1][1]) / 2), za=lay["z"], pins=lay["pins"],
+                shaft_d=dp["shaft_d"], pin=(dp["pin_d"], dp["pin_length"]), z0=SS.PLATE_T, zb=SS.PLATE_T + bh,
+                bx=(bl, br), by=(hs[0][1] - be, hs[1][1] + be))
 
 
 SS.layout = _layout
@@ -110,12 +115,8 @@ SS.support_solid = support_solid
 
 
 def setup(plate_geom=None):
-    """Parameters; the speedrun script reads the holes from the chassis plate and the ear of the battery tray (far
-    from the supports in the dual motor setup) from the battery tray of the dual motor setup."""
-    geom = plate_geom or PA.plate_geom()
-    SS.PLATE_GEOM = geom
-    BT.PLATE_GEOM = geom
-    BT.PARAMS = PA.TRAY_PARAMS
+    """Parameters; the speedrun script reads the holes from the chassis plate."""
+    SS.PLATE_GEOM = plate_geom or PA.plate_geom()
     return load_params(PA.SUPPORT_PARAMS)
 
 

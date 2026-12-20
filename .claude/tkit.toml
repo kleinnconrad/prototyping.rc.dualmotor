@@ -52,21 +52,24 @@ timeout = 900
 "out/dual_motor/assembly/*" = "cad/dual_motor/assembly/"
 "out/docs/dual_motor_drawing.png" = "docs/"
 
-# Battery trays (2 pieces, right = left mirrored) for shorty packs on edge on the outer parts of the chassis plate, as far
-# toward End A as the plate allows: geometry from scripts/cad/generate_battery_tray.py with the parameters in
-# cad/dual_motor/battery_tray. Fails on an overlap with the assembly, a clearance below 0.5 mm or less than 3 mm to the
-# front tyre over the steering range.
+# Battery trays (2 pieces, right = left turned over) for shorty packs on edge on the outer parts of the chassis plate:
+# carbon plates 2.0 mm on spacers, 2 crosswise straps each, standoffs as end stops (parameters in
+# cad/dual_motor/battery_tray). Fails on an overlap with the assembly, a clearance below 0.5 mm, less than 3 mm to the
+# front tyre over the steering range, less than 0.5 mm free under the plate beside the strap, a short strap or a short
+# thread of the screws in the standoffs.
 [targets.dual-motor-battery-trays]
 cmd = "uv run python scripts/dual_motor/generate_battery_trays_dual_motor.py --root out/dual_motor"
 requires = ["dual-motor"]
 success = "checks: passed"
-summary = ["valid", "interference", "clearance", "battery:", "checks:"]
+summary = ["valid", "aluminium", "interference", "clearance", "strap", "screws M3", "standoffs", "battery:", "checks:"]
 inputs = ["cad/dual_motor/battery_tray/battery_tray_dual_motor_parameters.json"]
 timeout = 900
 
 [targets.dual-motor-battery-trays.publish]
 "out/dual_motor/battery_tray/battery_tray_dual_motor_left.*" = "cad/dual_motor/battery_tray/"
 "out/dual_motor/battery_tray/battery_tray_dual_motor_right.*" = "cad/dual_motor/battery_tray/"
+"out/dual_motor/battery_tray/battery_tray_dual_motor.dxf" = "cad/dual_motor/battery_tray/"
+"out/dual_motor/battery_tray/battery_tray_dual_motor_geometry.json" = "cad/dual_motor/battery_tray/"
 
 # Front splitter (carbon 3.0 mm, as the chassis plate; shape of the leanbuild splitter): geometry from
 # scripts/cad/generate_front_splitter.py with the parameters in cad/dual_motor/front_splitter. generate_dual_motor.py

@@ -1,0 +1,90 @@
+spec:
+  meta:
+    brand: Rotorama (first choice), iFlight (alternative)
+    model: Battery strap 20 x 200 mm with a rubber coated inner side and a metal buckle
+    type: Battery straps and stock parts of the battery trays of the dual motor setup
+    part_number: Rotorama battery strap rubberized Kevlar 20x200 (first choice); iFlight Pro1640, 15 x 200 mm
+      (alternative)
+    decision_status: 'Proposal, 2026-12-20 (not confirmed by the owner, not ordered). The battery trays are carbon plates
+      with 2 crosswise straps each (owner, 2026-12-20); cad/dual_motor/battery_tray, docs/battery_tray.md.'
+    data_source: 'Retailer and manufacturer pages, 2026-12-20. The values were read from search result extracts; the
+      product pages were not opened. The thickness of the selected straps and the size of the buckles are not
+      published: measure both before the tray plates are ordered.'
+  properties:
+    requirement:
+      loop_mm: 'Approx. 150 (inner side of the strap) to 160 (middle line of a strap 3.0 mm thick): around the battery on
+        edge (25 x 47 mm) and the tray plate (2.0 mm).'
+      length_mm: 200 (40 to 50 mm of overlap for the hook-and-loop closure; check of the generator, strap 3.0 mm
+        thick, 40 mm)
+      width_mm: 20 (notches of the tray plate 22 mm long; a strap 15 mm wide fits too)
+      thickness_mm: up to 3.0 (gap under the tray plate 4.0 mm; the notches are open toward the side)
+      buckle: 'Stays above the tray plate, on the top or on the outer side of the battery. It does not pass under the
+        plate: the free end of the strap is threaded.'
+      grip: Rubber or silicone coated inner side. The straps hold the battery across the car and against tipping; the
+        standoffs of the tray hold it along the car.
+      quantity: 4 (2 per battery)
+    candidates:
+      - model: Rotorama battery strap rubberized Kevlar 20x200
+        size_mm: 20 x 200
+        thickness_mm: not published
+        weight_g: 6.5
+        buckle: metal, one piece (no weld)
+        grip: rubber threads woven into the strap
+        pack: 1 piece, approx. EUR 1.99
+        source: https://www.rotorama.com/baterie/rotorama-battery-strap-pogumovany-kevlar-20x200
+        assessment: 'First choice: length and width as required, shop in the EU (Czech Republic), listed in stock.'
+      - model: iFlight microfiber rubber battery strap 15 mm (Pro1640)
+        size_mm: 15 x 200 (also 15 x 150 and 15 x 250)
+        thickness_mm: not published
+        buckle: iron
+        grip: rubber coated side
+        pack: 5 pieces
+        source: https://www.fpv24.com/en/iflight/iflight-battery-strap-15x200mm-kevlar-5-pieces
+        assessment: 'Alternative: retailer in Germany, same length; 15 mm wide (3.5 mm of play along the car in each
+          notch).'
+      - model: RJXHobby Kevlar stitched non-slip silicone battery strap (RJX3701BK and similar)
+        size_mm: 20 x 220 or 20 x 225 (also 180 to 250)
+        thickness_mm: 3.0 (retailer page)
+        buckle: electroplated metal or zinc alloy
+        grip: silicone strip
+        pack: 2 pieces
+        source: https://rcdrone.top/products/src-rjx3701bk-200mm-rjxhobby-2pcs-kevlar-stitched-non-slip-silicone-battery-straps-width-20mm-length-180-200-210-220-225-230-250-300-350-400mm
+        assessment: 'If the overlap of a strap 200 mm long proves short: 60 to 65 mm of overlap. Import. Thickest strap
+          found: its 3.0 mm set the gap under the tray plate.'
+      - model: Velcro One-Wrap strap 20 x 200 mm (RS 198-5437 and similar)
+        size_mm: 20 x 200
+        thickness_mm: 2.35 (retailer page)
+        buckle: none
+        grip: none
+        pack: 25 pieces
+        source: https://de.rs-online.com/web/p/klettbaender/1985437
+        assessment: 'Not recommended: no buckle (the strap cannot be pulled tight against the buckle), no grip.'
+    rejected:
+      rc_car_straps: 'Straps of RC car brands (for example Team Corally C-50530, 20 x 250 mm) are 250 to 300 mm long, for
+        packs that lie flat: the free end (approx. 100 mm) is too long for a battery on edge. No strap of approx.
+        200 mm was found.'
+      straps_250_mm: FPV straps 20 x 250 mm (for example Ethix, TBS, Lumenier) are too long for the same reason.
+    shopping_item:
+      add_to_list: true
+      quantity: 4
+      item_name: Rotorama battery strap rubberized Kevlar 20x200 (1 piece per pack; spares recommended)
+      category: Chassis & Mechanics
+      reference_link: https://www.rotorama.com/baterie/rotorama-battery-strap-pogumovany-kevlar-20x200
+      estimated_price_eur: 2.0
+      price_note: EUR 1.99 per piece (rotorama.com, search result extract, 2026-12-20)
+    stock_parts_of_the_trays:
+      description: Stock parts of the 2 battery trays (cad/dual_motor/battery_tray/battery_tray_dual_motor_parameters.json).
+        No products selected.
+      spacers:
+        quantity: 8
+        size: Aluminium spacer M3, outer diameter 6 mm, 4.0 mm high (or 16 spacers 3 x 6 x 2.0 mm)
+        function: Between the chassis plate and the tray plate (gap for the straps)
+      standoffs:
+        quantity: 8
+        size: Aluminium standoff M3 with internal thread, round 6 mm (or hexagon 5.5 mm across the flats), 10 mm long
+        function: Nuts of the screws and end stops of the battery along the car
+      screws:
+        quantity: 8
+        size: Countersunk screw M3x16 (ISO 10642)
+        function: From below through the chassis plate (3.0 mm), the spacer and the tray plate; 7.0 mm of thread in the
+          standoff

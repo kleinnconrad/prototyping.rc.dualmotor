@@ -6,7 +6,7 @@ Adds the electronics to the assembly of the dual motor setup (assembly/dual_moto
   layout B of the study study_second_shaft_bearing.py: centre shaft support 1 between the motors and the ESCs,
   support 2 between the ESCs and the servo mount.
 * 2 batteries shorty 3S Ruddog RP-0409 (owner, 2026-12-16; 96 x 46.5 x 25 mm, modelled with the largest size of
-  the tray, 96 x 47 x 25 mm), on edge in the 2 battery trays on the outer parts of
+  the tray, 96 x 47 x 25 mm), on edge on the 2 battery trays (carbon plates) on the outer parts of
   the chassis plate (generate_battery_trays_dual_motor.py), outside the ESC and the motor of each side. Each battery
   feeds the ESC on its side (battery leads with an XT60 connector pair).
 * Motor wires A, B, C from each ESC to its motor (sensorless motors: no sensor cables).
@@ -65,7 +65,7 @@ COLOURS = {"esc": P.rgb("esc"), "escfan": (0.22, 0.22, 0.24), "battery": P.rgb("
            "junction": P.rgb("ghost"), "motorwire": P.rgb("wire"), "red": (0.85, 0.08, 0.08),
            "black": (0.08, 0.08, 0.09), "signal": P.rgb("signal"), "servocable": P.rgb("swaybar")}
 LABELS = {"esc": "ESC (2 x Hobbywing QuicRun WP 10BL120 G2)", "battery": "battery shorty 3S (2 x, on edge)",
-          "tray": "battery tray (2 x)", "strap": "velcro straps 20 mm",
+          "tray": "battery tray (2 x, carbon)", "strap": "battery straps 20 mm",
           "xt60": "XT60 connector pair", "receiver": "receiver (4 channels) on the servo plate",
           "junction": "Y junction of the ESC signal cables", "motorwire": "motor wires A, B, C",
           "red": "battery lead +", "black": "battery lead -", "signal": "ESC signal cables, Y cable to channel 2",
@@ -245,8 +245,8 @@ def picture(out_png):
              "Y junction.\nRemove the red wire (BEC +) of one ESC at the Y junction: 2 BEC outputs must not work in "
              "parallel.\nESC Hobbywing QuicRun WP 10BL120 G2 52.8 x 39.8 x 38.2 mm (manufacturer data), crosswise behind each motor "
              "(Hobbywing QuicRun 3652SL G2 4000KV, sensorless);\nbattery shorty 3S Ruddog RP-0409 3000 mAh 50C "
-             "(96 x 46.5 x 25 mm; modelled with the largest size of the tray, 96 x 47 x 25 mm), on edge in a tray on "
-             "each outer part of the chassis plate (holes H38 to H45).\nBattery leads with an XT60 connector pair beside each "
+             "(96 x 46.5 x 25 mm; modelled with the largest size of the tray, 96 x 47 x 25 mm), on edge on a tray plate "
+             "(carbon, 2 crosswise straps) on each outer part of the chassis plate (holes H38 to H45).\nBattery leads with an XT60 connector pair beside each "
              "motor; receiver (size assumed) on the top plate of the servo mount.\nNot modelled: body (190 mm wide), "
              "switches of the ESCs, antenna; the wires are simple bodies.")
     fig.text(0.02, 0.24, notes, fontsize=9, va="top", linespacing=1.6)
@@ -291,7 +291,8 @@ def main():
     by = {q[0]: q[2] for q in parts + [(n, k, s, None) for n, k, s, _ in new]}
     for a, b in (("ESC right", "running gear servo mount top plate"), ("ESC right", "speedrun top brace"),
                  ("battery tray right", "running gear servo mount floating post"),
-                 ("battery tray right", "ESC right"), ("battery tray left", "ESC left"), ("battery right", "ESC right"), ("XT60 right", f"{G.MOTOR_NAME} right"), ("ESC right", "centre shaft support 1"), ("ESC right", "centre shaft support 2"),
+                 ("battery tray right", "ESC right"), ("battery tray left", "ESC left"), ("battery straps right", "ESC right"),
+                 ("battery right", "ESC right"), ("XT60 right", f"{G.MOTOR_NAME} right"), ("ESC right", "centre shaft support 1"), ("ESC right", "centre shaft support 2"),
                  ("ESC right", f"{G.MOTOR_NAME} right"), ("receiver", "speedrun top brace"),
                  ("Y junction", "speedrun top brace")):
         print(f"  clearance {a} / {b}: {by[a].distance(by[b]):.2f} mm")
