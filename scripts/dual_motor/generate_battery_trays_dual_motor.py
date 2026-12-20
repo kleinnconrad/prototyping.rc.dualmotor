@@ -101,10 +101,10 @@ def outline(p):
     cr = p["corner_radius"]
     xa, xb, na, nb = g["xa"], g["xb"], g["x_out"] + nd, g["x_in"] - nd
     V = [(xa, g["ty0"], cr), (xb, g["ty0"], cr)]
-    for y in g["ys"]:                                                        # inner edge, toward End A
+    for y in g["ys"]:                                                        # inner edge, from End B to End A
         V += [(xb, y - nl / 2, nm), (nb, y - nl / 2, nr), (nb, y + nl / 2, nr), (xb, y + nl / 2, nm)]
     V += [(xb, g["ty1"], cr), (xa, g["ty1"], cr)]
-    for y in reversed(g["ys"]):                                              # outer edge, toward End B
+    for y in reversed(g["ys"]):                                              # outer edge, from End A to End B
         V += [(xa, y + nl / 2, nm), (na, y + nl / 2, nr), (na, y - nl / 2, nr), (xa, y - nl / 2, nm)]
     return FS.filleted_polygon([v[:2] for v in V], [v[2] for v in V])
 
