@@ -17,6 +17,8 @@ SPLITTER = "front_splitter/front_splitter_dual_motor"             # + _plate / _
 REAR_SPLITTER = "rear_splitter/rear_splitter_dual_motor"         # + _plate / _mounting_plate .step, .stl, .dxf
 SUPPORT = "shaft_support/shaft_support_dual_motor"               # + _1, _2 (supports), _sleeve_half: .step, .stl
 SPEED_PINION = "speed_pinion/speed_pinion_dual_motor"           # + .step, .stl, .dxf (tooth profile)
+TOP_BRACE = "top_brace/top_brace_dual_motor"                     # + .step, .stl, .dxf, _geometry.json
+FAN_HOLDER = "fan_holder/fan_holder_dual_motor"                  # + .step, .stl, .dxf, _geometry.json
 ASSEMBLY = "assembly/dual_motor_assembly.step"
 DOCS = "docs"                                                     # documents, and pictures that are not CAD models
 DRAWING = "dual_motor_drawing.png"                                # mount and plate with the check results, in DOCS
@@ -27,6 +29,8 @@ SPLITTER_PARAMS = os.path.join(ROOT, "front_splitter", "front_splitter_dual_moto
 REAR_SPLITTER_PARAMS = os.path.join(ROOT, "rear_splitter", "rear_splitter_dual_motor_parameters.json")
 SUPPORT_PARAMS = os.path.join(ROOT, "shaft_support", "shaft_support_dual_motor_parameters.json")
 SPEED_PINION_PARAMS = os.path.join(ROOT, "speed_pinion", "speed_pinion_dual_motor_parameters.json")
+TOP_BRACE_PARAMS = os.path.join(ROOT, "top_brace", "top_brace_dual_motor_parameters.json")
+FAN_HOLDER_PARAMS = os.path.join(ROOT, "fan_holder", "fan_holder_dual_motor_parameters.json")
 
 
 def path(root, rel):

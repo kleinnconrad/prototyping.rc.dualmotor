@@ -6,15 +6,16 @@ with a 2x2 twill weave under a clear coat, machined aluminium, grey ground, 3 ar
 bodies for the picture only, as in the speedrun renders; the car stands on its tyres.
 
 Parts: the assembly of the dual motor setup (assembly/dual_motor_assembly.step: speedrun chassis with the chassis plate,
-the dual motor mount, the 2 motors and pinions, the front splitter and the rear splitter of the dual motor setup) and the
+the dual motor mount, the 2 motors and pinions, the front splitter and the rear splitter of the dual motor setup, the
+top brace and the fan holder with the 2 fans) and the
 2 battery trays
 (generate_battery_trays_dual_motor.py: carbon plates with their washers, nuts and screws). Without the batteries
 and the straps, as in the speedrun renders; the view
 electronics adds the ESCs, the batteries, the straps, the receiver and the wires of the electronics layout
 (generate_dual_motor_electronics.py, simple bodies).
 
-Look of the parts (picture only): chassis plate, top brace, shock towers, front and rear splitter, battery trays and the top
-plate of the servo mount carbon (chassis plate of the dual motor setup: carbon 3.0 mm, owner); dual motor mount, bulkheads, pivot blocks,
+Look of the parts (picture only): chassis plate, top brace, fan holder, shock towers, front and rear splitter, battery
+trays and the top plate of the servo mount carbon (chassis plate of the dual motor setup: carbon 3.0 mm, owner); dual motor mount, bulkheads, pivot blocks,
 wishbones, running gear and steering aluminium; centre shaft support PA12 (grey); motors dark metal.
 
 Outputs (renders/):
@@ -22,9 +23,10 @@ Outputs (renders/):
 * 2_top.png: top view (parallel projection, End A at the top); 3_side.png: side view (parallel projection)
 * 4_end_b.png: End B with the rear splitter from the outer end, without the wheels
 * 5_dual_motor.png: dual motor mount, motors, pinions and spur gear from the middle of the car, without the wheels, the
-  top brace and the shock towers
+  top brace, the fan holder and the shock towers
 * 6_battery_trays.png: the battery tray of the right side (plate, washers and nuts), without the wheels
 * 7_electronics.png: the car with the electronics layout, without the wheels
+* 8_fan_holder.png: the fan holder with the 2 fans on the top brace above the motors, without the wheels
 
 Usage (from the root directory of the repository, after generate_dual_motor.py, generate_battery_trays_dual_motor.py and
 generate_front_splitter_dual_motor.py):
@@ -54,7 +56,8 @@ import paths as PA  # noqa: E402
 
 STL_DIR = "out/render_dual_motor/stl"
 # group of a part by its name (first match; the names of the assembly): keys of the speedrun renders
-GROUPS = (("chassis plate", "plate"), ("lower bulkhead", "lower"), ("upper bulkhead", "upper"), ("top brace", "brace"),
+GROUPS = (("fan holder plate", "fan_holder"), ("fan left", "fan"), ("fan right", "fan"),
+          ("of the fan holder", "fan_screws"), ("of the fans", "fan_screws"), ("chassis plate", "plate"), ("lower bulkhead", "lower"), ("upper bulkhead", "upper"), ("top brace", "brace"),
           ("front shock tower", "tower_front"), ("rear shock tower", "tower_rear"),
           ("splitter mounting plate", "splitter_mount"), ("splitter plate", "splitter"),
           ("splitter screws", "splitter_screws"), ("body post", "bodypost"), ("battery tray", "battery_tray"),
@@ -69,7 +72,7 @@ GROUPS = (("chassis plate", "plate"), ("lower bulkhead", "lower"), ("upper bulkh
           ("sway bar holder", "steer"), ("sway bar", "swaybar"), ("servo mount", "steer"), ("servo horn", "steer"),
           ("servo", "servo"), ("steering post", "steer"), ("bellcrank", "steer"), ("steering bridge", "steer"))
 # look of the groups that the speedrun renders do not have, and of the chassis plate of the dual motor setup (carbon)
-R.LOOK.update({"plate": "carbon", "battery_tray": "carbon", "motor": "motor", "esc": "motor", "escfan": "hardware", "battery": "rodend",
+R.LOOK.update({"fan_holder": "carbon", "fan": "rodend", "fan_screws": "hardware", "plate": "carbon", "battery_tray": "carbon", "motor": "motor", "esc": "motor", "escfan": "hardware", "battery": "rodend",
                "strap": "rodend", "xt60": "spring", "receiver": "pa12", "plug": "rodend", "junction": "cap",
                "motorwire": "hardware", "red": "spring", "black": "rodend", "signal": "pa12", "servocable": "pa12"})
 ELEC_KEYS = ("esc", "escfan", "battery", "strap", "xt60", "receiver", "plug", "junction", "motorwire", "red", "black",
@@ -90,12 +93,15 @@ VIEWS = {
                  size=(1600, 560)),
     "end_b": dict(out="renders/4_end_b.png", hide=NO_WHEELS, cam=(-165, -425, 150), target=(-14, -185, 14), lens=50,
                   size=(1600, 1070)),
-    "dual_motor": dict(out="renders/5_dual_motor.png", hide=NO_WHEELS + ("brace", "tower_front", "tower_rear"),
+    "dual_motor": dict(out="renders/5_dual_motor.png",
+                       hide=NO_WHEELS + ("brace", "tower_front", "tower_rear", "fan_holder", "fan", "fan_screws"),
                        cam=(-60, 40 + YS, 230), target=(0, -112 + YS, 20), lens=50, size=(1600, 1070)),
     "battery": dict(out="renders/6_battery_trays.png", hide=NO_WHEELS, cam=(330, 120 + YS, 220),
                     target=(70, -44 + YS, 10), lens=50, size=(1600, 1070)),
     "electronics": dict(out="renders/7_electronics.png", hide=R.WHEEL_KEYS, cam=(195, 255 + YS, 300),
                         target=(0, -50 + YS, 20), lens=50, size=(1600, 1070)),
+    "fan_holder": dict(out="renders/8_fan_holder.png", hide=NO_WHEELS, cam=(-150, 50 + YS, 190),
+                       target=(0, -95 + YS, 32), lens=50, size=(1600, 1070)),
 }
 R.VIEWS = VIEWS                    # the render stage of the speedrun script reads the views from its module
 

@@ -223,7 +223,8 @@ def check(solid, p, root, plate_geom):
     by = dict(base + elec + new)
     for a_, b_ in (("speed pinion left", "dual motor mount"), ("speed pinion left", "lower bulkhead End B"),
                    ("speed pinion left", "upper bulkhead End B"), ("speed pinion left", "spur gear"),
-                   ("motor 3652SL left", "centre shaft support 1"), ("motor 3652SL left", "speedrun top brace"),
+                   ("motor 3652SL left", "centre shaft support 1"), ("motor 3652SL left", G.TOP_BRACE),
+                   ("motor 3652SL left", "fan holder plate"), ("motor 3652SL left", "nuts of the fans"),
                    ("motor 3652SL left", "cup joint End B"), ("motor 3652SL left", "XT60 left"),
                    ("motor 3652SL left", "battery tray left"), ("motor 3652SL left", "motor 3652SL right")):
         if a_ in by and b_ in by:

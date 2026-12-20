@@ -14,6 +14,9 @@
   (generate_shaft_support_dual_motor.py). Rear end (owner, 2026-12-19): extended beyond the lower bulkhead End B with
   the shape of the front end, holes H50 to H52 (H34 to H36 mirrored) for the mounting plate of the rear splitter
   (generate_rear_splitter_dual_motor.py).
+* Top brace (owner, 2026-12-20): carbon 3.0 mm with the new hole B16 (generate_top_brace_dual_motor.py) instead of the
+  speedrun top brace (2.0 mm); fan holder on it (carbon 2.0 mm, a 30 mm fan over each motor;
+  generate_fan_holder_dual_motor.py).
 * 2 motors Hobbywing QuicRun 3652SL G2 4000KV (simple bodies: can 36 x 52 mm, shaft 3.175 mm;
   specs/electronics/brushless_combo)
   with pinions 47T 48DP (Robinson Racing RRP1347; simplified tooth profile as the spur gear) on the spur gear 64T Kimbrough KIM300 (plastic; the
@@ -31,7 +34,8 @@ Outputs (below cad/dual_motor, or the root folder given with --root; paths.py):
   front splitter of the dual motor setup (generate_front_splitter_dual_motor.py) instead of the speedrun splitter, the
   rear splitter (generate_rear_splitter_dual_motor.py) and
   the centre shaft support of the dual motor setup (generate_shaft_support_dual_motor.py) instead of the speedrun
-  support
+  support, the top brace of the dual motor setup (generate_top_brace_dual_motor.py) instead of the speedrun top brace
+  and the fan holder with the 2 fans (generate_fan_holder_dual_motor.py)
 * docs/dual_motor_drawing.png (in the root directory of the repository, or in the folder given with --docs; not a
   CAD model): dual motor mount and chassis plate with the check results (renders of the car: render_dual_motor.py)
 
@@ -143,8 +147,12 @@ DENSITY = {"6082": 2.70, "7075": 2.81, "carbon": 1.6}       # chassis plate: car
 # plate (2.0 mm) is, so all parts on the plate keep their positions; the bottom face lies 1.0 mm lower (z = -1.0).
 PLATE_THICKNESS = 3.0
 COLOURS = {"dualmount": P.rgb("study"), "motor": P.rgb("motor"), "motorshaft": (0.75, 0.76, 0.78),   # palette.py
-           "pinion": P.rgb("gear")}
-HIDE_IN_CLOSEUP = ("speedrun top brace", "speedrun rear shock tower End B", "speedrun front shock tower End A")
+           "pinion": P.rgb("gear"), "fan_holder": P.rgb("splitter"), "fan": P.rgb("servo"),
+           "fan_holder_screws": P.rgb("splitter_screws")}
+TOP_BRACE = "top brace (dual motor)"    # generate_top_brace_dual_motor.py (NAME)
+HIDE_IN_CLOSEUP = (TOP_BRACE, "speedrun rear shock tower End B", "speedrun front shock tower End A", "fan holder plate",
+                   "fan left", "fan right", "spacer nuts of the fan holder", "nuts of the fan holder",
+                   "screws of the fan holder", "nuts of the fans", "screws of the fans")
 
 
 # ------------------------------------------------------------------ parts
@@ -746,6 +754,10 @@ def build_and_check(out):
     import generate_front_splitter_dual_motor as FSD
     import generate_shaft_support_dual_motor as SSD
     import generate_rear_splitter_dual_motor as RSD
+    import generate_top_brace_dual_motor as TBD
+    import generate_fan_holder_dual_motor as FHD
+    assert TBD.NAME == TOP_BRACE
+    brace = TBD.car_parts()[0][2]
     splitter = FSD.car_parts(PA.plate_geom(out)) + RSD.car_parts(PA.plate_geom(out))
     support = SSD.car_parts(PA.plate_geom(out))
     for nm, s, col in read_assembly(ASSEMBLY):
@@ -761,10 +773,13 @@ def build_and_check(out):
             parts.append(("spur gear", "spur", spur_gear_solid(dict(p, spur_teeth=SPUR_TEETH), lay), srgb(col)))
         elif nm == "motor_mount":
             parts.append(("dual motor mount", "dualmount", dual, COLOURS["dualmount"]))
+        elif nm.replace("_", " ") == TBD.BASE_NAME:
+            parts.append((TOP_BRACE, "brace", brace, srgb(col)))               # carbon 3.0 mm with the hole B16
         else:
             parts.append((nm.replace("_", " "), "base", s, srgb(col)))
     parts += [(n, k, s, COLOURS[k]) for n, k, s in motors]
     parts += [(n, k, s, P.rgb(k)) for n, k, s in splitter + support]         # colours of palette.py (sRGB)
+    parts += [(n, k, s, COLOURS[k]) for n, k, s in FHD.car_parts()]          # fan holder, fans, screws and nuts
     # interference: the new and changed parts with all parts
     new = [q for q in parts if q[1] != "base"]
     boxes = [q[2].BoundingBox() for q in parts]
@@ -801,9 +816,9 @@ def build_and_check(out):
     side0 = geom0["outline"][19]
     ml, mr, pl, pt = f"{MOTOR_NAME} left", "dual motor mount", f"pinion {PINION_TEETH}T left", "chassis plate (2 motor windows)"
     cl = {}
-    for a, b in ((ml, pt), (ml, "speedrun top brace"), (ml, "cup joint End B"), (ml, f"{MOTOR_NAME} right"),
+    for a, b in ((ml, pt), (ml, TOP_BRACE), (ml, "cup joint End B"), (ml, f"{MOTOR_NAME} right"),
                  (pl, "spur gear"), (pl, mr), (pl, "lower bulkhead End B"), (pl, "upper bulkhead End B"),
-                 (mr, "speedrun top brace"), (mr, "upper bulkhead End B")):
+                 (mr, TOP_BRACE), (mr, "upper bulkhead End B"), (ml, FHD.PLATE)):
         cl[(a, b)] = names[a].distance(names[b])
         print(f"  clearance {a} / {b}: {cl[(a, b)]:.2f} mm")
     assy = cq.Assembly(name="dual_motor")
@@ -840,16 +855,17 @@ def build_and_check(out):
         f"{FRONT_EDGE[1]:g} mm (speedrun plate: {side0['start'][1]:.1f} to {side0['end'][1]:.1f} mm).",
         "Checks",
         f"* No overlap of the new or changed parts (plate, mount, spur gear, 2 motors, 2 shafts, 2 pinions, front "
-        f"splitter, rear splitter, 2 centre shaft supports) with the "
+        f"splitter, rear splitter, 2 centre shaft supports, top brace, fan holder with 2 fans) with the "
         f"{len(parts) - len(new)} other parts of the assembly (largest {worst:.4f} mm3).",
         f"* Wheel clearance of the chassis plate (plan view): {tyre_min:.2f} mm to the tyres (front tyres turned "
         f"+-{STEER:g} deg; required {TYRE_CLEAR:g} mm), {part_min:.2f} mm from the changed edges to the parts that move "
         f"with the wheels (required {PART_CLEAR:g} mm).",
         f"* Clearances: motor to chassis plate {cl[(ml, pt)]:.2f} mm (between the mount face and the window, as with "
-        f"the single mount), motor to top brace {cl[(ml, 'speedrun top brace')]:.2f} mm, motor to cup joint End B "
+        f"the single mount), motor to top brace {cl[(ml, TOP_BRACE)]:.2f} mm, motor to fan holder plate "
+        f"{cl[(ml, FHD.PLATE)]:.2f} mm, motor to cup joint End B "
         f"{cl[(ml, 'cup joint End B')]:.2f} mm, between the motors {cl[(ml, f'{MOTOR_NAME} right')]:.1f} mm, pinion to "
         f"spur gear {cl[(pl, 'spur gear')]:.2f} mm, pinion to bulkheads {cl[(pl, 'lower bulkhead End B')]:.2f} mm, "
-        f"pinion to mount {cl[(pl, mr)]:.2f} mm, mount to top brace {cl[(mr, 'speedrun top brace')]:.2f} mm.",
+        f"pinion to mount {cl[(pl, mr)]:.2f} mm, mount to top brace {cl[(mr, TOP_BRACE)]:.2f} mm.",
         f"* Mass: dual mount {vol_d * DENSITY['7075']:.1f} g in 7075 (single mount {vol_s * DENSITY['7075']:.1f} g); "
         f"chassis plate {vol_p * DENSITY['carbon']:.0f} g in carbon (speedrun plate with one window in 6082: "
         f"{vol_p0 * DENSITY['6082']:.0f} g).",

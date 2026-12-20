@@ -1,0 +1,123 @@
+{
+  "part": "Fan holder of the dual motor setup: flat plate, carbon 2.0 mm, for one 30 mm fan over each motor, mounted on the top brace. Own part of the dual motor setup (owner, 2026-12-20).",
+  "units": "mm",
+  "coordinate_system": "Chassis plate coordinates (assembly): x across the car (+x right side seen toward End A), y along the car (End B at y = 0, End A front), z = 0 bottom face of the chassis plate of the speedrun car (top face of the chassis plate at z = 2.0).",
+  "design": "One plate across the car above both motors, symmetric to the centre line. A square part 92.0 x 32.0 carries the 2 fans; a tongue toward End B reaches the holes B07 and B08 of the top brace. The plate is fixed with 3 screws M3 on the top brace of the dual motor setup (holes B07, B08 and the new hole B16): the screws are put in from below, a hex nut on the top brace holds each screw and carries the plate (spacer), a second hex nut on the plate clamps it. The motors reach 0.4 below the top face of the top brace (3.0), so the plate does not lie on the top brace. Each fan sits on the plate above an opening and is fixed with 4 screws M3 through its housing and the plate, secured with hex nuts (owner).",
+  "source_codes": {
+    "owner": "Answer of the owner",
+    "brace": "Hole of the top brace of the dual motor setup (top_brace_dual_motor_geometry.json)",
+    "design": "Design choice for the function (own design, not measured)",
+    "derived": "Calculated from the parts of the assembly of the dual motor setup",
+    "assumed": "Assumed value of a part that is not measured (model and checks)"
+  },
+  "parameters": {
+    "plate_t": {
+      "value": 2.0,
+      "source": "owner",
+      "note": "Thickness of the plate, carbon (owner, 2026-12-20)."
+    },
+    "fan": {
+      "value": [
+        30.0,
+        10.0,
+        23.0,
+        3.0
+      ],
+      "source": "owner, assumed",
+      "note": "Fan 30 mm (owner): side of the square housing, thickness (assumed: 10.0; fans 30 x 30 x 7 are lower), distance of the centres of the 4 bores of the housing (owner: 23.0), radius of the vertical edges of the housing (assumed)."
+    },
+    "fan_rotor": {
+      "value": [
+        27.0,
+        15.0
+      ],
+      "source": "assumed",
+      "note": "Model of the fan only: bore of the housing around the blades, diameter of the hub. Not used for the plate."
+    },
+    "fan_position": {
+      "value": [
+        30.0,
+        91.5
+      ],
+      "source": "derived",
+      "note": "Centre of the right fan (the left fan is mirrored): x between the motor axes with the pinions 47T (29.52) and with the speed pinions 52T (30.84), y in the middle of the length of the motors (65.48 to 117.48: 91.48)."
+    },
+    "opening_d": {
+      "value": 25.0,
+      "source": "design",
+      "note": "Round opening of the plate below each fan. 2.16 of material between the opening and the 4 holes of the fan (centres 16.26 from the centre of the fan); 3.5 to the edges of the plate."
+    },
+    "plate_margin": {
+      "value": 1.0,
+      "source": "design",
+      "note": "Plate beyond the housing of the fans on the 3 outer sides. Square part: x = -46.0 to 46.0, y = 75.5 to 107.5. Radius of its 4 corners: 4.5, around the outer holes of the fans."
+    },
+    "mount_holes": {
+      "value": [
+        "B07",
+        "B08",
+        "B16"
+      ],
+      "source": "brace",
+      "note": "Holes of the top brace for the 3 screws of the plate: B07 (9.51, 68.89), B08 (-9.51, 68.89), B16 (0.0, 103.5). B07 and B08 exist in the speedrun top brace and are free in the dual motor setup; B16 is new."
+    },
+    "mount_edge": {
+      "value": 3.6,
+      "source": "design",
+      "note": "Tongue toward End B: plate beyond the centres of B07 and B08 (rear edge and sides), also the radius of its 2 corners. 2.0 of material around the holes. The rear edge (y = 65.29) stays in front of the heads of the screws M3x18 in B10 and B11 (cap of the motor mount) and of the hole B09 (set screw of the bearing), so these stay accessible with the fan holder mounted."
+    },
+    "fillet": {
+      "value": 3.0,
+      "source": "design",
+      "note": "Radius of the 2 inner corners between the tongue and the square part."
+    },
+    "hole_d": {
+      "value": 3.2,
+      "source": "brace",
+      "note": "Through holes for the screws M3 (as the holes of the top brace), no countersinks: 3 holes of the mount, 4 holes per fan."
+    },
+    "nut": {
+      "value": [
+        5.5,
+        2.4,
+        2.5
+      ],
+      "source": "owner, design",
+      "note": "Hex nuts M3 (ISO 4032): width across the flats, height, core hole of the thread (model). 3 nuts on the top brace (spacers: the plate lies 2.4 above the top brace), 3 nuts on the plate, 8 nuts below the plate for the screws of the fans (owner: the screws of the fans are secured with hex nuts)."
+    },
+    "mount_screw": {
+      "value": [
+        12.0,
+        3.0,
+        5.5,
+        3.0
+      ],
+      "source": "design",
+      "note": "Socket head cap screws M3x12 (ISO 4762) from below through the top brace, 3 pieces: length, thread diameter, head diameter, head height. Through the top brace (3.0), the nut on the top brace (2.4), the plate (2.0) and the nut on the plate (2.4): the screw ends 2.2 above the nut. Self-locking nuts on the plate (ISO 10511, 4.0 high): the screw ends 0.6 above the nut."
+    },
+    "fan_screw": {
+      "value": [
+        16.0,
+        3.0,
+        5.5,
+        3.0
+      ],
+      "source": "design",
+      "note": "Socket head cap screws M3x16 (ISO 4762) from above through the housing of the fan, 4 per fan: length, thread diameter, head diameter, head height. Through the housing (10.0), the plate (2.0) and the nut (2.4): the screw ends 1.6 below the nut. For fans 7.0 thick: M3x12."
+    },
+    "access": {
+      "value": {
+        "heads": [
+          "B10",
+          "B11"
+        ],
+        "head_d": 5.5,
+        "holes": [
+          "B09"
+        ]
+      },
+      "source": "derived",
+      "note": "Parts of the top brace that stay free in the plan view: heads of the screws M3x18 in B10 and B11 (cap of the motor mount), hole B09 (hex key of the set screw M3x3 of the bearing in the motor mount)."
+    }
+  }
+}
