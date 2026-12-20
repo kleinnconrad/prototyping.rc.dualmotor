@@ -41,6 +41,7 @@ from generate_bulkhead_lower import load_params  # noqa: E402
 from generate_dual_motor import read_assembly, srgb  # noqa: E402
 import paths as PA  # noqa: E402
 import generate_battery_trays_dual_motor as BTD  # noqa: E402
+import generate_top_brace_dual_motor as TBD  # noqa: E402
 
 PLATE_TOP = 2.0
 _DP = load_params(D.PARAMS)
@@ -58,7 +59,7 @@ RX_X0, RX_Y0 = 32.0, 172.0
 PLUG = (14.0, 2.6, 7.6)                # servo plug (length along x, thickness, width)
 CH_Y = {1: 200.0, 2: 194.0}            # channel 1 steering, channel 2 throttle (plugs on the inner face)
 JUNCTION = (9.0, 12.0, 4.8)            # Y junction (heat shrink) on the top brace
-JUNCTION_Y0, BRACE_TOP = 154.0, 36.6
+JUNCTION_Y0, BRACE_TOP = 154.0, TBD.z_range()[1]      # top face of the top brace (carbon 3.0 mm): z = 37.6
 COLOURS = {"esc": P.rgb("esc"), "escfan": (0.22, 0.22, 0.24), "battery": P.rgb("battery"),           # palette.py
            "tray": P.rgb("battery_tray"), "strap": P.rgb("strap"),
            "xt60": P.rgb("link"), "receiver": P.rgb("receiver"), "plug": (0.15, 0.15, 0.16),
@@ -154,7 +155,7 @@ def electronics(plate_geom=None):
         ys, zs0 = ESC_Y0 + ESC[1] - 2.5, PLATE_TOP + ESC[2] - ESC_FAN[1] - 1.5   # inner end of the ESC, at the front
         # along the inner face of the ESC up to above the top brace (x = +-7.55 at this point), then to the junction
         pts = [(ESC_X0, ys, zs0), (ESC_X0, ys, zs0 + 3.0), (ESC_X0 - 0.1, ys, BRACE_TOP + 0.4),
-               (ESC_X0 - 0.6, ys, BRACE_TOP + 2.2), (7.0, ys, BRACE_TOP + 2.8), (JUNCTION[0] / 2, ys, 39.3)]
+               (ESC_X0 - 0.6, ys, BRACE_TOP + 2.2), (7.0, ys, BRACE_TOP + 2.8), (JUNCTION[0] / 2, ys, BRACE_TOP + 2.7)]
         parts.append((f"signal cable ESC {side}", "signal", tube(mirror_pts(pts, sx), 1.0),
                       (f"ESC {side}", "Y junction", f"fan of the ESC {side}")))
     zj0 = BRACE_TOP + 0.2
@@ -168,7 +169,7 @@ def electronics(plate_geom=None):
         parts.append((f"plug channel {ch}", "plug", rbox(RX_X0 - PLUG[0], RX_X0, CH_Y[ch] - PLUG[1] / 2,
                                                          CH_Y[ch] + PLUG[1] / 2, zp - PLUG[2] / 2, zp + PLUG[2] / 2, 0.4),
                       ("receiver",)))
-    pts = [(0.0, JUNCTION_Y0 + JUNCTION[1], 39.2), (0.0, 171.0, 40.2), (6.0, 182.0, 39.5), (12.0, 191.0, 37.0),
+    pts = [(0.0, JUNCTION_Y0 + JUNCTION[1], BRACE_TOP + 2.6), (0.0, 171.0, BRACE_TOP + 3.6), (6.0, 182.0, 39.5), (12.0, 191.0, 37.0),
            (RX_X0 - PLUG[0], CH_Y[2], zp)]
     parts.append(("Y cable to channel 2", "signal", tube(pts, 1.0), ("Y junction", "plug channel 2")))
     # behind the servo horn (y > 213.2 since the servo mount was refined on 2026-11-19)
@@ -291,13 +292,13 @@ def main():
             worst = max(worst, v)
     print(f"interference check of the {len(new)} new parts: largest {worst:.4f} mm3")
     by = {q[0]: q[2] for q in parts + [(n, k, s, None) for n, k, s, _ in new]}
-    for a, b in (("ESC right", "running gear servo mount top plate"), ("ESC right", "speedrun top brace"),
+    for a, b in (("ESC right", "running gear servo mount top plate"), ("ESC right", TBD.NAME),
                  ("battery tray right", "running gear servo mount floating post"),
                  ("battery tray right", "ESC right"), ("battery tray left", "ESC left"),
                  ("crosswise battery strap right", "ESC right"), ("lengthwise battery strap right", "ESC right"),
                  ("battery right", "ESC right"), ("XT60 right", f"{G.MOTOR_NAME} right"), ("ESC right", "centre shaft support 1"), ("ESC right", "centre shaft support 2"),
-                 ("ESC right", f"{G.MOTOR_NAME} right"), ("receiver", "speedrun top brace"),
-                 ("Y junction", "speedrun top brace")):
+                 ("ESC right", f"{G.MOTOR_NAME} right"), ("receiver", TBD.NAME),
+                 ("Y junction", TBD.NAME)):
         print(f"  clearance {a} / {b}: {by[a].distance(by[b]):.2f} mm")
     png = PA.out(args.docs, PA.ELECTRONICS)
     picture(png)

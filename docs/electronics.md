@@ -22,9 +22,10 @@ One battery and one ESC per motor; both ESCs get the same throttle signal. The E
 | Battery leads | Each battery feeds the ESC on its side: leads from the end of the battery (End B side) behind the XT60 connector pair beside the motor (y = 92.6 to 116.6 mm, x = ±52.5 to ±60.5 mm) and into it, from there to the face of the ESC | Simple bodies |
 | Motor wires | A, B, C from the face of the ESC over the gap of 6.0 mm to the top of the motor near its end; the motors are sensorless, there are no sensor cables | Simple bodies |
 | Receiver | Konect RG4CHWP (4 channels), size 36 x 24 x 14 mm assumed, on the top plate of the servo mount; plugs of channel 1 and 2 on its inner face | Spec (model), assumed (size) |
-| Signal cables | Signal cables of both ESCs joined in a Y junction on the top brace, Y cable to channel 2 (throttle); servo cable to channel 1 (steering) | Simple bodies |
+| Signal cables | Signal cables of both ESCs joined in a Y junction on the top brace (top face z = 37.6 mm), Y cable to channel 2 (throttle); servo cable to channel 1 (steering) | Simple bodies |
 
 * BEC: both ESCs have a BEC output. At the Y junction the red wire (BEC +) of ESC right is removed, so that the 2 BEC outputs do not work in parallel (see [connection and setup of the ESCs](#connection-and-setup-of-the-escs)).
+* Motor fans: the 2 motor fans (30 mm, on the [fan holder](fan_holder.md)) are not part of the electronics layout; their power supply is an open point (see [fan holder](fan_holder.md)).
 * Not modelled: body (190 mm wide), switches of the ESCs, antenna.
 
 ## Checks of the electronics layout

@@ -1,0 +1,61 @@
+{
+  "part": "Top brace of the dual motor setup: carbon plate 3.0 mm. Own part of the dual motor setup (owner, 2026-12-20): the speedrun top brace (repository prototyping.rc.speedrun, carbon 2.0 mm) with a thickness of 3.0 mm and one new hole for the fan holder.",
+  "units": "mm",
+  "coordinate_system": "Parameters: chassis plate coordinates (assembly): x across the car (+x right side seen toward End A), y along the car (End B at y = 0, End A front), z = 0 bottom face of the chassis plate of the speedrun car. Geometry data and DXF file: top brace coordinates of the speedrun top brace (x = 0 centre line, y = 0 end edge with B01 to B04 at End A); the top brace lies turned by 180 degrees about z in the car (chassis plate x = -x, y = 275.86 - y).",
+  "design": "Outline, obround cutout and holes B01 to B15 (without B05 and B06) of the speedrun top brace, unchanged (cad/speedrun_parts/chassis/top_brace_speedrun/top_brace_speedrun_geometry.json, copy). Thickness 3.0 instead of 2.0: the bottom face stays on the contact faces of the upper bulkheads and on the cap of the motor mount (z = 34.6), the top face lies 1.0 higher (z = 37.6). New hole B16 on the centre line of the bar for the fan holder; the fan holder also uses the holes B07 and B08, which are free in the dual motor setup.",
+  "source_codes": {
+    "owner": "Answer of the owner",
+    "design": "Design choice for the function (own design, not measured)",
+    "speedrun": "Value of the speedrun top brace or of the speedrun parts (repository prototyping.rc.speedrun)"
+  },
+  "parameters": {
+    "thickness": {
+      "value": 3.0,
+      "source": "owner",
+      "note": "Thickness of the carbon plate (owner, 2026-12-20). Speedrun top brace: 2.0."
+    },
+    "new_holes": {
+      "value": [
+        {
+          "id": "B16",
+          "x": 0.0,
+          "y": 103.5
+        }
+      ],
+      "source": "design",
+      "note": "New holes (chassis plate coordinates), diameter as the other holes (3.2). B16: third screw of the fan holder, on the centre line of the bar between the motors, 4.0 behind the front edge of the fan holder plate and 4.5 behind the centre shaft support 1 (y = 108.0). The holes B07, B08 and B16 form a triangle of 19.0 x 34.6."
+    },
+    "edge_chamfer": {
+      "value": 0.5,
+      "source": "speedrun",
+      "note": "Chamfer of the outline and of the obround cutout, both faces (as the speedrun top brace)."
+    },
+    "hole_chamfer": {
+      "value": 0.3,
+      "source": "speedrun",
+      "note": "Chamfer of the holes, both faces (as the speedrun top brace)."
+    },
+    "bulkhead_screws": {
+      "value": [
+        8.0,
+        7.0
+      ],
+      "source": "speedrun",
+      "note": "Screws M3x8 of the top brace in the upper bulkheads (holes B01, B02, B14, B15): length, drill depth of the tapped holes (bulkhead_upper_parameters.json, deck_hole_depth). Thread engagement 6.0 with the speedrun top brace (2.0), 5.0 with this top brace."
+    },
+    "cap_screws": {
+      "value": [
+        18.0,
+        10.2,
+        7.0
+      ],
+      "source": "speedrun",
+      "note": "Screws M3x18 through the top brace (holes B10, B11) and the cap of the motor mount into the motor mount: length, height of the cap, drill depth of the threads of the mount (driveshaft_parameters.json: cap_h, mount_tap_depth). Thread engagement 5.8 with the speedrun top brace, 4.8 with this top brace."
+    },
+    "min_thread": {
+      "value": 4.5,
+      "source": "design",
+      "note": "Smallest thread engagement of the screws M3 that the check accepts (1.5 x the thread diameter)."
+    }
+  }
+}

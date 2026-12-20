@@ -9,7 +9,7 @@
 
 ## Overview
 * Assembly drawing of the speedrun chassis with the dual motor setup: views and main dimensions, one sheet A3, first angle projection, scale 1:2.
-* The views are projected from the assembly STEP file and the STEP files of the 2 battery trays (hidden line removal) and show 210 parts. Not shown: the bodies of the electronics layout (ESCs, batteries, wires, receiver), which are not part of the build. All dimensions are read from the model.
+* The views are projected from the assembly STEP file and the STEP files of the 2 battery trays (hidden line removal) and show 218 parts. Not shown: the bodies of the electronics layout (ESCs, batteries, wires, receiver), which are not part of the build. All dimensions are read from the model.
 * Views: side view from the left side of the car (End A left), top view below it, view from End A (front) right of it.
 * The wheels are not modelled. The side view shows the tyres as phantom lines and the ground, from which the ride height is measured. Heights are measured from z = 0, the bottom face of the speedrun chassis plate (the carbon chassis plate of the dual motor setup lies at z = -1.0 to 2.0).
 * Description of the parts, status and check results: [dual motor setup](../readme.md). Technical drawings of the parts: readme of the directory of each part.

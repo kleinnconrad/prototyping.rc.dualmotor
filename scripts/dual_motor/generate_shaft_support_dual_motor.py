@@ -183,6 +183,7 @@ def check(own, p, assembly, plate_geom):
     """Overlaps, clearances, wall, thread and critical speed; returns the list of errors."""
     from generate_dual_motor import MOTOR_NAME, PINION_TEETH, SPUR_TEETH, read_assembly
     import generate_dual_motor_electronics as E
+    from generate_top_brace_dual_motor import NAME as TOP_BRACE
     t0 = time.time()
     base = [(n, s) for n, s in ((nm.replace("_", " ").rsplit(" ", 1)[0], s) for nm, s, _ in read_assembly(assembly))
             if not n.startswith(OWN)]
@@ -227,7 +228,7 @@ def check(own, p, assembly, plate_geom):
               f"of the span from the rear pin), z = {g['za']:.2f} mm; holes {' and '.join(q['mount_holes'])}; "
               f"y = {bb.ymin:.2f} to {bb.ymax:.2f} mm")
         for other in (f"{MOTOR_NAME} left", f"{MOTOR_NAME} right", "ESC left", "ESC right",
-                      "running gear servo mount fixed post", "cup joint End B", "cup joint End A", "speedrun top brace",
+                      "running gear servo mount fixed post", "cup joint End B", "cup joint End A", TOP_BRACE,
                       "centre driveshaft"):
             d = sup.distance(by[other])
             print(f"  clearance centre shaft support {name} / {other}: {d:.2f} mm")

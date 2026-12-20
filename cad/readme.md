@@ -16,6 +16,7 @@
 | `dual_motor` | Parts of the dual motor setup (one folder per part), assembly `dual_motor_assembly.step` with the assembly drawing, documentation in `docs` in the root directory | Parts for the order, assembly, renders |
 | `assembly` | `speedrun_chassis_T410R.step`: assembly of the speedrun chassis (copy) | Base of the dual motor assembly; interference checks of all new parts |
 | `speedrun_parts/chassis` | Geometry data of the speedrun chassis plate (wide) with the longer motor window (copy) | Outline and holes of the dual motor chassis plate |
+| `speedrun_parts/chassis/top_brace_speedrun` | Geometry data of the speedrun top brace (copy) | Outline and holes of the dual motor top brace |
 | `speedrun_parts/bulkhead` | Parameter files of the lower and the upper bulkhead (copies) | Position of the drive line (shaft axis, pinion axis) |
 | `generic_parts/driveshaft` | Parameter file of the drive line (copy) | Dual motor mount, spur gear, pinions, centre driveshaft, critical speed |
 | `generic_parts` | Parameter file of the running gear (copy) | Wheels and running gear in the assembly drawing |

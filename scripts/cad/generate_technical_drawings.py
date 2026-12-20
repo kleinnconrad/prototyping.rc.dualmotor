@@ -1,6 +1,6 @@
 """Technical drawings of the parts of the dual motor setup: dual motor mount, chassis plate, centre shaft support,
-battery tray, front splitter and rear splitter (plate and mounting plate each), and a readme.md per part directory
-that shows the sheets.
+battery tray, front splitter and rear splitter (plate and mounting plate each), top brace, fan holder, and a readme.md
+per part directory that shows the sheets.
 
 Reduced copy of scripts/cad/generate_technical_drawings.py of the repository prototyping.rc.speedrun: the drawing
 functions and the readme of each directory as there, the part definitions contain the parts of the dual motor setup
@@ -20,8 +20,8 @@ Usage (from the root directory of the repository, after scripts/dual_motor/gener
     python scripts/cad/generate_technical_drawings.py [--part KEY]
 
 Outputs: <part>_technical_drawing.pdf and <part>_technical_drawing_sheet_1.png / _sheet_2.png in the directory of
-each part (cad/dual_motor/motor_mount, chassis_plate, shaft_support, battery_tray, front_splitter, rear_splitter) and
-readme.md in
+each part (cad/dual_motor/motor_mount, chassis_plate, shaft_support, battery_tray, front_splitter, rear_splitter,
+top_brace, fan_holder) and readme.md in
 each of these directories (only if all parts of the directory are drawn in the run). The assembly drawing of the
 whole car: scripts/dual_motor/generate_assembly_drawing_dual_motor.py.
 
@@ -87,6 +87,25 @@ def splitter_names(name, folder="cad/dual_motor/front_splitter", y0=317.982):
         return [(h["id"], (h["x"], h["y"] - y0, 0.0)) for h in json.load(f)["holes"]]
 
 
+def top_brace_names(path="cad/dual_motor/top_brace/top_brace_dual_motor_geometry.json"):
+    """Hole names of the top brace of the dual motor setup (the STEP file is in the coordinates of the top brace)."""
+    with open(path, encoding="utf-8") as f:
+        return [(h["id"], (h["x"], h["y"], 0.0)) for h in json.load(f)["holes"]]
+
+
+def fan_holder_layout():
+    """Values of the fan holder in its drawing frame (axes as in the chassis plate coordinates, origin on the centre
+    line of the car in the middle between the 2 fans, on the bottom face of the plate): parameters, layout, origin,
+    hole names in the frame, parameters of the top brace."""
+    sys.path.insert(0, os.path.abspath("scripts/dual_motor"))
+    import generate_fan_holder_dual_motor as FHD
+    p = FHD.params()
+    g = FHD.layout(p)
+    o = np.array([0.0, p["fan_position"][1], g["z0"]])
+    names = [(h["id"], (h["x"] - o[0], h["y"] - o[1], 0.0)) for h in FHD.geometry(p)["holes"]]
+    return p, g, o, names, FHD.TBD.params()
+
+
 SPLITTER_Y0 = 317.982           # holes H34 and H35 of the chassis plate (frame origin of the front splitter)
 
 
@@ -129,6 +148,13 @@ def parts():
     bt_stack = ss_t + btg["gap"] + btp["plate_t"] + btp["nut"][1]            # chassis plate, washers, tray plate, nut
     bt_tc, bt_tl = btp["strap_cross"][2], btp["strap_long"][2]               # thickness of the straps
     rs_y0 = rear_splitter_y0()                                               # rear splitter: frame origin (H50, H51)
+    fhp, fhg, fho, fh_names, tbp = fan_holder_layout()                       # fan holder: params, layout, frame, holes
+    fh = dict(fh_names)                                                      # hole name -> position in the frame
+    fh_nut = fhp["nut"][1]
+
+    def fh_mount(h):                                                         # hole of the mount (on the top brace)?
+        return any(np.hypot(h["p"][0] - fh[k][0], h["p"][1] - fh[k][1]) < 0.1 for k in fhp["mount_holes"])
+    tb_t = tbp["thickness"]
     return [
         dict(key="dual_motor_mount", folder="cad/dual_motor/motor_mount", step="dual_motor_mount.step",
              stem="dual_motor_mount", title="Dual motor mount", number="DM-M", material="EN AW-7075-T6",
@@ -331,6 +357,63 @@ def parts():
                     "Outline and hole pattern of the mounting plate of the front splitter (drawing FS-M-DM), mirrored to "
                     "End B, without the 2 holes of the body posts (P1, P2): the rear body posts stay on the shock tower.",
                     "Screws: 8 countersunk screws M3x10 from below, hex nuts M3 on this plate."]),
+        dict(key="top_brace", folder="cad/dual_motor/top_brace", step="top_brace_dual_motor.step",
+             stem="top_brace_dual_motor", title="Top brace for the dual motor setup", number="TB-DM", flat=True, rotate=True,
+             material=f"Carbon plate {tb_t:.1f} mm", density=1.6, density_txt="carbon", quantity="1", tol=GENERAL_CNC,
+             edges=f"chamfers {tbp['edge_chamfer']:g} x 45 deg (outline), {tbp['hole_chamfer']:g} (holes)",
+             status="designed, not manufactured", names=top_brace_names(), label_names=True,
+             end_labels=("End with B01 to B04 (End A)", "End with B07 to B15 (End B)"),
+             details=[dict(title="Detail X (end with B01 to B04)", box=(-18.5, 18.5, -1.5, 30.0), scale=2.0),
+                      dict(title="Detail Y (end with B07 to B15)", box=(-18.5, 18.5, 198.0, 244.8), scale=2.0)],
+             notes=[f"Carbon plate {tb_t:.1f} mm (owner, 2026-12-20), 2D milling: outline, obround cutout and holes as in "
+                    f"the DXF file top_brace_dual_motor.dxf. Edge chamfers {tbp['edge_chamfer']:g} x 45 deg on both faces of "
+                    f"the outline and the obround, {tbp['hole_chamfer']:g} x 45 deg on the holes (second machining step).",
+                    "Outline, obround cutout and holes B01 to B15 of the speedrun top brace (carbon 2.0 mm, repository "
+                    "prototyping.rc.speedrun), unchanged; B05 and B06 are closed as there. The bottom face lies on the upper "
+                    "bulkheads and on the cap of the motor mount as before, the top face lies 1.0 higher.",
+                    f"New hole {', '.join(h['id'] for h in tbp['new_holes'])} on the centre line of the bar: third screw of "
+                    "the fan holder (drawing FH-DM). The fan holder also uses the holes B07 and B08.",
+                    f"Screws through the top brace, unchanged: M3x{tbp['bulkhead_screws'][0]:g} in the upper bulkheads (B01, "
+                    f"B02, B14, B15), thread engagement {tbp['bulkhead_screws'][0] - tb_t:.1f}; M3x{tbp['cap_screws'][0]:g} "
+                    f"through the cap into the motor mount (B10, B11), thread engagement "
+                    f"{tbp['cap_screws'][0] - tb_t - tbp['cap_screws'][1]:.1f}.",
+                    "Hole names as in the hole table of the speedrun top brace (B01 to B15), B16 new."]),
+        dict(key="fan_holder", folder="cad/dual_motor/fan_holder", step="fan_holder_dual_motor.step",
+             stem="fan_holder_dual_motor", title="Fan holder for the dual motor setup", number="FH-DM",
+             flat=True, edge_view=True, frame=(np.eye(3), fho), material=f"Carbon plate {fhp['plate_t']:.1f} mm",
+             density=1.6, density_txt="carbon", quantity="1", tol=GENERAL_CNC, edges="edges broken 0.1 to 0.2",
+             status="designed, not manufactured", names=fh_names, label_names=True,
+             end_labels=("Left side of the car", "Right side of the car"),
+             frame_note="Drawing frame: origin O on the centre line of the car in the middle between the 2 fans, on the "
+                        "bottom face of the plate; axes as in the chassis plate coordinates: x to the right side of the "
+                        "car, y toward End A (front), the tongue with B07 and B08 points to End B (the STEP file is in the "
+                        f"assembly position: O = ({fho[0]:g}, {fho[1]:g}, {fho[2]:g})).",
+             dims=[("T", fh["F1"], fh["F2"], "h", "below", f"{fhp['fan'][2]:g} (bores of the fan)"),
+                   ("T", fh["F5"], fh["F7"], "v", "left", f"{fhp['fan'][2]:g}"),
+                   ("T", (fhp["fan_position"][0] - fhp["opening_d"] / 2, 0.0, 0.0),
+                    (fhp["fan_position"][0] + fhp["opening_d"] / 2, 0.0, 0.0), "h", "below",
+                    f"Ø{fhp['opening_d']:g} (opening)"),
+                   ("T", (-fhp["fan_position"][0], 0.0, 0.0), (fhp["fan_position"][0], 0.0, 0.0), "h", "above",
+                    f"{2 * fhp['fan_position'][0]:g} (centres of the fans)")],
+             hole_note=lambda h: (f"through hole for a screw M3x{fhp['mount_screw'][0]:g} from below through the hole of "
+                                  f"the same name of the top brace (hex nut M3 below and on the plate)"
+                                  if fh_mount(h) else
+                                  f"through hole for a screw M3x{fhp['fan_screw'][0]:g} of the fan (hex nut M3 below the "
+                                  f"plate)"),
+             notes=[f"Carbon plate {fhp['plate_t']:.1f} mm (owner, 2026-12-20), 2D milling: outline, openings and holes as "
+                    "in the DXF file fan_holder_dual_motor.dxf. No countersinks.",
+                    f"Fans: 2 fans 30 mm, one over each motor, on the plate above the openings Ø{fhp['opening_d']:g}; bores "
+                    f"of the housing {fhp['fan'][2]:g} apart (owner). 4 screws M3x{fhp['fan_screw'][0]:g} per fan from above "
+                    f"through the housing ({fhp['fan'][1]:g} thick, assumed) and the plate, hex nuts M3 below the plate "
+                    "(owner). Holes F1 to F4: left fan, F5 to F8: right fan.",
+                    f"Mount: 3 screws M3x{fhp['mount_screw'][0]:g} from below through the holes "
+                    f"{', '.join(fhp['mount_holes'])} of the top brace of the dual motor setup (drawing TB-DM, {tb_t:g} "
+                    f"thick). A hex nut M3 on the top brace holds each screw and carries the plate ({fh_nut:g} above the "
+                    "top brace); a second hex nut M3 on the plate clamps it.",
+                    f"The plate does not lie on the top brace: the motors reach z = 37.2, the top face of the top brace "
+                    f"lies at z = {fhg['zb1']:g}; bottom face of the plate at z = {fhg['z0']:g}.",
+                    "The rear edge of the tongue stays in front of the screws of the cap of the motor mount (B10, B11) and "
+                    "of the hole B09 of the top brace: they stay accessible with the fan holder mounted."]),
         speed_pinion_part(),
     ]
 
@@ -784,6 +867,8 @@ FOLDERS = {
                                      "../../../docs/shaft_support.md"),
     "cad/dual_motor/speed_pinion": ("Speed pinion 52T for the dual motor setup: technical drawing",
                                     "../../../docs/motor_mount.md"),
+    "cad/dual_motor/top_brace": ("Top brace for the dual motor setup: technical drawing", "../../../docs/top_brace.md"),
+    "cad/dual_motor/fan_holder": ("Fan holder for the dual motor setup: technical drawing", "../../../docs/fan_holder.md"),
 }
 SHEET_TEXT = {1: "views, main dimensions, labels of the holes",
               2: "sections and detail views, hole table and notes",
@@ -828,6 +913,16 @@ FOLDER_EXTRA = {
         "| `speed_pinion_dual_motor.stl` | Mesh of the part |",
         "| `speed_pinion_dual_motor.dxf` | Tooth profile in the outer face of the teeth (wire EDM) |",
         "| `speed_pinion_dual_motor_parameters.json` | Parameters of the speed pinion with their sources |"],
+    "cad/dual_motor/top_brace": [
+        "| `top_brace_dual_motor.stl` | Mesh of the part |",
+        "| `top_brace_dual_motor.dxf` | Outline, obround cutout and holes for the order (2D milling) |",
+        "| `top_brace_dual_motor_geometry.json` | Geometry data: outline, cutout, holes, thickness |",
+        "| `top_brace_dual_motor_parameters.json` | Parameters of the top brace with their sources |"],
+    "cad/dual_motor/fan_holder": [
+        "| `fan_holder_dual_motor.stl` | Mesh of the part |",
+        "| `fan_holder_dual_motor.dxf` | Outline, openings and holes for the order (2D milling) |",
+        "| `fan_holder_dual_motor_geometry.json` | Geometry data: outline, openings, holes, thickness |",
+        "| `fan_holder_dual_motor_parameters.json` | Parameters of the fan holder with their sources |"],
 }
 
 

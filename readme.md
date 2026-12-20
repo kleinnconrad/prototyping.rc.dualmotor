@@ -29,6 +29,8 @@ Dual motor variant of the 1:10 onroad speedrun chassis of the repository [protot
 * **Centre shaft supports:** 2 supports with one ball bearing each on the centre driveshaft, behind the motors and between the ESCs and the servo mount. Details: [centre shaft support](docs/shaft_support.md).
 * **Front splitter:** carbon 3.0 mm, flush with the chassis plate, in the shape of the splitter of the repository [prototyping.rc.leanbuild](https://github.com/kleinnconrad/prototyping.rc.leanbuild). Details: [front splitter](docs/front_splitter.md).
 * **Rear splitter:** carbon 3.0 mm, flush with the chassis plate, a short plate (30 mm) behind the rear tyres with the width of the front splitter; mounted as the front splitter. Details: [rear splitter](docs/rear_splitter.md).
+* **Top brace:** carbon 3.0 mm, the speedrun top brace with a larger thickness and one new hole for the fan holder. Details: [top brace](docs/top_brace.md).
+* **Fan holder:** carbon plate 2.0 mm on the top brace that carries one 30 mm fan over each motor. Details: [fan holder](docs/fan_holder.md).
 * **Body shell:** ZooRacing Hellcat (190 mm, 0.7 mm), as on the speedrun car. Spec: [`spec_body.yaml`](specs/mechanics/spec_body.yaml).
 * Overview, documents of the parts and their open points: [dual motor setup](cad/dual_motor/readme.md). More views: [renders](renders).
 
@@ -65,7 +67,8 @@ Each motor therefore has its own ESC, and both ESCs get the same throttle signal
 | [Mounting plate of the rear splitter](cad/dual_motor/rear_splitter) | 1 | Own part: outline and hole pattern of the mounting plate of the front splitter, without the holes of the body posts | Designed | Carbon plate 2.0 mm (2D milling, DXF) | 10&nbsp;g |
 | [Centre shaft support](cad/dual_motor/shaft_support) | 2 | Own part, derived from the speedrun centre shaft support | Designed | MJF 3D print (nylon PA12); bearing 6700ZZ, split sleeve | 2&nbsp;x&nbsp;4.5&nbsp;g |
 | [Speed pinion 52T (optional)](cad/dual_motor/speed_pinion) | 2 | Own part | Designed | CNC part (aluminium 7075, hard anodised; teeth hobbed or wire EDM) | 2&nbsp;x&nbsp;8&nbsp;g |
-| [Speedrun top brace](https://github.com/kleinnconrad/prototyping.rc.speedrun/tree/main/cad/speedrun_parts/chassis/top_brace_speedrun) | 1 | Speedrun repository (linked); fits the Carten stock bulkheads (owner) | Verified in the speedrun car | Carbon plate 2.0 mm | 14&nbsp;g |
+| [Top brace](cad/dual_motor/top_brace) | 1 | Own part, derived from the speedrun top brace | Designed | Carbon plate 3.0 mm (2D milling, DXF) | 21&nbsp;g |
+| [Fan holder](cad/dual_motor/fan_holder) | 1 | Own part | Designed | Carbon plate 2.0 mm (2D milling, DXF); 2 fans 30 mm, screws and hex nuts M3 | 7&nbsp;g |
 | All other parts | | Carten stock or hop-up parts | | Purchased | |
 
 ## Generating the files
@@ -78,6 +81,8 @@ uv run python scripts/dual_motor/generate_battery_trays_dual_motor.py
 uv run python scripts/dual_motor/generate_front_splitter_dual_motor.py
 uv run python scripts/dual_motor/generate_rear_splitter_dual_motor.py
 uv run python scripts/dual_motor/generate_shaft_support_dual_motor.py
+uv run python scripts/dual_motor/generate_top_brace_dual_motor.py
+uv run python scripts/dual_motor/generate_fan_holder_dual_motor.py
 uv run python scripts/dual_motor/generate_speed_pinion_dual_motor.py
 uv run python scripts/dual_motor/generate_dual_motor_electronics.py
 uv run python scripts/dual_motor/generate_y_harness_dual_motor.py
@@ -87,8 +92,8 @@ uv run python scripts/dual_motor/study_second_shaft_bearing.py
 uv run --with bpy python scripts/dual_motor/render_dual_motor.py
 ```
 
-* With tkit (`.claude/tkit.toml`): the targets `dual-motor`, `dual-motor-battery-trays`, `dual-motor-front-splitter`, `dual-motor-rear-splitter`, `dual-motor-shaft-support`, `dual-motor-speed-pinion` (checks both motors with speed pinions against the assembly) and `dual-motor-electronics` build into `out/dual_motor`, `tkit publish` copies the changed files into `cad/dual_motor`; `dual-motor-y-harness` builds the schematic of the Y harness into `out/docs` (published into `docs`); `dual-motor-drawings`, `dual-motor-assembly-drawing` and `renders` run only when named.
-* The base files (assembly of the speedrun chassis, parameters of the drive line and the bulkheads, geometry data of the speedrun chassis plate, scripts in `scripts/cad`) are copies from [prototyping.rc.speedrun](https://github.com/kleinnconrad/prototyping.rc.speedrun) (commit `d739045`; drive line parameters, running gear parameters and `generate_assembly_drawing.py`: `ffdd98d`; assembly of the speedrun chassis, parameters of the upper bulkhead and `generate_bulkhead_upper.py`: `ca7f55b`, support behind the shock tower wall of the upper bulkhead); they are not updated automatically.
+* With tkit (`.claude/tkit.toml`): the targets `dual-motor`, `dual-motor-battery-trays`, `dual-motor-front-splitter`, `dual-motor-rear-splitter`, `dual-motor-shaft-support`, `dual-motor-top-brace`, `dual-motor-fan-holder`, `dual-motor-speed-pinion` (checks both motors with speed pinions against the assembly) and `dual-motor-electronics` build into `out/dual_motor`, `tkit publish` copies the changed files into `cad/dual_motor`; `dual-motor-y-harness` builds the schematic of the Y harness into `out/docs` (published into `docs`); `dual-motor-drawings`, `dual-motor-assembly-drawing` and `renders` run only when named.
+* The base files (assembly of the speedrun chassis, parameters of the drive line and the bulkheads, geometry data of the speedrun chassis plate, scripts in `scripts/cad`) are copies from [prototyping.rc.speedrun](https://github.com/kleinnconrad/prototyping.rc.speedrun) (commit `d739045`; drive line parameters, running gear parameters and `generate_assembly_drawing.py`: `ffdd98d`; assembly of the speedrun chassis, parameters of the upper bulkhead and `generate_bulkhead_upper.py`: `ca7f55b`, support behind the shock tower wall of the upper bulkhead; geometry data of the speedrun top brace `top_brace_speedrun_geometry.json`: `303bcb3`); they are not updated automatically.
 * Dependabot (`.github/dependabot.yml`) checks the Python packages (`pyproject.toml`, `uv.lock`) and the GitHub Actions of the workflows once a week and opens one pull request per ecosystem with all available updates.
 * Releases: [release-please](https://github.com/googleapis/release-please) (`.github/workflows/release-please.yml`, release type `simple`) reads the commit messages on `main` in the [Conventional Commits](https://www.conventionalcommits.org) format and opens a release pull request with the next version and the changelog. Merging it creates the tag, the GitHub release and the entry in `CHANGELOG.md`.
 
