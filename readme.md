@@ -57,7 +57,7 @@ Each motor therefore has its own ESC, and both ESCs get the same throttle signal
 |:---|---:|:---|:---|:---|---:|
 | [Chassis plate with 2 motor windows](cad/dual_motor/chassis_plate) | 1 | Own part | Designed | Carbon plate 3.0 mm (2D milling, DXF) | 199&nbsp;g |
 | [Dual motor mount](cad/dual_motor/motor_mount) | 1 | Own part | Designed | CNC part (aluminium 7075) | 34&nbsp;g |
-| [Battery tray](cad/dual_motor/battery_tray) | 2 | Own part, derived from the speedrun battery tray | Designed | MJF 3D print (nylon PA12) | 2&nbsp;x&nbsp;15&nbsp;g |
+| [Battery tray](cad/dual_motor/battery_tray) | 2 | Own part | Designed | Carbon 2.0 mm, 2D milling; washers and hex nuts M3, 2 crossing straps per tray ([`spec_battery_strap.yaml`](specs/mechanics/spec_battery_strap.yaml)) | 2&nbsp;x&nbsp;10&nbsp;g (plates) |
 | [Front splitter plate](cad/dual_motor/front_splitter) | 1 | Own part, holes of the speedrun front splitter | Designed | Carbon plate 3.0 mm (2D milling, DXF) | 73&nbsp;g |
 | [Mounting plate of the front splitter](cad/dual_motor/front_splitter) | 1 | Own part, derived from the speedrun front splitter | Designed | Carbon plate 2.0 mm (2D milling, DXF) | 10&nbsp;g |
 | [Rear splitter plate](cad/dual_motor/rear_splitter) | 1 | Own part | Designed | Carbon plate 3.0 mm (2D milling, DXF) | 31&nbsp;g |

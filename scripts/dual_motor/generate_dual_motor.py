@@ -82,12 +82,15 @@ CLOSED_HOLES = ("H11", "H12", "H14", "H15")       # in or beside the new motor w
 # and H23 carried the battery tray of the speedrun car, which the dual motor setup does not have).
 UNUSED_HOLES = ("H13", "H16", "H18", "H19", "H20", "H22", "H23")
 # holes of the 2 battery trays on the outer parts (battery_tray_dual_motor_parameters.json): left tray H38 to H41,
-# right tray H42 to H45 (mirrored); under the end stops of the trays
+# right tray H42 to H45 (mirrored); at the 2 ends of each tray (screws through washers and the tray plate, hex nuts
+# on the tray plate). Carbon plates with 2 straps that cross (owner, 2026-12-20): the holes lie 7.5 mm beyond the ends
+# of the battery (y = 105.8 to 201.8), 3.6 mm further out than with the 3D printed trays (y = 101.9 and 205.7), so that
+# the slots of the lengthwise strap lie between the battery and the holes. x is unchanged.
 # Owner (2026-12-15): the trays as far toward End A as possible without touching the steering. The slanted front edge
 # of the earlier outline (that of the speedrun plate) limited them first (outer front corner of the tray 1.0 mm from
 # the edge); the larger outline (2026-12-16) leaves the trays in place. 0.6 mm further out than centred between the ESC
-# and the plate edge, so the strap ear of the right tray clears the servo mount.
-TRAY_HOLES_X, TRAY_HOLES_Y = (72.1, 88.1), (101.9, 205.7)
+# and the plate edge, so the right tray and its straps clear the servo mount.
+TRAY_HOLES_X, TRAY_HOLES_Y = (72.1, 88.1), (98.3, 209.3)
 BATTERY_HOLES = [{"id": f"H{38 + 4 * k + j}", "x": sx * xh, "y": yh}
                  for k, sx in enumerate((-1, 1))
                  for j, (yh, xh) in enumerate((y, x) for y in TRAY_HOLES_Y for x in TRAY_HOLES_X)]

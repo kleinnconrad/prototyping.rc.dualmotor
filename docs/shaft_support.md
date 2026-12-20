@@ -37,7 +37,7 @@ Results of `generate_shaft_support_dual_motor.py`:
 
 | Check | Result |
 |:---|:---|
-| Interference of the supports, the bearings and the sleeves with the 199 parts of the assembly and the 34 bodies of the electronics layout | 0 mm³ |
+| Interference of the supports, the bearings and the sleeves with the 202 parts of the assembly and the 42 bodies of the electronics layout | 0 mm³ |
 | Support 1 to motors | 0.94 mm |
 | Support 1 to ESCs | 0.50 / 0.52 mm |
 | Support 2 to ESCs | 0.50 / 0.72 mm |
