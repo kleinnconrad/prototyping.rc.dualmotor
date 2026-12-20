@@ -13,6 +13,7 @@ Dual motor variant of the 1:10 onroad speedrun chassis of the repository [protot
 * [Why one ESC for both motors does not work](#why-one-esc-for-both-motors-does-not-work)
 * [Parts](#parts)
 * [Generating the files](#generating-the-files)
+* [Claude skills](#claude-skills)
 * [Copyright](#copyright)
 
 ## Design
@@ -90,6 +91,21 @@ uv run --with bpy python scripts/dual_motor/render_dual_motor.py
 * The base files (assembly of the speedrun chassis, parameters of the drive line and the bulkheads, geometry data of the speedrun chassis plate, scripts in `scripts/cad`) are copies from [prototyping.rc.speedrun](https://github.com/kleinnconrad/prototyping.rc.speedrun) (commit `d739045`; drive line parameters, running gear parameters and `generate_assembly_drawing.py`: `ffdd98d`; assembly of the speedrun chassis, parameters of the upper bulkhead and `generate_bulkhead_upper.py`: `ca7f55b`, support behind the shock tower wall of the upper bulkhead); they are not updated automatically.
 * Dependabot (`.github/dependabot.yml`) checks the Python packages (`pyproject.toml`, `uv.lock`) and the GitHub Actions of the workflows once a week and opens one pull request per ecosystem with all available updates.
 * Releases: [release-please](https://github.com/googleapis/release-please) (`.github/workflows/release-please.yml`, release type `simple`) reads the commit messages on `main` in the [Conventional Commits](https://www.conventionalcommits.org) format and opens a release pull request with the next version and the changelog. Merging it creates the tag, the GitHub release and the entry in `CHANGELOG.md`.
+
+## Claude skills
+The design rules and checks of this project are also available as an agent skill for Claude. It is part of the plugin `kleinnconrad-rc-cars` in the repository [utilities.skills](https://github.com/kleinnconrad/utilities.skills):
+
+* [`designing-rc-car-parts`](https://github.com/kleinnconrad/utilities.skills/tree/main/plugins/kleinnconrad-rc-cars/skills/designing-rc-car-parts): parts for RC cars as Python CAD code, with checks of fit, tyre clearance, gearing and driveshaft speed
+
+The plugin can be installed in two ways. Use only one of them, because both editions have the same name:
+
+* **Claude plugin directory:** open [kleinnconrad-rc-cars](https://claude.ai/customize/plugins/id/71100c31-d55a-46a9-bb7c-1cf6bd40be3f%40anthropic-plugin-directory?via=directory), sign in with a Claude account and select **Add**. This text edition contains no scripts.
+* **`marketplace.json` of the repository:** full edition with the Python scripts. Enter in a Claude Code session:
+
+```
+/plugin marketplace add kleinnconrad/utilities.skills
+/plugin install kleinnconrad-rc-cars@kleinnconrad
+```
 
 ## Copyright
 * Copyright (c) 2026 Conrad Kleinn. All rights reserved.
