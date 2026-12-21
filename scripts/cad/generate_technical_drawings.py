@@ -162,7 +162,8 @@ def parts():
              status="designed, not manufactured",
              view_callouts=[("F", (0.0, 0.0, 17.2 - 5.3), "U-notch 10.6 (bearing 5x10x4)", (2, 46.2)),
                             ("F", (23.8, 0.0, 17.2 + 6.5), "long holes 13.0 (motor shafts, 2x)", (16, 31.0)),
-                            ("F", (25.0, 0.0, 28.4 + 1.6), "long holes 3.2 (motor screws, 4x)", (44, 10.5))],
+                            ("F", (25.0, 0.0, 28.4 + 1.6), "long holes 3.2 (motor screws, 4x)", (44, 10.5)),
+                            ("F", (47.5, 0.0, 15.37), "grooves 2.0 x 3.0 deep (cooling fins, 16x)", (12, -46))],
              notes=["The verified motor mount of the speedrun chassis (drawing RC-SR-MM) with the tall part "
                     "mirrored to the left side instead of the hook beside the bearing seat; frame of the motor mount "
                     "(x = 0 pinion axis, y = 0 middle of the plate, z = 0 bottom face).",
@@ -170,7 +171,13 @@ def parts():
                     "range of the motor axis (centres of the end radii x = ±19.05 to ±28.30 above, ±30.15 to ±39.40 below).",
                     "U-shaped notch 10.6 wide for the bearing 5x10x4 of the rear pinion shaft, lip 1.0 wide (opening Ø8.0); "
                     "cap (drawing RC-SR-MM-C) and its 2 screws M3x18 unchanged.",
-                    "Threads M3 from below for the screws through the holes H09, H10 and H37 of the chassis plate."]),
+                    "Threads M3 from below for the screws through the holes H09, H10 and H37 of the chassis plate.",
+                    "Cooling fins: 16 horizontal grooves in 8 rows in the face toward End B (front view), 2.0 wide "
+                    "(end mill 2.0, round ends), 3.0 deep (3.0 of the plate remain). Rows at z = 29.23, 25.47, 21.70, "
+                    "18.03, 14.37, 10.70, 7.20 and 3.70 (lower edges, 2.0 high); the 4 rows from z = 10.70 to 21.70 go "
+                    "through the long holes of the motor shafts, flush with their top and bottom; positions and lengths "
+                    "from the STEP model. Walls 1.5 to the U-notch, all threads and the inner edges of the tall parts, "
+                    "0.5 to the seats of the motor screw heads (Ø5.7); open where a groove reaches the outer end."]),
         dict(key="chassis_plate_dual_motor", folder="cad/dual_motor/chassis_plate", step="chassis_plate_dual_motor.step",
              stem="chassis_plate_dual_motor", title="Chassis plate for the dual motor setup", number="CP-DM",
              flat=True, rotate=True, material="Carbon plate 3.0 mm", density=1.6, density_txt="carbon",
