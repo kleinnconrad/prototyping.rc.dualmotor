@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.2.0](https://github.com/kleinnconrad/prototyping.rc.dualmotor/compare/v1.1.0...v1.2.0) (2026-12-21)
+
+
+### Features
+
+* **cad:** battery trays as carbon plates with crosswise straps ([c4e4c1e](https://github.com/kleinnconrad/prototyping.rc.dualmotor/commit/c4e4c1efea16e01bc343f691503f18c0bdc0c03b))
+* **cad:** battery trays with 2 straps that cross, washers and hex nuts ([3e30a3e](https://github.com/kleinnconrad/prototyping.rc.dualmotor/commit/3e30a3e701a3117bc322847ec39d180596c63688))
+* **cad:** fan holder screws from the top, fan housing 31.2 x 31.2 x 10.5 mm ([6c63c6f](https://github.com/kleinnconrad/prototyping.rc.dualmotor/commit/6c63c6fc8440cef38cb321c928da47a0be8e7591))
+* **cad:** front splitter with the outline of 2026-12-15 again ([aa5f81e](https://github.com/kleinnconrad/prototyping.rc.dualmotor/commit/aa5f81e86e6733a561ec54e95eac70052faa6a42))
+* **cad:** top brace 3.0 mm and fan holder for a 30 mm fan over each motor ([8fa67ea](https://github.com/kleinnconrad/prototyping.rc.dualmotor/commit/8fa67ea21dbd4ef3c5c374113b46541c8da7269e))
+* **cad:** upper bulkhead with the support behind the shock tower wall ([10fdd53](https://github.com/kleinnconrad/prototyping.rc.dualmotor/commit/10fdd53222b5013223321da92206898845359854))
+* **cad:** upper bulkhead with the support behind the shock tower wall ([6a26c5e](https://github.com/kleinnconrad/prototyping.rc.dualmotor/commit/6a26c5ea3fb7b79c3450947e11a95c40b0f0b07d))
+
 ## [1.1.0](https://github.com/kleinnconrad/prototyping.rc.dualmotor/compare/v1.0.0...v1.1.0) (2026-12-19)
 
 
