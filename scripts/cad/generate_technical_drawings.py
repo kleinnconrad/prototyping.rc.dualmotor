@@ -155,10 +155,10 @@ def parts():
     def fh_mount(h):                                                         # hole of the mount (on the top brace)?
         return any(np.hypot(h["p"][0] - fh[k][0], h["p"][1] - fh[k][1]) < 0.1 for k in fhp["mount_holes"])
     tb_t = tbp["thickness"]
-    return [
+    out = [
         dict(key="dual_motor_mount", folder="cad/dual_motor/motor_mount", step="dual_motor_mount.step",
-             stem="dual_motor_mount", title="Dual motor mount", number="DM-M", material="EN AW-7075-T6",
-             density=2.81, density_txt="7075", quantity="1", tol=GENERAL_CNC, edges=EDGES_BREAK,
+             stem="dual_motor_mount", title="Dual motor mount", number="DM-M", material="EN AW-6082-T6",
+             density=2.70, density_txt="6082", quantity="1", tol=GENERAL_CNC, edges=EDGES_BREAK,
              status="designed, not manufactured",
              view_callouts=[("F", (0.0, 0.0, 17.2 - 5.3), "U-notch 10.6 (bearing 5x10x4)", (2, 46.2)),
                             ("F", (23.8, 0.0, 17.2 + 6.5), "long holes 13.0 (motor shafts, 2x)", (16, 31.0)),
@@ -172,6 +172,8 @@ def parts():
                     "U-shaped notch 10.6 wide for the bearing 5x10x4 of the rear pinion shaft, lip 1.0 wide (opening Ø8.0); "
                     "cap (drawing RC-SR-MM-C) and its 2 screws M3x18 unchanged.",
                     "Threads M3 from below for the screws through the holes H09, H10 and H37 of the chassis plate.",
+                    "Material EN AW-6082-T6 (owner, 2026-12-21; designed in 7075, same stiffness): tighten the 2 cap "
+                    "screws M3x18 (threads A4, A5) by feel, approx. 0.5 to 0.8 Nm.",
                     "Cooling fins: 16 horizontal grooves in 8 rows in the face toward End B (front view), 2.0 wide "
                     "(end mill 2.0, round ends), 3.0 deep (3.0 of the plate remain). Rows at z = 29.23, 25.47, 21.70, "
                     "18.03, 14.37, 10.70, 7.20 and 3.70 (lower edges, 2.0 high); the 4 rows from z = 10.70 to 21.70 go "
@@ -424,6 +426,16 @@ def parts():
                     "of the hole B09 of the top brace: they stay accessible with the fan holder mounted."]),
         speed_pinion_part(),
     ]
+    # variant of the dual motor mount without the cooling fins (owner, 2026-12-21: much cheaper to manufacture)
+    dm = next(c for c in out if c["key"] == "dual_motor_mount")
+    nf = dict(dm, key="dual_motor_mount_without_fins", step="dual_motor_mount_without_fins.step",
+              stem="dual_motor_mount_without_fins", title="Dual motor mount without cooling fins", number="DM-M-NF",
+              view_callouts=[c for c in dm["view_callouts"] if "cooling fins" not in c[2]],
+              notes=[n for n in dm["notes"] if not n.startswith("Cooling fins")]
+              + ["Variant of drawing RC-SR-DM-M without the cooling fins (grooves) in the face toward End B (owner, "
+                 "2026-12-21: much cheaper to manufacture); outline, long holes, U-notch and threads unchanged."])
+    out.insert(out.index(dm) + 1, nf)
+    return out
 
 
 def speed_pinion_part():
@@ -889,6 +901,7 @@ FOLDER_EXTRA = {
         "| `chassis_plate_dual_motor_geometry.json` | Geometry data: outline, cutouts, holes, thickness, countersinks |"],
     "cad/dual_motor/motor_mount": [
         "| `dual_motor_mount.stl` | Mesh of the part |",
+        "| `dual_motor_mount_without_fins.stl` | Mesh of the variant without the cooling fins |",
         "| Cap of the motor mount | Unchanged speedrun part: drawing in [`cad/generic_parts/motor_mount`]"
         "(https://github.com/kleinnconrad/prototyping.rc.speedrun/blob/main/cad/generic_parts/motor_mount/readme.md) "
         "of the speedrun repository |"],

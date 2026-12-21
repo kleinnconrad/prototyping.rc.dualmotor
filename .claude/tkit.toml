@@ -51,6 +51,7 @@ timeout = 900
 
 [targets.dual-motor.publish]
 "out/dual_motor/motor_mount/dual_motor_mount.*" = "cad/dual_motor/motor_mount/"
+"out/dual_motor/motor_mount/dual_motor_mount_without_fins.*" = "cad/dual_motor/motor_mount/"
 "out/dual_motor/chassis_plate/chassis_plate_dual_motor.*" = "cad/dual_motor/chassis_plate/"
 "out/dual_motor/chassis_plate/chassis_plate_dual_motor_geometry.json" = "cad/dual_motor/chassis_plate/"
 "out/dual_motor/assembly/*" = "cad/dual_motor/assembly/"

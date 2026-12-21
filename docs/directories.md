@@ -13,7 +13,7 @@ Folders in [`cad/dual_motor`](../cad/dual_motor):
 | Folder | Files |
 |:---|:---|
 | `chassis_plate` | `chassis_plate_dual_motor.step`, `.stl`, `.dxf` (2D milling) and `_geometry.json` (outline, cutouts, holes, thickness, countersinks), in the coordinates of the chassis plate (z = -1.0 to 2.0); technical drawing `chassis_plate_dual_motor_technical_drawing.pdf` with the sheets as PNG |
-| `motor_mount` | `dual_motor_mount.step`, `.stl` in the part coordinates of the motor mount (x = 0 pinion axis, y = 0 middle of the plate of the mount, z = 0 bottom face of the mount); technical drawing `dual_motor_mount_technical_drawing.pdf` with the sheets as PNG |
+| `motor_mount` | `dual_motor_mount.step`, `.stl` in the part coordinates of the motor mount (x = 0 pinion axis, y = 0 middle of the plate of the mount, z = 0 bottom face of the mount); technical drawing `dual_motor_mount_technical_drawing.pdf` with the sheets as PNG; variant without the cooling fins: `dual_motor_mount_without_fins.step`, `.stl` (same coordinates) and `dual_motor_mount_without_fins_technical_drawing.pdf` |
 | `battery_tray` | `battery_tray_dual_motor_left.step`, `.stl` and `battery_tray_dual_motor_right.step`, `.stl` in the coordinates of the chassis plate (position in the car); `battery_tray_dual_motor.dxf` (milling file, one DXF for both trays) with `battery_tray_dual_motor_geometry.json`; parameters `battery_tray_dual_motor_parameters.json` with their sources (left tray; the right tray is mirrored) |
 | `front_splitter` | `front_splitter_dual_motor_plate.step`, `.stl`, `.dxf`, `_geometry.json` and `front_splitter_dual_motor_mounting_plate.step`, `.stl`, `.dxf`, `_geometry.json` (STEP, STL and geometry data in the position in the car, DXF for the order); parameters `front_splitter_dual_motor_parameters.json` with their sources |
 | `rear_splitter` | `rear_splitter_dual_motor_plate.step`, `.stl`, `.dxf`, `_geometry.json` and `rear_splitter_dual_motor_mounting_plate.step`, `.stl`, `.dxf`, `_geometry.json` (STEP, STL and geometry data in the position in the car, DXF for the order); parameters `rear_splitter_dual_motor_parameters.json` with their sources; technical drawings `rear_splitter_dual_motor_plate_technical_drawing.pdf` and `rear_splitter_dual_motor_mounting_plate_technical_drawing.pdf` with the sheets as PNG |
@@ -32,7 +32,7 @@ Technical drawings for the order (A3, first angle projection; the STEP file is t
 |:---|:---|:---|
 | Whole car (assembly) | Views and main dimensions, scale 1:2 | [assembly](../cad/dual_motor/assembly/readme.md) |
 | Chassis plate | Carbon 3.0 mm, 2D milling (DXF) | [chassis_plate](../cad/dual_motor/chassis_plate/readme.md) |
-| Dual motor mount | EN AW-7075-T6, CNC | [motor_mount](../cad/dual_motor/motor_mount/readme.md) |
+| Dual motor mount (with cooling fins; variant without them) | EN AW-6082-T6 (recommended), CNC | [motor_mount](../cad/dual_motor/motor_mount/readme.md) |
 | Centre shaft support (2 identical pieces) | Nylon PA12, MJF 3D print | [shaft_support](../cad/dual_motor/shaft_support/readme.md) |
 | Top brace | Carbon 3.0 mm, 2D milling (DXF) | [top_brace](../cad/dual_motor/top_brace/readme.md) |
 | Fan holder | Carbon 2.0 mm, 2D milling (DXF) | [fan_holder](../cad/dual_motor/fan_holder/readme.md) |

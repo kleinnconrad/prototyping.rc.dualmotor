@@ -3,7 +3,8 @@
 * Dual motor mount: the verified motor mount of the speedrun chassis (scripts/cad/generate_driveshaft.py) made
   symmetric: the tall part with the long holes of the motor shaft and of the motor screws on both sides of the bearing
   seat; the hook beside the bearing seat is replaced by the mirrored tall part. Plate 6.0 mm at y = 59.48 to 65.48 mm,
-  bearing seat and cap unchanged. Threads M3 from below on H09, H10 and a new hole H37 (H09 mirrored). Aluminium 7075.
+  bearing seat and cap unchanged. Threads M3 from below on H09, H10 and a new hole H37 (H09 mirrored). Aluminium:
+  6082-T6 recommended (owner, 2026-12-21; the part was designed in 7075, the stiffness is the same).
   Cooling fins toward End B (owner, 2026-12-21, as on the original mount): horizontal grooves milled into the face
   toward End B over the whole width, the 4 rows in the height of the long holes of the motor shafts go through them;
   no material is added.
@@ -27,6 +28,8 @@
   plus a backlash of 0.15 mm, motor axes on the height of the pinion axis.
 
 Outputs (below cad/dual_motor, or the root folder given with --root; paths.py):
+* motor_mount/dual_motor_mount_without_fins.step / .stl: variant without the cooling fins (owner, 2026-12-21: much
+  cheaper to manufacture), otherwise identical, in the same coordinates
 * motor_mount/dual_motor_mount.step / .stl: dual motor mount in the part coordinates of the motor mount (x = 0 pinion
   axis, y = 0 middle of the plate of the mount, z = 0 bottom face of the mount)
 * chassis_plate/chassis_plate_dual_motor.step / .stl / .dxf (2D milling) and _geometry.json: chassis plate in the
@@ -146,6 +149,7 @@ PART_CLEAR = 5.0                        # changed edges to the parts that move w
 FIXED_AT_CORNER = ("sway bar holder", "inner hinge pin", "body post")   # parts of a corner fixed to the chassis
 STEERED = ("steering knuckle", "ball stud of the steering arm", "hex hub", "axle with joint cup", "wheel bearings", "axle pin")
 DENSITY = {"6082": 2.70, "7075": 2.81, "carbon": 1.6}       # chassis plate: carbon (owner, 2026-12-15)
+MOUNT_ALLOY = "6082"                    # dual motor mount: EN AW-6082-T6 recommended (owner, 2026-12-21)
 # chassis plate: carbon plate 3.0 mm (owner, 2026-12-15). Its top face stays where the top face of the speedrun
 # plate (2.0 mm) is, so all parts on the plate keep their positions; the bottom face lies 1.0 mm lower (z = -1.0).
 PLATE_THICKNESS = 3.0
@@ -867,25 +871,32 @@ def build_and_check(out):
         json.dump(geom, f, indent=1)
     build_dxf(geom).saveas(PA.out(out, PA.PLATE + ".dxf"))    # carbon plate: 2D milling
     to_part = dual.translate(cq.Vector(0, -p["mount_y"], -PLATE_T))       # part coordinates of the motor mount
-    for name, s in ((PA.MOUNT, to_part), (PA.PLATE, plate)):
+    no_fins = dual_mount_solid(p, lay, fins=False)                       # variant without the cooling fins
+    for name, s in ((PA.MOUNT, to_part), (PA.MOUNT_NO_FINS, no_fins.translate(cq.Vector(0, -p["mount_y"], -PLATE_T))),
+                    (PA.PLATE, plate)):
         cq.exporters.export(s, PA.out(out, name + ".step"))
         cq.exporters.export(s, PA.out(out, name + ".stl"), tolerance=0.01, angularTolerance=0.1)
     vol_d, vol_s, vol_p, vol_p0 = (s.Volume() / 1000 for s in (dual, single, plate, plate0))
     bb = dual.BoundingBox()
     print(f"dual motor mount: valid {dual.isValid()}, {bb.xmax - bb.xmin:.1f} x {bb.ymax - bb.ymin:.1f} x "
-          f"{bb.zmax - bb.zmin:.1f} mm, {vol_d:.2f} cm3, 7075 {vol_d * DENSITY['7075']:.1f} g "
-          f"(single mount {vol_s:.2f} cm3, {vol_s * DENSITY['7075']:.1f} g)")
+          f"{bb.zmax - bb.zmin:.1f} mm, {vol_d:.2f} cm3, {MOUNT_ALLOY} {vol_d * DENSITY[MOUNT_ALLOY]:.1f} g "
+          f"(7075 {vol_d * DENSITY['7075']:.1f} g; single mount {vol_s:.2f} cm3, {vol_s * DENSITY[MOUNT_ALLOY]:.1f} g)")
+    vol_n = no_fins.Volume() / 1000
+    print(f"dual motor mount without the cooling fins: valid {no_fins.isValid()}, {vol_n:.2f} cm3, {MOUNT_ALLOY} "
+          f"{vol_n * DENSITY[MOUNT_ALLOY]:.1f} g; difference to the mount with fins outside the grooves: "
+          f"{no_fins.cut(dual).cut(cq.Compound.makeCompound(groove_solids(p, lay))).Volume():.4f} mm3, material of "
+          f"the mount with fins outside the variant: {dual.cut(no_fins).Volume():.4f} mm3")
     print(f"chassis plate: valid {plate.isValid()}, {vol_p:.2f} cm3, carbon {vol_p * DENSITY['carbon']:.0f} g "
           f"(speedrun plate with one motor window {vol_p0:.2f} cm3, 6082 {vol_p0 * DENSITY['6082']:.0f} g)")
     # cooling fins: grooves in the face toward End B; walls to the holes and threads, seats of the screw heads
     m0, m1 = lay["mount"]
     grooves = fin_grooves(p, lay)
     cuts = groove_solids(p, lay)
-    vol_g = (dual_mount_solid(p, lay, fins=False).Volume() - dual.Volume()) / 1000    # material removed
+    vol_g = (no_fins.Volume() - dual.Volume()) / 1000                    # material removed
     rows = sorted({(g[0], g[1]) for g in grooves}, reverse=True)
     print(f"cooling fins: {len(grooves)} grooves in {len(rows)} rows, {FIN_GAP:g} mm wide, {FIN_GROOVE:g} mm deep from "
           f"the face toward End B (y = {m0:.2f} to {m0 + FIN_GROOVE:.2f}; {p['mount_t'] - FIN_GROOVE:g} mm of the plate "
-          f"remain), fins at least {FIN_T:g} mm; {vol_g:.2f} cm3 removed, {vol_g * DENSITY['7075']:.1f} g")
+          f"remain), fins at least {FIN_T:g} mm; {vol_g:.2f} cm3 removed, {vol_g * DENSITY[MOUNT_ALLOY]:.1f} g")
     for z0, z1, g0, g1, l0, l1, length in grooves:                     # g0, g1: x0, x1 hold the range of the motor axis
         if g0 + g1 >= 0:
             print(f"  groove: z = {z0:.2f} to {z1:.2f}, x = {max(g0, -p['mount_x'][1]):.2f} ({l0}) to "
@@ -1036,7 +1047,8 @@ def build_and_check(out):
         f"Cooling fins toward End B (owner, 2026-12-21), carved out of the plate: {len(grooves)} horizontal grooves in "
         f"{len(rows)} rows over the face toward End B, {FIN_GAP:g} mm wide and {FIN_GROOVE:g} mm deep, fins at least "
         f"{FIN_T:g} mm, the rows through the long holes of the motor shafts flush with their top and bottom; "
-        f"{vol_g * DENSITY['7075']:.1f} g removed.",
+        f"{vol_g * DENSITY[MOUNT_ALLOY]:.1f} g removed. Variant without the fins (otherwise identical): "
+        f"dual_motor_mount_without_fins.step, much cheaper to manufacture.",
         f"* Motors: 2 x Hobbywing QuicRun 3652SL G2 4000KV (simple bodies {MOTOR_D:g} x {MOTOR_L:g} mm, shaft {MOTOR_SHAFT:g} mm) at x = "
         f"+-{centre:.2f} mm, z = {lay['z']:.2f} mm (pinion axis); pinions {PINION_TEETH}T on the spur gear "
         f"{SPUR_TEETH}T (ratio {SPUR_TEETH / PINION_TEETH:.2f}), centre distance {centre - BACKLASH:.2f} mm + "
@@ -1068,7 +1080,8 @@ def build_and_check(out):
         f"{cl[(ml, 'cup joint End B')]:.2f} mm, between the motors {cl[(ml, f'{MOTOR_NAME} right')]:.1f} mm, pinion to "
         f"spur gear {cl[(pl, 'spur gear')]:.2f} mm, pinion to bulkheads {cl[(pl, 'lower bulkhead End B')]:.2f} mm, "
         f"pinion to mount {cl[(pl, mr)]:.2f} mm, mount to top brace {cl[(mr, TOP_BRACE)]:.2f} mm.",
-        f"* Mass: dual mount {vol_d * DENSITY['7075']:.1f} g in 7075 (single mount {vol_s * DENSITY['7075']:.1f} g); "
+        f"* Mass: dual mount {vol_d * DENSITY[MOUNT_ALLOY]:.1f} g in {MOUNT_ALLOY} (recommended; without the fins "
+        f"{vol_n * DENSITY[MOUNT_ALLOY]:.1f} g; single mount {vol_s * DENSITY[MOUNT_ALLOY]:.1f} g); "
         f"chassis plate {vol_p * DENSITY['carbon']:.0f} g in carbon (speedrun plate with one window in 6082: "
         f"{vol_p0 * DENSITY['6082']:.0f} g).",
         "Open points",

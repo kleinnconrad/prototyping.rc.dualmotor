@@ -12,6 +12,7 @@ import os
 ROOT = "cad/dual_motor"
 PLATE = "chassis_plate/chassis_plate_dual_motor"                 # + .step, .stl, .dxf, _geometry.json
 MOUNT = "motor_mount/dual_motor_mount"                            # + .step, .stl
+MOUNT_NO_FINS = "motor_mount/dual_motor_mount_without_fins"       # + .step, .stl: variant without the cooling fins
 TRAY = "battery_tray/battery_tray_dual_motor"                     # + _left / _right .step, .stl
 SPLITTER = "front_splitter/front_splitter_dual_motor"             # + _plate / _mounting_plate .step, .stl, .dxf
 REAR_SPLITTER = "rear_splitter/rear_splitter_dual_motor"         # + _plate / _mounting_plate .step, .stl, .dxf
