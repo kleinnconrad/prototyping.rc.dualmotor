@@ -6,11 +6,13 @@ Own part (owner, 2026-12-20). Parameters: cad/dual_motor/fan_holder/fan_holder_d
   2 fans (one over each motor, in the middle of the length of the motors); a tongue toward End B reaches the holes B07
   and B08 of the top brace.
 * Mount: 3 screws M3 on the top brace of the dual motor setup (generate_top_brace_dual_motor.py): holes B07 and B08
-  (free in the dual motor setup) and the new hole B16 on the centre line of the bar. The screws are put in from below;
-  a hex nut on the top brace holds each screw and carries the plate, a second hex nut on the plate clamps it. The
-  motors reach above the bottom face of a plate that lies on the top brace, so the plate stands on the nuts.
-* Fans: 30 mm, 4 bores 23.0 mm apart (owner), on the plate above a round opening; 4 screws M3 from above through the
-  housing and the plate, hex nuts below the plate (owner: the screws are secured with hex nuts).
+  (free in the dual motor setup) and the new hole B16 on the centre line of the bar. The screws come from the top and
+  are secured with hex nuts from below, under the top brace (owner, 2026-12-21). A hex nut on each screw between the
+  plate and the top brace carries the plate (spacer): the motors reach above the bottom face of a plate that lies on
+  the top brace.
+* Fans: 30 mm, housing 31.2 x 31.2 x 10.5 mm (owner, 2026-12-21), 4 bores 23.0 mm apart (owner), on the plate above a
+  round opening; 4 screws M3 from above through the housing and the plate, hex nuts below the plate (owner: the screws
+  are secured with hex nuts).
 * The heads of the screws of the cap of the motor mount (B10, B11) and the hole B09 (set screw of the bearing) stay
   free in the plan view.
 
@@ -57,8 +59,8 @@ ACCESS_MIN = 0.3               # plan view: plate to the heads of the screws and
 PLATE, FANS = "fan holder plate", ("fan left", "fan right")
 SPACERS, NUTS, SCREWS = "spacer nuts of the fan holder", "nuts of the fan holder", "screws of the fan holder"
 FAN_NUTS, FAN_SCREWS = "nuts of the fans", "screws of the fans"
-# pairs that touch by design (contact faces)
-TOUCHING = {(SPACERS, TBD.NAME), (SCREWS, TBD.NAME), (PLATE, SPACERS), (PLATE, NUTS), (PLATE, FAN_NUTS),
+# pairs that touch by design (contact faces) or pass through a hole of the other part (screws in the top brace)
+TOUCHING = {(SPACERS, TBD.NAME), (NUTS, TBD.NAME), (SCREWS, TBD.NAME), (PLATE, SPACERS), (PLATE, SCREWS), (PLATE, FAN_NUTS),
             (PLATE, FANS[0]), (PLATE, FANS[1]), (FAN_SCREWS, FANS[0]), (FAN_SCREWS, FANS[1])}
 
 
@@ -140,8 +142,8 @@ def fan_solid(p, cx, cy, z0):
 
 
 def hardware(p):
-    """Stock parts: nuts on the top brace (spacers), nuts on the plate, screws of the mount, nuts and screws of the
-    fans (one compound each)."""
+    """Stock parts: nuts between the top brace and the plate (spacers), nuts below the top brace, screws of the mount
+    (from the top), nuts and screws of the fans (one compound each)."""
     g = layout(p)
     af, nh, core = p["nut"]
 
@@ -150,11 +152,11 @@ def hardware(p):
     length, d, hd, hk = p["mount_screw"]
     spacers, nuts, screws = [], [], []
     for x, y in g["hs"]:
-        lower, upper = nut(g["zb1"], x, y), nut(g["z1"], x, y)
-        spacers.append(lower)
-        nuts.append(upper)
-        s = cyl_z(hd / 2, g["zb0"] - hk, g["zb0"], x, y).fuse(cyl_z(d / 2, g["zb0"] - 0.1, g["zb0"] + length, x, y))
-        screws.append(s.cut(lower).cut(upper).clean())                       # thread: in the nuts
+        spacer, lower = nut(g["zb1"], x, y), nut(g["zb0"] - nh, x, y)        # on the top brace, below the top brace
+        spacers.append(spacer)
+        nuts.append(lower)
+        s = cyl_z(hd / 2, g["z1"], g["z1"] + hk, x, y).fuse(cyl_z(d / 2, g["z1"] - length, g["z1"] + 0.1, x, y))
+        screws.append(s.cut(spacer).cut(lower).clean())                      # thread: in the nuts
     length, d, hd, hk = p["fan_screw"]
     fan_nuts, fan_screws = [], []
     for x, y in g["fan_holes"]:
@@ -222,8 +224,8 @@ def check_screws(p):
     stack_m = (g["zb1"] - g["zb0"]) + nh + p["plate_t"] + nh
     stack_f = p["fan"][1] + p["plate_t"] + nh
     over_m, over_f = p["mount_screw"][0] - stack_m, p["fan_screw"][0] - stack_f
-    print(f"screws M3x{p['mount_screw'][0]:g} of the mount: top brace {g['zb1'] - g['zb0']:g}, nut {nh:g}, plate "
-          f"{p['plate_t']:g}, nut {nh:g}: the screw ends {over_m:.1f} mm above the nut; screws M3x{p['fan_screw'][0]:g} "
+    print(f"screws M3x{p['mount_screw'][0]:g} of the mount (from the top): plate {p['plate_t']:g}, nut {nh:g}, top brace "
+          f"{g['zb1'] - g['zb0']:g}, nut {nh:g}: the screw ends {over_m:.1f} mm below the nut; screws M3x{p['fan_screw'][0]:g} "
           f"of the fans: housing {p['fan'][1]:g}, plate {p['plate_t']:g}, nut {nh:g}: the screw ends {over_f:.1f} mm "
           f"below the nut")
     return [] if min(over_m, over_f) >= 0 else ["a screw is too short"]
@@ -270,11 +272,11 @@ def check(own, p, geom, assembly, plate_geom):
     for label, dx in ((f"pinions {G.PINION_TEETH}T, motor axes x = +-{axis:.2f}", 0.0),
                       (f"speed pinions {SP.params()['teeth']}T, motor axes x = +-{axis_sp:.2f}", axis_sp - axis)):
         cans = [motors["left"].translate(cq.Vector(-dx, 0, 0)), motors["right"].translate(cq.Vector(dx, 0, 0))]
-        d = {n: min(mine[n].distance(c) for c in cans) for n in (PLATE, FAN_NUTS, FAN_SCREWS, SCREWS)}
+        d = {n: min(mine[n].distance(c) for c in cans) for n in (PLATE, FAN_NUTS, FAN_SCREWS, SCREWS, NUTS)}
         print(f"  clearance to the motors ({label}): plate {d[PLATE]:.2f} mm, nuts of the fans {d[FAN_NUTS]:.2f} mm, "
               f"screws of the fans {d[FAN_SCREWS]:.2f} mm (required {MOTOR_MIN:g} mm), screws of the mount "
-              f"{d[SCREWS]:.2f} mm")
-        if min(d[PLATE], d[FAN_NUTS], d[FAN_SCREWS]) < MOTOR_MIN or d[SCREWS] < CLEARANCE_MIN:
+              f"{d[SCREWS]:.2f} mm, nuts below the top brace {d[NUTS]:.2f} mm")
+        if min(d[PLATE], d[FAN_NUTS], d[FAN_SCREWS]) < MOTOR_MIN or min(d[SCREWS], d[NUTS]) < CLEARANCE_MIN:
             errors.append(f"clearance to the motors ({label})")
     fx, fy = p["fan_position"]
     print(f"  fans: centres x = +-{fx:g}, y = {fy:g} mm; motor axes x = +-{axis:.2f} ({G.PINION_TEETH}T) and "
@@ -303,7 +305,8 @@ def check(own, p, geom, assembly, plate_geom):
     vol = plate.Volume() / 1000
     print(f"plate: valid {plate.isValid()}, {bb.xlen:.2f} x {bb.ylen:.2f} x {p['plate_t']:g} mm, z = {g['z0']:.2f} to "
           f"{g['z1']:.2f} mm (top brace {g['zb0']:.2f} to {g['zb1']:.2f} mm), {vol:.2f} cm3, carbon {vol * DENSITY:.1f} g; "
-          f"fans z = {g['z1']:.2f} to {g['zf']:.2f} mm, heads of their screws to z = {top:.2f} mm")
+          f"fans z = {g['z1']:.2f} to {g['zf']:.2f} mm, heads of their screws to z = {top:.2f} mm; screws of the mount "
+          f"down to z = {mine[SCREWS].BoundingBox().zmin:.2f} mm")
     if not plate.isValid():
         errors.append("solid not valid")
     return errors
