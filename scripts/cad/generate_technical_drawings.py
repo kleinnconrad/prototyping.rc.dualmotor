@@ -395,8 +395,8 @@ def parts():
                     f"Ø{fhp['opening_d']:g} (opening)"),
                    ("T", (-fhp["fan_position"][0], 0.0, 0.0), (fhp["fan_position"][0], 0.0, 0.0), "h", "above",
                     f"{2 * fhp['fan_position'][0]:g} (centres of the fans)")],
-             hole_note=lambda h: (f"through hole for a screw M3x{fhp['mount_screw'][0]:g} from below through the hole of "
-                                  f"the same name of the top brace (hex nut M3 below and on the plate)"
+             hole_note=lambda h: (f"through hole for a screw M3x{fhp['mount_screw'][0]:g} from above through the hole of "
+                                  f"the same name of the top brace (hex nut M3 below the plate and below the top brace)"
                                   if fh_mount(h) else
                                   f"through hole for a screw M3x{fhp['fan_screw'][0]:g} of the fan (hex nut M3 below the "
                                   f"plate)"),
@@ -404,12 +404,13 @@ def parts():
                     "in the DXF file fan_holder_dual_motor.dxf. No countersinks.",
                     f"Fans: 2 fans 30 mm, one over each motor, on the plate above the openings Ø{fhp['opening_d']:g}; bores "
                     f"of the housing {fhp['fan'][2]:g} apart (owner). 4 screws M3x{fhp['fan_screw'][0]:g} per fan from above "
-                    f"through the housing ({fhp['fan'][1]:g} thick, assumed) and the plate, hex nuts M3 below the plate "
+                    f"through the housing ({fhp['fan'][0]:g} x {fhp['fan'][0]:g} x {fhp['fan'][1]:g}, owner) and the plate, "
+                    f"hex nuts M3 below the plate "
                     "(owner). Holes F1 to F4: left fan, F5 to F8: right fan.",
-                    f"Mount: 3 screws M3x{fhp['mount_screw'][0]:g} from below through the holes "
-                    f"{', '.join(fhp['mount_holes'])} of the top brace of the dual motor setup (drawing TB-DM, {tb_t:g} "
-                    f"thick). A hex nut M3 on the top brace holds each screw and carries the plate ({fh_nut:g} above the "
-                    "top brace); a second hex nut M3 on the plate clamps it.",
+                    f"Mount (owner, 2026-12-21): 3 screws M3x{fhp['mount_screw'][0]:g} from above through the plate and "
+                    f"the holes {', '.join(fhp['mount_holes'])} of the top brace of the dual motor setup (drawing TB-DM, "
+                    f"{tb_t:g} thick), secured with hex nuts M3 from below, under the top brace. A hex nut M3 on each screw "
+                    f"between the plate and the top brace carries the plate ({fh_nut:g} above the top brace).",
                     f"The plate does not lie on the top brace: the motors reach z = 37.2, the top face of the top brace "
                     f"lies at z = {fhg['zb1']:g}; bottom face of the plate at z = {fhg['z0']:g}.",
                     "The rear edge of the tongue stays in front of the screws of the cap of the motor mount (B10, B11) and "

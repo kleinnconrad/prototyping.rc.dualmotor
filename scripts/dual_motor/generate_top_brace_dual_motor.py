@@ -56,7 +56,8 @@ MIN_GAP = 0.5                            # clearance to the parts that do not to
 BASE_TOL = 0.5                           # mm3: the base geometry against the speedrun top brace of the assembly
 # parts that the top brace touches by design (contact faces, screws) and the signal cables with their Y junction,
 # which lie on the top brace: no clearance is required
-TOUCHING = ("upper bulkhead", "cap of the motor mount", "spacer nuts of the fan holder", "screws of the fan holder",
+TOUCHING = ("upper bulkhead", "cap of the motor mount", "spacer nuts of the fan holder", "nuts of the fan holder",
+            "screws of the fan holder",
             "Y junction", "Y cable", "signal cable")
 
 
