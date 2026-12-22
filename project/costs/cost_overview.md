@@ -5,6 +5,7 @@
 * [Bought parts](#bought-parts)
 * [Orders](#orders)
 * [Remarks](#remarks)
+* [Still to be bought](#still-to-be-bought)
 * [Not included](#not-included)
 
 Costs of the parts bought for the roller of the dual motor setup (owner, 2026-12-22). All prices in EUR, including 19 % VAT.
@@ -55,8 +56,19 @@ The shipping of the carbon parts is not included (not stated in the quote).
 * **Battery trays (positions 7 and 8):** the 2 trays are the same plate (symmetric across and along the car).
 * **Dual motor mount (position 10):** the version with the cooling fins was quoted at 266.93 (2026-12-21, 1 piece, including VAT and shipping); see [variant without the cooling fins](../../docs/motor_mount.md#variant-without-the-cooling-fins).
 
+## Still to be bought
+Parts still to be bought (owner, 2026-12-22). Price estimates from the [`specs`](../../specs) where available; not included in the totals above.
+
+* 2 x Hobbywing QuicRun combo with ESC and motor 3652 4000KV (combo 38030208: ESC QuicRun WP 10BL120 G2, motor QuicRun 3652SL G2 4000KV); estimate 86.90 to 99.00 per combo
+* 1 x receiver Konect X9S
+* 1 x SkyRC gyro
+* 1 x Savöx low-profile servo with aluminium servo horn
+* 2 x LiPo 3S shorty pack (selected: Ruddog RP-0409, 3000 mAh, 96 x 46.5 x 25 mm); estimate 49.99 per pack
+* 1 x servo Y cable to connect the 2 ESCs with the receiver (one plug, 2 sockets); estimate 2 to 8
+* 2 x Absima fan 30 mm for the [fan holder](../../cad/dual_motor/fan_holder/readme.md)
+* 2 x pinion 47T 48DP Robinson Racing RRP1347 (1/8 inch bore)
+
 ## Not included
 * Wheels: from the stock of the owner.
 * Shipping of the carbon parts (not stated in the quote).
-* Electronics: 2 combos Hobbywing QuicRun with ESC and motor, 2 batteries, servo, receiver, servo Y cable (see [`specs`](../../specs)).
-* Pinions 47T (Robinson Racing RRP1347), optional speed pinions 52T, centre shaft supports (MJF print), body shell, fans of the fan holder, battery straps, screws, nuts and washers.
+* Optional speed pinions 52T, centre shaft supports (MJF print), body shell, battery straps, screws, nuts and washers.
