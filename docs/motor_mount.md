@@ -7,6 +7,7 @@ Part of the [CAD documentation](../cad/dual_motor/readme.md).
 * [Cooling fins](#cooling-fins)
 * [Variant without the cooling fins](#variant-without-the-cooling-fins)
 * [Material](#material)
+* [Spur gear 60T](#spur-gear-60t)
 * [Speed pinion](#speed-pinion)
 * [Open points of the drive](#open-points-of-the-drive)
 
@@ -75,8 +76,24 @@ Grooves of the right half (the left half is the mirror image; chassis plate coor
 * **Threads:** the limit of 6082. The 2 cap screws M3x18 (threads A4 and A5 of the drawing) have 4.8 mm of thread engagement: tighten them by feel (approx. 0.5 to 0.8 Nm, note on the drawing); a thread insert M3 (Helicoil) if the cap is removed often. Screws M3x20 are not an option: they reach the drill depth (7.0 mm), and a deeper thread reaches the grooves of the fins.
 * **Cheaper alloys** (6060, 6063, 5083) are not recommended: softer threads, burrs on the fins, poorer colours when anodised. The material is a small part of the price (blank approx. 70 g).
 
+## Spur gear 60T
+Owner (2026-12-22): the car uses the Carten CNC Delrin spur gear 60T 48dp (NBA390) instead of the Kimbrough 64T (KIM300) of the CAD model; a second 60T is a spare or is used in the speedrun car. The CAD model and the other documents still use the spur gear 64T.
+
+Theoretical top speed of the gearings without load ([RC top speed calculator of SoDialed](https://www.sodialed.com/utilities/rc-top-speed-calculator); internal ratio 2.47, 4000KV, tyre diameter 65 mm; values at 11.1 V for the spur gear 60T scaled with the voltage) and speed of the centre driveshaft against its critical speed (2 supports of 85 N/mm each, 40,635 rpm; estimate):
+
+| Pinion on spur gear | Ratio | Final drive | Top speed 11.1 V | Top speed 12.6 V | Shaft speed 11.1 V / 12.6 V | Critical speed / shaft speed | Status |
+|:---|---:|---:|---:|---:|---:|---:|:---|
+| 47T on 60T | 1.28 | 3.15 | 183.1 km/h | 207.8 km/h (owner) | 34,780 / 39,480 rpm | 1.17 / 1.03 | Used in the car; stiffer supports needed |
+| 47T on 64T | 1.36 | 3.36 | 171.6 km/h | 194.8 km/h | 32,606 / 37,012 rpm | 1.25 / 1.10 | CAD model |
+| 52T on 64T | 1.23 | 3.04 | 189.8 km/h | 215.5 km/h | 36,075 / 40,950 rpm | 1.13 / 0.99 | Optional; supports of approx. 145 N/mm needed |
+| 52T on 60T | 1.15 | 2.85 | 202.5 km/h | 229.9 km/h | 38,480 / 43,680 rpm | 1.06 / 0.93 | Optional; supports of approx. 170 N/mm needed |
+
+* **Motor axes:** centre distance 28.46 mm with 47T on 60T (within the long holes, 24.60 to 33.85 mm), 1.06 mm nearer to the middle of the car than with the 64T. The motors then reach centre shaft support 1 (simple model: no clearance left; with the 64T 0.94 mm): support 1 needs a narrower upright or a small shift. Not yet checked in the CAD model.
+* **Centre driveshaft:** with the 60T the critical speed is 1.17 times the shaft speed at 11.1 V (required: 1.2 times) and 1.03 times at 12.6 V; with supports of 50 N/mm the shaft reaches its critical speed at 11.1 V (0.98 times). The supports have to be stiffer: approx. 95 to 100 N/mm each (estimate). A measurement of the stiffness of the supports decides.
+* **Current:** at the higher top speed the drag needs approx. 20 % more power than with 47T on 64T: approx. 50 to 67 A per ESC at 11.1 V (estimate, 120 A ESC).
+
 ## Speed pinion
-* **Purpose:** optional own part, 2 pieces (identical): speed pinion 52T 48dp instead of the pinions 47T. It is required to get the car past 200 km/h: with the pinions 47T the theoretical top speed at 12.6 V is 194.8 km/h, with the speed pinions 52T 215.5 km/h (189.8 km/h at 11.1 V; [calculator](https://www.sodialed.com/utilities/rc-top-speed-calculator), without load).
+* **Purpose:** optional own part, 2 pieces (identical): speed pinion 52T 48dp instead of the pinions 47T. With the spur gear 64T it is required to get the car past 200 km/h (with the [spur gear 60T](#spur-gear-60t) the pinions 47T reach 207.8 km/h; the speed pinions on the 60T need supports of approx. 170 N/mm each, estimate): with the pinions 47T the theoretical top speed at 12.6 V is 194.8 km/h, with the speed pinions 52T 215.5 km/h (189.8 km/h at 11.1 V; [calculator](https://www.sodialed.com/utilities/rc-top-speed-calculator), without load).
 * **Folder:** [`cad/dual_motor/speed_pinion`](../cad/dual_motor/speed_pinion/readme.md) (technical drawing RC-SR-SP-DM, parameters `speed_pinion_dual_motor_parameters.json`, generator `scripts/dual_motor/generate_speed_pinion_dual_motor.py`, tkit target `dual-motor-speed-pinion`).
 * **Design:** involute teeth 20 degrees, 52 teeth, tip circle Ø28.575 mm, pitch circle Ø27.517 mm; teeth 4.5 mm wide (cover the 4.0 mm spur gear with 0.25 mm on both sides).
 * **Position:** hub Ø10 mm x 4.6 mm toward the motor; it reaches 1.5 mm into the long hole (13.0 mm wide) of the dual motor mount, its end lies 4.5 mm in front of the motor face. The motor shaft ends 1.65 mm behind the spur gear, so a hub on the far side would not lie on the shaft.

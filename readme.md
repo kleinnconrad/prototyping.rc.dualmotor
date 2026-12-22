@@ -1,6 +1,17 @@
 # Dual motor 1:10 onroad RC car
 
-Dual motor variant of the 1:10 onroad speedrun chassis of the repository [prototyping.rc.speedrun](https://github.com/kleinnconrad/prototyping.rc.speedrun) (based on the Carten T410R): 2 motors QuicRun 3652SL G2 4000KV on the spur gear, one 3S shorty battery on each outer part of the chassis plate, motors and ESCs on the inner part. State: designed, no part is manufactured yet. The whole project is work in progress.
+Dual motor variant of the 1:10 onroad speedrun chassis of the repository [prototyping.rc.speedrun](https://github.com/kleinnconrad/prototyping.rc.speedrun) (based on the Carten T410R): 2 motors QuicRun 3652SL G2 4000KV on one spur gear, one 3S shorty battery and one ESC per motor.
+
+| Gearing | Final drive | Top speed, 3S nominal (11.1 V) | Top speed, 3S fully charged (12.6 V) |
+|:---|---:|---:|---:|
+| **Pinions 47T on spur gear 60T (in the car)** | 3.15 | **183.1 km/h** | **207.8 km/h** |
+| Speed pinions 52T on spur gear 60T (optional) | 2.85 | 202.5 km/h | 229.9 km/h |
+| Pinions 47T on spur gear 64T (CAD model) | 3.36 | 171.6 km/h | 194.8 km/h |
+| Speed pinions 52T on spur gear 64T (optional) | 3.04 | 189.8 km/h | 215.5 km/h |
+
+Theoretical top speed without load ([RC top speed calculator of SoDialed](https://www.sodialed.com/utilities/rc-top-speed-calculator); internal ratio 2.47, 4000KV, tyre diameter 65 mm); the real speed under load is lower. Gearings, speed of the centre driveshaft and limits: [spur gear 60T](docs/motor_mount.md#spur-gear-60t).
+
+State: designed; the parts for the roller are ordered (owner, 2026-12-22, [cost overview](project/costs/cost_overview.md)). The whole project is work in progress.
 
 **Warning:** Always make a test print yourself and check it on your car before you order the manufacturing of a part.
 
@@ -22,18 +33,15 @@ Dual motor variant of the 1:10 onroad speedrun chassis of the repository [protot
 <img src="renders/6_battery_trays.png" alt="Battery tray on the right outer part of the chassis plate" width="49%">
 </p>
 
-* **Drive:** 2 Hobbywing QuicRun combos (motors 3652SL G2 4000KV, sensorless) with 2 pinions 47T (Robinson Racing RRP1347) on the spur gear 64T (ratio 1.36, final drive 3.36). Theoretical top speed with the pinions 47T: approx. 194.8 km/h at 12.6 V (fully charged) and approx. 171.6 km/h at 11.1 V, without load (source: [RC top speed calculator of SoDialed](https://www.sodialed.com/utilities/rc-top-speed-calculator); inputs: spur 64T, internal ratio 2.47, 4000KV, tyre diameter 65 mm; the real speed under load is lower). Details: [dual motor mount and drive](docs/motor_mount.md), specs in [`specs`](specs).
-* **Spur gear 60T:** the car uses the Carten CNC Delrin spur gear 60T (NBA390) instead of the spur gear 64T (owner, 2026-12-22). With the pinions 47T: ratio 1.28, final drive 3.15, theoretical top speed approx. 207.8 km/h at 12.6 V (owner, [RC top speed calculator of SoDialed](https://www.sodialed.com/utilities/rc-top-speed-calculator), inputs as above with spur 60T) and approx. 183.1 km/h at 11.1 V (scaled with the voltage), without load. The CAD model and the documents still use the spur gear 64T. Open points of the spur gear 60T (estimate, not yet checked in the CAD model): the motor axes lie 1.06 mm nearer to the middle of the car (x = ±28.46 mm instead of ±29.52 mm), so the motors reach centre shaft support 1; the centre driveshaft turns at 34,780 rpm at 11.1 V and 39,480 rpm at 12.6 V, and its critical speed with the supports as built (85 N/mm) is 1.17 and 1.03 times this speed (required: 1.2 times at 11.1 V), so the supports have to be stiffer (approx. 95 to 100 N/mm each).
-* **Speed pinion (optional):** 2 speed pinions 52T 48dp (aluminium 7075, hard anodised, own part) instead of the pinions 47T. With the spur gear 64T the optional speed pinion is required to get the car past 200 km/h: with the pinions 47T the theoretical top speed at 12.6 V is 194.8 km/h, with the speed pinions 52T 215.5 km/h (189.8 km/h at 11.1 V; [RC top speed calculator of SoDialed](https://www.sodialed.com/utilities/rc-top-speed-calculator), without load). Condition: with the speed pinions the centre driveshaft reaches its critical speed with fully charged packs and the supports as built (0.99 times at 12.6 V, 85 N/mm); use the speed pinions only with centre shaft supports of approx. 145 N/mm each or stiffer (estimate, not verified). With the spur gear 60T the pinions 47T already reach 207.8 km/h at 12.6 V; the speed pinions on the spur gear 60T would run the centre driveshaft above its critical speed (0.93 times at 12.6 V, 85 N/mm; estimate). Differentials and tyres are not evaluated at these speeds. Details: [dual motor mount and drive](docs/motor_mount.md#speed-pinion), [speed pinion](cad/dual_motor/speed_pinion/readme.md).
-* **Dual motor mount:** the verified motor mount of the speedrun chassis with the tall part mirrored to the left side, aluminium 6082 recommended; horizontal cooling fins over the face toward End B, carved into the plate as on the original motor mount. Variant without the fins: much cheaper to manufacture. Details: [dual motor mount and drive](docs/motor_mount.md).
-* **Chassis plate:** carbon 3.0 mm, the speedrun chassis plate (wide) with a second motor window and a larger outline between the axles. Details: [chassis plate](docs/chassis_plate.md).
-* **Centre shaft supports:** 2 supports with one ball bearing each on the centre driveshaft, behind the motors and between the ESCs and the servo mount. Details: [centre shaft support](docs/shaft_support.md).
-* **Front splitter:** carbon 3.0 mm, flush with the chassis plate, in the shape of the splitter of the repository [prototyping.rc.leanbuild](https://github.com/kleinnconrad/prototyping.rc.leanbuild). Details: [front splitter](docs/front_splitter.md).
-* **Rear splitter:** carbon 3.0 mm, flush with the chassis plate, a short plate (30 mm) behind the rear tyres with the width of the front splitter; mounted as the front splitter. Details: [rear splitter](docs/rear_splitter.md).
-* **Top brace:** carbon 3.0 mm, the speedrun top brace with a larger thickness and one new hole for the fan holder. Details: [top brace](docs/top_brace.md).
-* **Fan holder:** carbon plate 2.0 mm on the top brace that carries one 30 mm fan over each motor. Details: [fan holder](docs/fan_holder.md).
-* **Body shell:** ZooRacing Hellcat (190 mm, 0.7 mm), as on the speedrun car. Spec: [`spec_body.yaml`](specs/mechanics/spec_body.yaml).
-* Overview, documents of the parts and their open points: [dual motor setup](cad/dual_motor/readme.md). More views: [renders](renders).
+* **Drive:** 2 Hobbywing QuicRun combos (motor 3652SL G2 4000KV, sensorless), pinions 47T on the Carten spur gear 60T, one 3S shorty pack per combo. [Dual motor mount and drive](docs/motor_mount.md), [electronics](docs/electronics.md)
+* **Dual motor mount:** aluminium 6082 (recommended), with horizontal cooling fins or as the variant without them, which is much cheaper to manufacture. [Dual motor mount](docs/motor_mount.md)
+* **Chassis plate:** carbon 3.0 mm with 2 motor windows and a larger outline between the axles. [Chassis plate](docs/chassis_plate.md)
+* **Battery trays:** carbon 2.0 mm, shorty packs on edge on the outer parts, 2 crossing straps each. [Battery trays](docs/battery_tray.md)
+* **Centre shaft supports:** 2 ball bearings on the centre driveshaft. [Centre shaft support](docs/shaft_support.md)
+* **Splitters:** front and rear, carbon 3.0 mm, flush with the chassis plate. [Front splitter](docs/front_splitter.md), [rear splitter](docs/rear_splitter.md)
+* **Top brace and fan holder:** top brace carbon 3.0 mm; fan holder carbon 2.0 mm with one 30 mm fan over each motor. [Top brace](docs/top_brace.md), [fan holder](docs/fan_holder.md)
+* **Body shell:** ZooRacing Hellcat (190 mm, 0.7 mm). [`spec_body.yaml`](specs/mechanics/spec_body.yaml)
+* Overview and open points: [dual motor setup](cad/dual_motor/readme.md). Costs: [cost overview](project/costs/cost_overview.md). More views: [renders](renders).
 
 ## Assembly drawing
 ![Speedrun chassis with dual motor setup, assembly drawing: side view, top view, view from End A, main dimensions](cad/dual_motor/assembly/dual_motor_assembly_technical_drawing_sheet_1.png)
