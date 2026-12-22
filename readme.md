@@ -1,8 +1,8 @@
 # Dual motor 1:10 onroad RC car
 
-Dual motor variant of the 1:10 onroad speedrun chassis of the repository [prototyping.rc.speedrun](https://github.com/kleinnconrad/prototyping.rc.speedrun) (based on the Carten T410R): 2 motors QuicRun 3652SL G2 4000KV on one spur gear, one 3S shorty battery and one ESC per motor.
+Dual motor variant of the 1:10 onroad speedrun chassis of the repository [prototyping.rc.speedrun](https://github.com/kleinnconrad/prototyping.rc.speedrun) (based on the Carten T410R): 2 motors QuicRun 3652SL G2 4000KV on one spur gear, one ESC and one 3S shorty battery per motor: 2 x 3S, 6 cells in total.
 
-| Gearing | Final drive | Top speed, 3S nominal (11.1 V) | Top speed, 3S fully charged (12.6 V) |
+| Gearing | Final drive | Top speed, 2 x 3S nominal (11.1 V per motor) | Top speed, 2 x 3S fully charged (12.6 V per motor) |
 |:---|---:|---:|---:|
 | **Pinions 47T on spur gear 60T (in the car)** | 3.15 | **183.1 km/h** | **207.8 km/h** |
 | Speed pinions 52T on spur gear 60T (optional) | 2.85 | 202.5 km/h | 229.9 km/h |
