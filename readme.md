@@ -11,7 +11,7 @@ Dual motor variant of the 1:10 onroad speedrun chassis of the repository [protot
 
 Theoretical top speed without load ([RC top speed calculator of SoDialed](https://www.sodialed.com/utilities/rc-top-speed-calculator); internal ratio 2.47, 4000KV, tyre diameter 65 mm); the real speed under load is lower. Gearings, speed of the centre driveshaft and limits: [spur gear 60T](docs/motor_mount.md#spur-gear-60t).
 
-State: designed; the parts for the roller are ordered (owner, 2026-12-22, [cost overview](project/costs/cost_overview.md)). The whole project is work in progress.
+State: designed; the parts for the build are ordered (owner, 2026-12-23, [cost overview](project/costs/cost_overview.md)). The whole project is work in progress.
 
 **Warning:** Always make a test print yourself and check it on your car before you order the manufacturing of a part.
 
