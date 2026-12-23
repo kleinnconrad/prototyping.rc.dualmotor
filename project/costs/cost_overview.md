@@ -5,10 +5,9 @@
 * [Bought parts](#bought-parts)
 * [Orders](#orders)
 * [Remarks](#remarks)
-* [Still to be bought](#still-to-be-bought)
 * [Not included](#not-included)
 
-Costs of the parts bought for the roller of the dual motor setup (owner, 2026-12-22). All prices in EUR, including 19 % VAT.
+Costs of the parts bought for the dual motor setup: roller (owner, 2026-12-22), electronics, pinions, battery straps and fans (owner, 2026-12-23). All prices in EUR, including 19 % VAT.
 
 ## Summary
 
@@ -17,7 +16,8 @@ Costs of the parts bought for the roller of the dual motor setup (owner, 2026-12
 | Carbon plates | Positions 1 to 9 | 185.06 | 155.51 |
 | Dual motor mount | Position 10, with shipping | 123.31 | 103.62 |
 | Carten kit and parts | Positions 11 to 16, with shipping | 228.83 | 192.29 |
-| **Total** | | **537.20** | **451.42** |
+| Electronics, pinions, straps and fans | Positions 17 to 27, with shipping | 459.06 | 385.76 |
+| **Total** | | **996.26** | **837.18** |
 
 The shipping of the carbon parts is not included (not stated in the quote).
 
@@ -43,32 +43,36 @@ The shipping of the carbon parts is not included (not stated in the quote).
 | 15 | Carten suspension mount, 2 degrees | Aluminium | NBA338 | 1 | 12.35 | 12.35 |
 | 16 | Sticker sheet A5 Carten / LMI Racing | White and black | Sti-Car-wh | 1 | 2.99 | 2.99 |
 | | Shipping of the Carten parts (DHL) | | | 1 | 0.00 | 0.00 |
-| | **Total** | | | | | **537.20** |
+| 17 | Hobbywing QuicRun combo: ESC WP 10BL120 G2 and motor 3652SL G2 4000KV | Combo | 38030208 | 2 | 77.90 | 155.80 |
+| 18 | Konect receiver RG209S for the remote control X9S | 9 channels | KN-XR-RG209S | 1 | 32.64 | 32.64 |
+| 19 | SkyRC gyro GC401 | Steering gyro | SK600142-02 | 1 | 29.50 | 29.50 |
+| 20 | Savöx low-profile servo SC-1252MG+ | Coreless, metal gears | SC-1252MG+ | 1 | 53.10 | 53.10 |
+| 21 | Ruddog servo horn 25T | Aluminium, blue | RP-0091 | 1 | 9.70 | 9.70 |
+| 22 | Absima pinion 47T | Aluminium, 48 pitch, bore 3.175 mm | 2310264 | 4 | 4.68 | 18.72 |
+| 23 | Ruddog LiPo 3S shorty pack 3000 mAh 50C | 11.1 V, XT60 | RP-0409 | 2 | 48.90 | 97.80 |
+| 24 | Servo Y cable, 15 cm | 0.35 mm², twisted | MD11166 | 1 | 8.20 | 8.20 |
+| 25 | Modster battery strap 360 mm (lengthwise) | Hook and loop, pack | MD11661 | 1 | 10.40 | 10.40 |
+| 26 | Modster battery strap 260 mm (crosswise) | Hook and loop, pack | MD10137 | 1 | 9.40 | 9.40 |
+| 27 | Absima fan 30 x 30 mm, 28,000 rpm | Aluminium housing, BEC plug | 2310051 | 2 | 16.90 | 33.80 |
+| | Shipping of positions 17 to 27 (DHL) | | | 1 | 0.00 | 0.00 |
+| | **Total** | | | | | **996.26** |
 
 ## Orders
 * **Carbon plates** (positions 1 to 9): quote of 2026-12-22, CNC cut parts from matt carbon including material, delivery time 8 to 10 working days. VAT 29.55, net 155.51. Shipping extra.
 * **Dual motor mount** (position 10): CNC machining, 99.0 x 33.0 x 6.0 mm, finish standard, surface roughness Ra 3.2 µm, tolerances ISO 2768-mK, quantity 1. Prices of the order without VAT: 99.68 per piece and 3.94 shipping, net 103.62, VAT 19.69.
 * **Carten kit and parts** (positions 11 to 16): delivery 2026-12-23 to 2026-12-24 (DHL), VAT 36.54.
+* **Electronics, pinions, straps and fans** (positions 17 to 27): ordered 2026-12-23, VAT 73.30, net 385.76. Shipping free.
 
 ## Remarks
 * **Spur gear 60T (position 12):** the Carten 60T (NBA390) is used directly in the dual motor setup (owner, 2026-12-22) instead of the Kimbrough 64T (KIM300) of the CAD model. The second spur gear is a spare or is used in the speedrun car. The CAD model and the documents still show the 64T.
 * **Top brace (position 4):** quoted without the chamfers around the outline (drawing TB-DM: 0.5 mm on the outline and the obround, 0.3 mm on the holes). The edges are to be broken by hand.
 * **Battery trays (positions 7 and 8):** the 2 trays are the same plate (symmetric across and along the car).
 * **Dual motor mount (position 10):** the version with the cooling fins was quoted at 266.93 (2026-12-21, 1 piece, including VAT and shipping); see [variant without the cooling fins](../../docs/motor_mount.md#variant-without-the-cooling-fins).
-
-## Still to be bought
-Parts still to be bought (owner, 2026-12-22). Price estimates from the [`specs`](../../specs) where available; not included in the totals above.
-
-* 2 x Hobbywing QuicRun combo with ESC and motor 3652 4000KV (combo 38030208: ESC QuicRun WP 10BL120 G2, motor QuicRun 3652SL G2 4000KV); estimate 86.90 to 99.00 per combo
-* 1 x receiver Konect X9S
-* 1 x SkyRC gyro
-* 1 x Savöx low-profile servo with aluminium servo horn
-* 2 x LiPo 3S shorty pack (selected: Ruddog RP-0409, 3000 mAh, 96 x 46.5 x 25 mm); estimate 49.99 per pack
-* 1 x servo Y cable to connect the 2 ESCs with the receiver (one plug, 2 sockets); estimate 2 to 8
-* 2 x Absima fan 30 mm for the [fan holder](../../cad/dual_motor/fan_holder/readme.md)
-* 2 x pinion 47T 48DP Robinson Racing RRP1347 (1/8 inch bore)
+* **Pinions (position 22):** Absima 47T instead of the Robinson Racing RRP1347 of the CAD model (same number of teeth, pitch and bore). The dual motor setup uses 2 of the 4 pinions.
+* **Battery straps (positions 25 and 26):** 2 of each length are needed (one lengthwise and one crosswise strap per [battery tray](../../cad/dual_motor/battery_tray/readme.md)). To be checked on delivery: pieces per pack, width (the slots take 20 mm) and thickness (for the washer stacks under the trays).
+* **Fans (position 27):** the listed hole spacing is 25 mm, the ordered [fan holder](../../cad/dual_motor/fan_holder/readme.md) (position 9) has 23.0 mm. To be measured on the fan; if the spacing is 25 mm, the holes of the fan holder have to be changed.
 
 ## Not included
 * Wheels: from the stock of the owner.
 * Shipping of the carbon parts (not stated in the quote).
-* Optional speed pinions 52T, centre shaft supports (MJF print), body shell, battery straps, screws, nuts and washers.
+* Optional speed pinions 52T, centre shaft supports (MJF print), body shell, screws, nuts and washers.
