@@ -20,6 +20,7 @@ State: designed; the parts for the build are ordered (owner, 2026-12-23, [cost o
 ## Table of contents
 * [Design](#design)
 * [Assembly drawing](#assembly-drawing)
+* [Latest setup](#latest-setup)
 * [Wiring of the ESCs](#wiring-of-the-escs)
 * [Why one ESC for both motors does not work](#why-one-esc-for-both-motors-does-not-work)
 * [Parts](#parts)
@@ -47,6 +48,16 @@ State: designed; the parts for the build are ordered (owner, 2026-12-23, [cost o
 ![Speedrun chassis with dual motor setup, assembly drawing: side view, top view, view from End A, main dimensions](cad/dual_motor/assembly/dual_motor_assembly_technical_drawing_sheet_1.png)
 
 Main dimensions and the PDF file: [assembly drawing](cad/dual_motor/assembly/readme.md). Technical drawings of the parts: readme of each part folder (links in the table below).
+
+## Latest setup
+![Technical drawing of the latest setup sheet of the dual motor car: side view, plan view, front and rear view, setup parameters, revisions](docs/dual_motor_setup_drawing.svg)
+
+Drawing of the latest setup sheet in [`setup_sheets`](setup_sheets) (format and drawing of the speedrun repository).
+
+* **State:** [`0_setup_sheet.yaml`](setup_sheets/0_setup_sheet.yaml) is the planned setup; the car is not built yet. The marker S shows values taken over from setup sheet 4 of the speedrun car that are not yet confirmed for the dual motor setup. "To be set": the value is determined on the car.
+* **Gearing:** the drawing shows the pinions 47T on the spur gear 60T (in the car); the motors are placed at the centre distance of this gearing.
+* **No-load speeds:** the drawing calculates them from the motor speed, the final drive and the tyre circumference (196.0 and 172.7 km/h). The calculator used for the table at the top gives approx. 6 % more for the same inputs (207.8 and 183.1 km/h).
+* **New setup:** add `<number>_setup_sheet.yaml` with the next number, then run the script of the setup drawing (after a change of the gearing or of the assembly, first the script of the setup views, see [generating the files](#generating-the-files)).
 
 ## Wiring of the ESCs
 ![Y harness: receiver channel 1 to the steering servo, channel 2 through the servo Y cable to the 2 ESCs; red wire of ESC right removed; plug face of a servo plug and the plug of ESC right with the removed contact](docs/dual_motor_y_harness.svg)
@@ -98,12 +109,14 @@ uv run python scripts/dual_motor/generate_dual_motor_electronics.py
 uv run python scripts/dual_motor/generate_y_harness_dual_motor.py
 uv run python scripts/cad/generate_technical_drawings.py
 uv run python scripts/dual_motor/generate_assembly_drawing_dual_motor.py
+uv run python scripts/dual_motor/generate_setup_views_dual_motor.py
+uv run python scripts/dual_motor/generate_setup_drawing_dual_motor.py
 uv run python scripts/dual_motor/study_second_shaft_bearing.py
 uv run --with bpy python scripts/dual_motor/render_dual_motor.py
 ```
 
-* With tkit (`.claude/tkit.toml`): the targets `dual-motor`, `dual-motor-battery-trays`, `dual-motor-front-splitter`, `dual-motor-rear-splitter`, `dual-motor-shaft-support`, `dual-motor-top-brace`, `dual-motor-fan-holder`, `dual-motor-speed-pinion` (checks both motors with speed pinions against the assembly) and `dual-motor-electronics` build into `out/dual_motor`, `tkit publish` copies the changed files into `cad/dual_motor`; `dual-motor-y-harness` builds the schematic of the Y harness into `out/docs` (published into `docs`); `dual-motor-drawings`, `dual-motor-assembly-drawing` and `renders` run only when named.
-* The base files (assembly of the speedrun chassis, parameters of the drive line and the bulkheads, geometry data of the speedrun chassis plate, scripts in `scripts/cad`) are copies from [prototyping.rc.speedrun](https://github.com/kleinnconrad/prototyping.rc.speedrun) (commit `d739045`; drive line parameters, running gear parameters and `generate_assembly_drawing.py`: `ffdd98d`; assembly of the speedrun chassis, parameters of the upper bulkhead and `generate_bulkhead_upper.py`: `ca7f55b`, support behind the shock tower wall of the upper bulkhead; geometry data of the speedrun top brace `top_brace_speedrun_geometry.json`: `303bcb3`); they are not updated automatically.
+* With tkit (`.claude/tkit.toml`): the targets `dual-motor`, `dual-motor-battery-trays`, `dual-motor-front-splitter`, `dual-motor-rear-splitter`, `dual-motor-shaft-support`, `dual-motor-top-brace`, `dual-motor-fan-holder`, `dual-motor-speed-pinion` (checks both motors with speed pinions against the assembly) and `dual-motor-electronics` build into `out/dual_motor`, `tkit publish` copies the changed files into `cad/dual_motor`; `dual-motor-y-harness` builds the schematic of the Y harness into `out/docs` (published into `docs`); `dual-motor-setup-drawing` builds the setup drawing in the same way; `dual-motor-drawings`, `dual-motor-assembly-drawing`, `dual-motor-setup-views` and `renders` run only when named.
+* The base files (assembly of the speedrun chassis, parameters of the drive line and the bulkheads, geometry data of the speedrun chassis plate, scripts in `scripts/cad`) are copies from [prototyping.rc.speedrun](https://github.com/kleinnconrad/prototyping.rc.speedrun) (commit `d739045`; drive line parameters, running gear parameters and `generate_assembly_drawing.py`: `ffdd98d`; assembly of the speedrun chassis, parameters of the upper bulkhead and `generate_bulkhead_upper.py`: `ca7f55b`, support behind the shock tower wall of the upper bulkhead; geometry data of the speedrun top brace `top_brace_speedrun_geometry.json`: `303bcb3`; `generate_setup_drawing.py` and `generate_setup_views.py`: `ec6db8f`); they are not updated automatically.
 * Dependabot (`.github/dependabot.yml`) checks the Python packages (`pyproject.toml`, `uv.lock`) and the GitHub Actions of the workflows once a week and opens one pull request per ecosystem with all available updates.
 * Releases: [release-please](https://github.com/googleapis/release-please) (`.github/workflows/release-please.yml`, release type `simple`) reads the commit messages on `main` in the [Conventional Commits](https://www.conventionalcommits.org) format and opens a release pull request with the next version and the changelog. Merging it creates the tag, the GitHub release and the entry in `CHANGELOG.md`.
 
