@@ -5,16 +5,11 @@
 
 ### Features
 
-* add the setup sheet and the setup drawing of the dual motor car ([6954c43](https://github.com/kleinnconrad/prototyping.rc.dualmotor/commit/6954c4359aaf3b3de657949dbed6574d710679a5))
 * add the setup sheet and the setup drawing of the dual motor car ([092c5ff](https://github.com/kleinnconrad/prototyping.rc.dualmotor/commit/092c5ffe3d4f3b509550d37af9e90f4ebe90a0ab))
-* **cad:** add the dual motor mount without cooling fins, recommend 6082 ([f9f79fd](https://github.com/kleinnconrad/prototyping.rc.dualmotor/commit/f9f79fd7e52c805ec18bd0ac8aca1858cfc9e668))
 * **cad:** add the dual motor mount without cooling fins, recommend 6082 ([d461c11](https://github.com/kleinnconrad/prototyping.rc.dualmotor/commit/d461c11b1c72644457c00e5bce35c7dd0dc82594))
-* **cad:** carve horizontal cooling fins into the dual motor mount ([db54021](https://github.com/kleinnconrad/prototyping.rc.dualmotor/commit/db540213fd7425c976004b8a0c912367f8f6c0e2))
 * **cad:** carve horizontal cooling fins into the dual motor mount ([52ca96e](https://github.com/kleinnconrad/prototyping.rc.dualmotor/commit/52ca96ee3863f63361a8de3d8e4c213e7b57c054))
 * set the rear toe to 2 degrees in the setup sheet ([8612dc5](https://github.com/kleinnconrad/prototyping.rc.dualmotor/commit/8612dc530422bfa2a8532ccc3a1b377c84b3bc72))
-* show only the setup drawing on the GitHub page ([c42ab04](https://github.com/kleinnconrad/prototyping.rc.dualmotor/commit/c42ab04dc6339b2443e1715b805234629c6e55a5))
 * show only the setup drawing on the GitHub page ([b7c7db8](https://github.com/kleinnconrad/prototyping.rc.dualmotor/commit/b7c7db8910003401177daf20466deaaf0ebfbce9))
-* show the latest setup sheet on a GitHub page ([b88aa24](https://github.com/kleinnconrad/prototyping.rc.dualmotor/commit/b88aa24d9723ff006cedeb42498d62f1b253b4d4))
 * show the latest setup sheet on a GitHub page ([da61157](https://github.com/kleinnconrad/prototyping.rc.dualmotor/commit/da611575710e28ad5b224a1661c51f49ba72e30c))
 
 ## [1.2.0](https://github.com/kleinnconrad/prototyping.rc.dualmotor/compare/v1.1.0...v1.2.0) (2026-12-21)
@@ -27,7 +22,6 @@
 * **cad:** fan holder screws from the top, fan housing 31.2 x 31.2 x 10.5 mm ([6c63c6f](https://github.com/kleinnconrad/prototyping.rc.dualmotor/commit/6c63c6fc8440cef38cb321c928da47a0be8e7591))
 * **cad:** front splitter with the outline of 2026-12-15 again ([aa5f81e](https://github.com/kleinnconrad/prototyping.rc.dualmotor/commit/aa5f81e86e6733a561ec54e95eac70052faa6a42))
 * **cad:** top brace 3.0 mm and fan holder for a 30 mm fan over each motor ([8fa67ea](https://github.com/kleinnconrad/prototyping.rc.dualmotor/commit/8fa67ea21dbd4ef3c5c374113b46541c8da7269e))
-* **cad:** upper bulkhead with the support behind the shock tower wall ([10fdd53](https://github.com/kleinnconrad/prototyping.rc.dualmotor/commit/10fdd53222b5013223321da92206898845359854))
 * **cad:** upper bulkhead with the support behind the shock tower wall ([6a26c5e](https://github.com/kleinnconrad/prototyping.rc.dualmotor/commit/6a26c5ea3fb7b79c3450947e11a95c40b0f0b07d))
 
 ## [1.1.0](https://github.com/kleinnconrad/prototyping.rc.dualmotor/compare/v1.0.0...v1.1.0) (2026-12-19)
