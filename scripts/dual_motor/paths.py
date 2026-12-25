@@ -3,9 +3,9 @@
 The scripts write their files below a root folder: cad/dual_motor (default) or another folder with the same
 subfolders (the tkit targets build into out/dual_motor and publish into cad/dual_motor). The parameter files are
 inputs: they are always read from cad/dual_motor. Pictures that are not CAD models (drawing picture of the mount and the
-plate, wiring diagram, schematic of the Y harness) are written to the folder docs in the root directory of the
-repository (tkit: out/docs, published into docs), which also holds the documents of the parts: it is the only docs
-folder of the repository.
+plate, wiring diagram, schematic of the Y harness, setup drawing) are written to the folder docs in the root directory
+of the repository (tkit: out/docs, published into docs), which also holds the documents of the parts: it is the only
+docs folder of the repository.
 """
 import os
 
@@ -21,10 +21,12 @@ SPEED_PINION = "speed_pinion/speed_pinion_dual_motor"           # + .step, .stl,
 TOP_BRACE = "top_brace/top_brace_dual_motor"                     # + .step, .stl, .dxf, _geometry.json
 FAN_HOLDER = "fan_holder/fan_holder_dual_motor"                  # + .step, .stl, .dxf, _geometry.json
 ASSEMBLY = "assembly/dual_motor_assembly.step"
+SETUP_VIEWS = "assembly/dual_motor_assembly_setup_views.json"    # views of the car for the setup drawing
 DOCS = "docs"                                                     # documents, and pictures that are not CAD models
 DRAWING = "dual_motor_drawing.png"                                # mount and plate with the check results, in DOCS
 ELECTRONICS = "dual_motor_electronics.png"                        # wiring diagram, in DOCS
 Y_HARNESS = "dual_motor_y_harness.svg"                            # schematic of the Y harness, in DOCS
+SETUP_DRAWING = "dual_motor_setup_drawing.svg"                    # drawing of the latest setup sheet, in DOCS
 TRAY_PARAMS = os.path.join(ROOT, "battery_tray", "battery_tray_dual_motor_parameters.json")
 SPLITTER_PARAMS = os.path.join(ROOT, "front_splitter", "front_splitter_dual_motor_parameters.json")
 REAR_SPLITTER_PARAMS = os.path.join(ROOT, "rear_splitter", "rear_splitter_dual_motor_parameters.json")

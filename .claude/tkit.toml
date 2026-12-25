@@ -210,6 +210,31 @@ timeout = 120
 [targets.dual-motor-y-harness.publish]
 "out/docs/dual_motor_y_harness.svg" = "docs/"
 
+# Views of the car for the setup drawing (cad/dual_motor/assembly/dual_motor_assembly_setup_views.json), projected from
+# the published assembly. Rewrites a committed file in place, so it runs only when asked: after `tkit publish` of the
+# changed parts or after a change of the gearing in a setup sheet, then dual-motor-setup-drawing. Approx. 45 s.
+[targets.dual-motor-setup-views]
+cmd = "uv run python scripts/dual_motor/generate_setup_views_dual_motor.py"
+manual = true
+success = "wrote cad/dual_motor/assembly/dual_motor_assembly_setup_views.json"
+summary = ["\\d+ parts, \\d+ lines", "wrote"]
+inputs = ["cad/dual_motor/assembly/dual_motor_assembly.step", "cad/dual_motor/battery_tray/battery_tray_dual_motor_parameters.json",
+          "cad/generic_parts/running_gear_parameters.json", "setup_sheets/*.yaml"]
+timeout = 600
+
+# Setup drawing: technical drawing of the latest setup sheet (setup_sheets), shown in the root readme (not a CAD model:
+# out/docs, published into docs). Needs only pyyaml.
+[targets.dual-motor-setup-drawing]
+cmd = "uv run python scripts/dual_motor/generate_setup_drawing_dual_motor.py --output out/docs/dual_motor_setup_drawing.svg"
+success = "wrote out/docs/dual_motor_setup_drawing.svg"
+summary = ["wrote"]
+inputs = ["setup_sheets/*.yaml", "cad/dual_motor/assembly/dual_motor_assembly_setup_views.json",
+          "scripts/dual_motor/generate_setup_drawing_dual_motor.py", "scripts/cad/generate_setup_drawing.py"]
+timeout = 120
+
+[targets.dual-motor-setup-drawing.publish]
+"out/docs/dual_motor_setup_drawing.svg" = "docs/"
+
 # Technical drawings of the parts (mount, plate, support, battery tray, front splitter, rear splitter, top brace, fan
 # holder, speed pinion) and the readme of each part
 # folder, from the published STEP files. They rewrite committed files in place, so they run only when asked: after
