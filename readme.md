@@ -4,12 +4,12 @@ Dual motor variant of the 1:10 onroad speedrun chassis of the repository [protot
 
 | Gearing | Final drive | Top speed, 2 x 3S nominal (11.1 V per motor) | Top speed, 2 x 3S fully charged (12.6 V per motor) |
 |:---|---:|---:|---:|
-| **Pinions 47T on spur gear 60T (in the car)** | 3.15 | **183.1 km/h** | **207.8 km/h** |
-| Speed pinions 52T on spur gear 60T (optional) | 2.85 | 202.5 km/h | 229.9 km/h |
-| Pinions 47T on spur gear 64T (CAD model) | 3.36 | 171.6 km/h | 194.8 km/h |
-| Speed pinions 52T on spur gear 64T (optional) | 3.04 | 189.8 km/h | 215.5 km/h |
+| **Pinions 47T on spur gear 60T (in the car)** | 3.15 | **172.5 km/h** | **195.8 km/h** |
+| Speed pinions 52T on spur gear 60T (optional) | 2.85 | 190.8 km/h | 216.6 km/h |
+| Pinions 47T on spur gear 64T (CAD model) | 3.36 | 161.7 km/h | 183.6 km/h |
+| Speed pinions 52T on spur gear 64T (optional) | 3.04 | 178.9 km/h | 203.1 km/h |
 
-Theoretical top speed without load ([RC top speed calculator of SoDialed](https://www.sodialed.com/utilities/rc-top-speed-calculator); internal ratio 2.47, 4000KV, tyre diameter 65 mm); the real speed under load is lower. Gearings, speed of the centre driveshaft and limits: [spur gear 60T](docs/motor_mount.md#spur-gear-60t).
+Theoretical top speed without load ([formula](docs/motor_mount.md#top-speed-formula); internal ratio 42 / 17, 4000KV, tyre diameter 65 mm); the real speed under load is lower. Gearings, speed of the centre driveshaft and limits: [spur gear 60T](docs/motor_mount.md#spur-gear-60t).
 
 State: designed; the parts for the build are ordered (owner, 2026-12-23, [cost overview](project/costs/cost_overview.md)). The whole project is work in progress.
 

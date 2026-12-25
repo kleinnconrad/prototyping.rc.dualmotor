@@ -8,8 +8,8 @@ spec:
     decision_status: 'Owner, 2026-12-16: Hobbywing QuicRun combo instead of the Castle combo, for the costs: EUR 87 to
       99 per combo (EUR 174 to 198 for 2) against approx. USD 300 per Castle combo (approx. USD 600 for 2). Pinions 47T
       (RRP1347, owner 2026-12-18) on the spur gear 64T (Kimbrough KIM300; spec_gearing.yaml): theoretical top speed
-      approx. 171.6 km/h at 11.1 V and 194.8 km/h at 12.6 V; with the optional speed pinions 52T approx. 189.8 km/h and
-      215.5 km/h (RC top speed calculator of SoDialed, tyres 65 mm). Alternative: Castle combo
+      approx. 161.7 km/h at 11.1 V and 183.6 km/h at 12.6 V; with the optional speed pinions 52T approx. 178.9 km/h and
+      203.1 km/h (formula in spec_gearing.yaml, tyres 65 mm). Alternative: Castle combo
       (spec_brushless_combo_alternative_castle.yaml).'
     selection_note: 'Survey of combos with high KV on 3S (2026-12-16). Within the limits of the manufacturers on 3S:
       Castle 1406 4600KV with Mamba X (approx. USD 300 per combo), Hobbywing EZRun 3652SD G3 4100KV with EZRun MAX10 G2
