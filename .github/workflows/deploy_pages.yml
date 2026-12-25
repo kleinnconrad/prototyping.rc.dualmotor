@@ -1,0 +1,57 @@
+name: Deploy setup sheet to GitHub Pages
+
+# Page with the drawing of the latest setup sheet (pages/). The drawing is generated from setup_sheets in each run.
+# Required setting of the repository: Settings, Pages, Source "GitHub Actions".
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'pages/**'
+      - 'setup_sheets/**'
+      - 'cad/dual_motor/assembly/dual_motor_assembly_setup_views.json'
+      - 'scripts/cad/generate_setup_drawing.py'
+      - 'scripts/dual_motor/generate_setup_drawing_dual_motor.py'
+      - 'scripts/dual_motor/paths.py'
+      - '.github/workflows/deploy_pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deployment at a time; a running deployment is not cancelled.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Build the page
+        run: |
+          pip install pyyaml
+          mkdir -p out/pages
+          cp pages/* out/pages/
+          python scripts/dual_motor/generate_setup_drawing_dual_motor.py --theme dark --output out/pages/setup_drawing.svg
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: out/pages
+
+  # Separate job: a re-run of a failed deployment uses the artifact of the build job.
+  deploy:
+    needs: build
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
