@@ -7,6 +7,7 @@ Part of the [CAD documentation](../cad/dual_motor/readme.md).
 * [Cooling fins](#cooling-fins)
 * [Variant without the cooling fins](#variant-without-the-cooling-fins)
 * [Material](#material)
+* [Top speed formula](#top-speed-formula)
 * [Spur gear 60T](#spur-gear-60t)
 * [Speed pinion](#speed-pinion)
 * [Front diff](#front-diff)
@@ -30,7 +31,7 @@ Coordinates: see the [overview](../cad/dual_motor/readme.md#overview).
 | Direction of rotation | Both pinions mesh with the same spur gear on opposite sides and both motors face End A: both motors turn in the same direction | Derived |
 
 * Combos: 2 Hobbywing QuicRun combos 38030208 (ESC QuicRun WP 10BL120 G2 with motor QuicRun 3652SL G2 4000KV, sensorless), one 3S pack each. The QuicRun combos are selected for the costs: EUR 87 to 99 per combo against approx. USD 300 per Castle combo. The alternative (kept, not built) is the Castle combo (Mamba X with 1406 4600KV sensored, with the steel spur gear 68T NBA360), spec [`spec_brushless_combo_alternative_castle.yaml`](../specs/electronics/brushless_combo/spec_brushless_combo_alternative_castle.yaml).
-* Theoretical top speed with 47T on 64T: approx. 171.6 km/h at 11.1 V and approx. 194.8 km/h at 12.6 V (fully charged) without load; with the optional speed pinions 52T approx. 189.8 km/h and approx. 215.5 km/h. Source: [RC top speed calculator of SoDialed](https://www.sodialed.com/utilities/rc-top-speed-calculator) (owner's choice; inputs: pinion, spur 64T, internal ratio 2.47, 4000KV, voltage, tyre diameter 65 mm). The real speed under load is lower.
+* Theoretical top speed with 47T on 64T: approx. 161.7 km/h at 11.1 V and approx. 183.6 km/h at 12.6 V (fully charged) without load; with the optional speed pinions 52T approx. 178.9 km/h and approx. 203.1 km/h ([top speed formula](#top-speed-formula)). The real speed under load is lower.
 * Mass of the dual motor mount: 28.1 g in 6082 with the cooling fins, 32.8 g without them (in 7075: 29.2 g and 34.1 g; single mount 18.2 g in 7075).
 * Clearances of the motors, the pinions and the mount to the other parts: [checks of the assembly](assembly.md#checks-of-the-assembly).
 * The cap of the motor mount is unchanged: drawing in [`cad/generic_parts/motor_mount`](https://github.com/kleinnconrad/prototyping.rc.speedrun/blob/main/cad/generic_parts/motor_mount/readme.md) of the speedrun repository.
@@ -77,24 +78,37 @@ Grooves of the right half (the left half is the mirror image; chassis plate coor
 * **Threads:** the limit of 6082. The 2 cap screws M3x18 (threads A4 and A5 of the drawing) have 4.8 mm of thread engagement: tighten them by feel (approx. 0.5 to 0.8 Nm, note on the drawing); a thread insert M3 (Helicoil) if the cap is removed often. Screws M3x20 are not an option: they reach the drill depth (7.0 mm), and a deeper thread reaches the grooves of the fins.
 * **Cheaper alloys** (6060, 6063, 5083) are not recommended: softer threads, burrs on the fins, poorer colours when anodised. The material is a small part of the price (blank approx. 70 g).
 
+## Top speed formula
+Formula of the owner (2026-12-25) for the theoretical top speed without load:
+
+```
+VMAX = kV x voltage x 60 / ((spur gear / pinion) x (42 / 17)) x pi x tyre diameter / 1,000,000
+```
+
+* **Units:** kV in rpm/V, voltage of one pack in V (each motor has its own ESC and pack), tyre diameter in mm, result in km/h.
+* **Internal ratio:** 42 / 17 (ring gear 42T, bevel pinion 17T), approx. 2.47.
+* **Example:** 47T on 60T, 4000KV, 12.6 V, tyre diameter 65 mm: 4000 x 12.6 x 60 / ((60 / 47) x (42 / 17)) x pi x 65 / 1,000,000 = 195.8 km/h.
+* **Not included:** voltage drop, load of the motors, drag and growth of the tyres at speed. The real speed under load is lower.
+* The formula replaces the values of the RC top speed calculator of SoDialed that were used before; they were approx. 6 % higher for the same inputs.
+
 ## Spur gear 60T
 Owner (2026-12-22): the car uses the Carten CNC Delrin spur gear 60T 48dp (NBA390) instead of the Kimbrough 64T (KIM300) of the CAD model; a second 60T is a spare or is used in the speedrun car. The CAD model and the other documents still use the spur gear 64T.
 
-Theoretical top speed of the gearings without load ([RC top speed calculator of SoDialed](https://www.sodialed.com/utilities/rc-top-speed-calculator); internal ratio 2.47, 4000KV, tyre diameter 65 mm; values at 11.1 V for the spur gear 60T scaled with the voltage) and speed of the centre driveshaft against its critical speed (2 supports of 85 N/mm each, 40,635 rpm; estimate):
+Theoretical top speed of the gearings without load ([top speed formula](#top-speed-formula); 4000KV, tyre diameter 65 mm) and speed of the centre driveshaft against its critical speed (2 supports of 85 N/mm each, 40,635 rpm; estimate):
 
 | Pinion on spur gear | Ratio | Final drive | Top speed 11.1 V | Top speed 12.6 V | Shaft speed 11.1 V / 12.6 V | Critical speed / shaft speed | Status |
 |:---|---:|---:|---:|---:|---:|---:|:---|
-| 47T on 60T | 1.28 | 3.15 | 183.1 km/h | 207.8 km/h (owner) | 34,780 / 39,480 rpm | 1.17 / 1.03 | Used in the car; stiffer supports needed |
-| 47T on 64T | 1.36 | 3.36 | 171.6 km/h | 194.8 km/h | 32,606 / 37,012 rpm | 1.25 / 1.10 | CAD model |
-| 52T on 64T | 1.23 | 3.04 | 189.8 km/h | 215.5 km/h | 36,075 / 40,950 rpm | 1.13 / 0.99 | Optional; supports of approx. 145 N/mm needed |
-| 52T on 60T | 1.15 | 2.85 | 202.5 km/h | 229.9 km/h | 38,480 / 43,680 rpm | 1.06 / 0.93 | Optional; supports of approx. 170 N/mm needed |
+| 47T on 60T | 1.28 | 3.15 | 172.5 km/h | 195.8 km/h | 34,780 / 39,480 rpm | 1.17 / 1.03 | Used in the car; stiffer supports needed |
+| 47T on 64T | 1.36 | 3.36 | 161.7 km/h | 183.6 km/h | 32,606 / 37,012 rpm | 1.25 / 1.10 | CAD model |
+| 52T on 64T | 1.23 | 3.04 | 178.9 km/h | 203.1 km/h | 36,075 / 40,950 rpm | 1.13 / 0.99 | Optional; supports of approx. 145 N/mm needed |
+| 52T on 60T | 1.15 | 2.85 | 190.8 km/h | 216.6 km/h | 38,480 / 43,680 rpm | 1.06 / 0.93 | Optional; supports of approx. 170 N/mm needed |
 
 * **Motor axes:** centre distance 28.46 mm with 47T on 60T (within the long holes, 24.60 to 33.85 mm), 1.06 mm nearer to the middle of the car than with the 64T. The motors then reach centre shaft support 1 (simple model: no clearance left; with the 64T 0.94 mm): support 1 needs a narrower upright or a small shift. Not yet checked in the CAD model.
 * **Centre driveshaft:** with the 60T the critical speed is 1.17 times the shaft speed at 11.1 V (required: 1.2 times) and 1.03 times at 12.6 V; with supports of 50 N/mm the shaft reaches its critical speed at 11.1 V (0.98 times). The supports have to be stiffer: approx. 95 to 100 N/mm each (estimate). A measurement of the stiffness of the supports decides.
 * **Current:** at the higher top speed the drag needs approx. 20 % more power than with 47T on 64T: approx. 50 to 67 A per ESC at 11.1 V (estimate, 120 A ESC).
 
 ## Speed pinion
-* **Purpose:** optional own part, 2 pieces (identical): speed pinion 52T 48dp instead of the pinions 47T. With the spur gear 64T it is required to get the car past 200 km/h (with the [spur gear 60T](#spur-gear-60t) the pinions 47T reach 207.8 km/h; the speed pinions on the 60T need supports of approx. 170 N/mm each, estimate): with the pinions 47T the theoretical top speed at 12.6 V is 194.8 km/h, with the speed pinions 52T 215.5 km/h (189.8 km/h at 11.1 V; [calculator](https://www.sodialed.com/utilities/rc-top-speed-calculator), without load).
+* **Purpose:** optional own part, 2 pieces (identical): speed pinion 52T 48dp instead of the pinions 47T. It is required to get the car past 200 km/h, and only with fully charged packs (12.6 V, [top speed formula](#top-speed-formula), without load). On the spur gear 64T the pinions 47T reach 183.6 km/h and the speed pinions 52T 203.1 km/h (178.9 km/h at 11.1 V); on the [spur gear 60T](#spur-gear-60t) 195.8 km/h and 216.6 km/h (190.8 km/h at 11.1 V). The speed pinions on the 60T need supports of approx. 170 N/mm each (estimate).
 * **Folder:** [`cad/dual_motor/speed_pinion`](../cad/dual_motor/speed_pinion/readme.md) (technical drawing RC-SR-SP-DM, parameters `speed_pinion_dual_motor_parameters.json`, generator `scripts/dual_motor/generate_speed_pinion_dual_motor.py`, tkit target `dual-motor-speed-pinion`).
 * **Design:** involute teeth 20 degrees, 52 teeth, tip circle Ø28.575 mm, pitch circle Ø27.517 mm; teeth 4.5 mm wide (cover the 4.0 mm spur gear with 0.25 mm on both sides).
 * **Position:** hub Ø10 mm x 4.6 mm toward the motor; it reaches 1.5 mm into the long hole (13.0 mm wide) of the dual motor mount, its end lies 4.5 mm in front of the motor face. The motor shaft ends 1.65 mm behind the spur gear, so a hub on the far side would not lie on the shaft.
@@ -114,6 +128,6 @@ Theoretical top speed of the gearings without load ([RC top speed calculator of 
 
 ## Open points of the drive
 * Gearing: 47T (RRP1347) on the plastic spur gear 64T (KIM300) with 2 QuicRun combos (3652SL G2 4000KV), in the CAD model. No hardened steel 47T pinion with 1/8 inch bore (shaft of the motor 3652SL, 3.175 mm) was found; on the plastic spur gear the hard coated aluminium pinions are used. To be checked before the order: bore and hole pattern of the Kimbrough gear against the spur gear mount of the T410R (the NBA360 has the standard 1:10 touring car 4-hole mount). The speedrun car changed to steel after damage of plastic gears: with 2 motors check the teeth after each session, keep a spare. Fallback: steel spur gear 68T NBA360. The Castle combo as alternative needs the steel spur gear 68T, because with 64T its shaft speed would reach the critical speed. No catalogue 48dp pinion above 47T with 1/8 inch bore found (largest RRP1347); the optional [speed pinion](#speed-pinion) 52T is an own part.
-* Load: at full power of both motors, the torque on the spur gear, the rear pinion shaft and the drive line doubles (not evaluated). Diffs and tyres are not evaluated at the speeds of the table above (approx. 170 to 215 km/h).
+* Load: at full power of both motors, the torque on the spur gear, the rear pinion shaft and the drive line doubles (not evaluated). Diffs and tyres are not evaluated at the speeds of the table above (approx. 160 to 217 km/h).
 * The motors, the pinions (face width, hub) and the gaps are simple bodies or assumptions. Open: check of the real pinions RRP1347 and the real motor screw pattern.
 * Cooling fins: the effect on the temperature of the motors and the stiffness of the grooved mount are not evaluated. The grooves are designed for screw heads of up to 5.7 mm (button head); check the heads of the motor screws before the order.

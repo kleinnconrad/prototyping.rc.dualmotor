@@ -609,14 +609,14 @@
 <text x="534" y="1276.5" font-size="11.5" fill="#52606d">= arctan((15 mm − 10 mm) / 257.5 mm)</text>
 <line x1="522" y1="1281" x2="978" y2="1281" class="grid-faint"/>
 <text x="522" y="1295" font-size="13" fill="#52606d">Motor speed at 100 km/h</text>
-<text x="956" y="1295" font-size="13" text-anchor="end" fill="#1f2933">25 710 rpm</text>
+<text x="956" y="1295" font-size="13" text-anchor="end" fill="#1f2933">25 742 rpm</text>
 <line x1="522" y1="1300.5" x2="978" y2="1300.5" class="grid-faint"/>
 <text x="522" y="1314.5" font-size="13" fill="#52606d">No-load speed, fully charged (4.2 V/cell)</text>
-<text x="956" y="1314.5" font-size="13" text-anchor="end" fill="#1f2933">196.0 km/h</text>
+<text x="956" y="1314.5" font-size="13" text-anchor="end" fill="#1f2933">195.8 km/h</text>
 <line x1="522" y1="1320" x2="978" y2="1320" class="grid-faint"/>
 <text x="522" y="1334" font-size="13" fill="#52606d">No-load speed, nominal (3.7 V/cell)</text>
-<text x="956" y="1334" font-size="13" text-anchor="end" fill="#1f2933">172.7 km/h</text>
-<text x="534" y="1351.5" font-size="11.5" fill="#52606d">= motor kV × pack voltage / final drive ratio × tire circumference</text>
+<text x="956" y="1334" font-size="13" text-anchor="end" fill="#1f2933">172.5 km/h</text>
+<text x="534" y="1351.5" font-size="11.5" fill="#52606d">= motor kV × pack voltage / (spur / pinion × 42 / 17) × tire circumference</text>
 <line x1="990" y1="1040" x2="990" y2="1524.5" class="grid"/>
 <text x="1002" y="1059" font-size="13.5" fill="#1f2933" font-weight="700">Electronics and control</text>
 <line x1="1002" y1="1066" x2="1458" y2="1066" class="grid-faint"/>

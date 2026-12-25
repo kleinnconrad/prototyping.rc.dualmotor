@@ -9,9 +9,10 @@ spec:
       bore that was found) on the spur gear 64T Kimbrough KIM300, instead of the pinions 45T RRP1345. Optional speed
       pinion 52T 48dp as own part (no 48dp pinion above 48T with a 1/8 inch bore is available), fixed with an M3 grub
       screw: required for the car to go past 200 km/h.'
-    speed_source: 'Theoretical top speeds without load from the RC top speed calculator of SoDialed
-      (https://www.sodialed.com/utilities/rc-top-speed-calculator; owner, 2026-12-18). Inputs: pinion, spur gear 64T,
-      internal ratio 2.47, motor 4000KV, battery voltage, tyre diameter 65 mm. Under load the real top speed is lower.'
+    speed_source: 'Theoretical top speeds without load from the formula of the owner (2026-12-25; before: RC top speed
+      calculator of SoDialed, approx. 6 % higher): VMAX in km/h = kV x voltage x 60 / ((spur gear / pinion) x (42 / 17))
+      x pi x tyre diameter in mm / 1,000,000. Inputs: pinion, spur gear 64T, internal ratio 42 / 17, motor 4000KV,
+      voltage of one pack, tyre diameter 65 mm. Under load the real top speed is lower.'
   properties:
     gearing_setup:
       spur_gear:
@@ -55,9 +56,9 @@ spec:
         motor_axis: 29.52 mm from the pinion axis with the pinions 47T (111 teeth, centre distance 29.37 mm plus 0.15 mm
           backlash), 30.84 mm with the speed pinions 52T; within the sliding range of the dual motor mount (24.60 to
           33.85 mm). Clearance between the motors and centre shaft support 1 (CAD check) 0.94 mm (47T), 2.01 mm (52T)
-        theoretical_top_speed: 'Pinions 47T: approx. 171.6 km/h at 11.1 V, approx. 194.8 km/h at 12.6 V (fully charged).
-          Speed pinions 52T: approx. 189.8 km/h at 11.1 V, approx. 215.5 km/h at 12.6 V. Calculator of SoDialed (see
-          speed_source), tyres 65 mm, without load.'
+        theoretical_top_speed: 'Pinions 47T: approx. 161.7 km/h at 11.1 V, approx. 183.6 km/h at 12.6 V (fully charged).
+          Speed pinions 52T: approx. 178.9 km/h at 11.1 V, approx. 203.1 km/h at 12.6 V. Formula in speed_source, tyres
+          65 mm, without load.'
         centre_driveshaft_speed: 'The shaft turns with the spur gear (KV x voltage x pinion / spur, no load). Pinions 47T:
           32,606 RPM at 11.1 V, 37,012 RPM at 12.6 V. Speed pinions 52T: 36,075 RPM at 11.1 V, 40,950 RPM at 12.6 V.'
         axle_speed: 'Pinions 47T: 13,201 RPM at 11.1 V, 14,985 RPM at 12.6 V. Speed pinions 52T: 14,605 RPM and 16,579
@@ -68,15 +69,15 @@ spec:
           52T: 1.13 x and 0.99 x (50 N/mm: 0.94 x and 0.83 x). Estimate, not tested; sensitive to the stiffness.'
         differentials: Rated > 100 km/h (approx. 8,300 RPM axle speed); not evaluated for 13,201 to 16,579 RPM
           (spec_differentials of the speedrun repository).
-        tyres: Foam rubber tyres 65 mm (input of the calculator; the speedrun spec_tires gives 64 mm); not evaluated above
+        tyres: Foam rubber tyres 65 mm (input of the top speed formula; the speedrun spec_tires gives 64 mm); not evaluated above
           10,800 RPM (spec_tires of the speedrun repository).
         motor_rpm: 50,400 RPM at 12.6 V, just above the warning limit of 50,000 RPM of the speedrun gearing calculator
           (no maximum rpm published for the 3652SL G2).
       alternative_castle_combo:
         reference: Castle Creations 1406 4600KV with Mamba X (spec_brushless_combo_alternative_castle.yaml) with the
           pinions 45T RRP1345 and the steel spur gear 68T Carten NBA360 (ratio 3.73)
-        theoretical_top_speed: approx. 165 km/h at 11.1 V (51,060 RPM), approx. 187 km/h at 12.6 V without load (formula
-          with the tyre diameter 64 mm, not the calculator)
+        theoretical_top_speed: approx. 165 km/h at 11.1 V (51,060 RPM), approx. 187 km/h at 12.6 V without load (same
+          formula with the tyre diameter 64 mm)
         centre_driveshaft_speed: 33,790 RPM at 11.1 V, 38,350 RPM at 12.6 V; critical speed (bearings at y = 120.0 and
           167.0 mm, 85 N/mm) 1.20 x and 1.06 x the shaft speed. With the spur gear 64T the shaft would reach its
           critical speed (not permitted).

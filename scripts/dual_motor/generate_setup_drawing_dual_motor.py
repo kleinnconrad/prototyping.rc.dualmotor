@@ -11,6 +11,8 @@ title block. This script supplies the files and the views of the dual motor setu
 * Tire diameter: from the setup sheet (tire_diameter_mm; this repository has no tire spec).
 * Marker S: values taken over from the setup sheet of the speedrun car (meta: taken_over in the setup sheet), not yet
   confirmed for the dual motor setup. Values that are null are shown as "to be set" (on the car).
+* Speeds: formula of the owner (docs/motor_mount.md, top speed formula) with the exact final drive ratio, spur gear /
+  pinion x 42 / 17; the setup sheet has the rounded ratios.
 * Wider sheet: the car is longer than the speedrun car (rear splitter).
 
 Usage (from the root directory of the repository):
@@ -19,6 +21,7 @@ Usage (from the root directory of the repository):
 Output: docs/dual_motor_setup_drawing.svg. Requires the package pyyaml.
 """
 import argparse
+import copy
 import json
 import os
 import sys
@@ -37,6 +40,7 @@ SD.SETUP_DIR = ROOT_DIR / "setup_sheets"
 SD.VIEWS_FILE = VIEWS_FILE
 SD.SHEET_WIDTH = 1500
 AXLE_VIEW_X = SD.SHEET_WIDTH - 235.0            # center line of the front and the rear view
+INTERNAL_RATIO = (42, 17)                       # teeth of the ring gear and of the bevel pinion
 GEO, DRIVE, ELEC = "suspension_and_geometry", "drivetrain", "electronics_and_control"
 S, MARGIN = SD.S, SD.MARGIN
 VALUE = {"fill": SD.ACCENT, "font_weight": 700}
@@ -71,9 +75,17 @@ def describe_changes(previous, current):
 
 
 def derived_rows(car):
-    """Derived values with the formula of the speeds."""
+    """Derived values with the exact final drive ratio and the formula of the speeds."""
+    setup = car.setup
+    ring, pinion = INTERNAL_RATIO
+    exact = setup.number_value(DRIVE, "spur_gear_t") / setup.number_value(DRIVE, "pinion_gear_t") * ring / pinion
+    if abs(exact - setup.number_value(DRIVE, "final_drive_ratio", exact)) > 0.006:
+        raise SystemExit(f"{setup.path.name}: final_drive_ratio does not fit the gears ({exact:.2f})")
+    car = copy.copy(car)
+    car.setup = copy.copy(setup)
+    car.setup.properties = {**setup.properties, DRIVE: {**setup.section(DRIVE), "final_drive_ratio": exact}}
     return _derived_rows(car) + [
-        (None, "= motor kV × pack voltage / final drive ratio × tire circumference", False, False)]
+        (None, f"= motor kV × pack voltage / (spur / pinion × {ring} / {pinion}) × tire circumference", False, False)]
 
 
 SD.format_value, SD.describe_changes, SD.derived_rows = format_value, describe_changes, derived_rows
