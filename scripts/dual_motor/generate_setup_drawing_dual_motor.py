@@ -16,9 +16,10 @@ title block. This script supplies the files and the views of the dual motor setu
 * Wider sheet: the car is longer than the speedrun car (rear splitter).
 
 Usage (from the root directory of the repository):
-    python scripts/dual_motor/generate_setup_drawing_dual_motor.py [--output PATH]
+    python scripts/dual_motor/generate_setup_drawing_dual_motor.py [--output PATH] [--theme light|dark]
 
-Output: docs/dual_motor_setup_drawing.svg. Requires the package pyyaml.
+Output: docs/dual_motor_setup_drawing.svg (light theme, readme). The workflow deploy_pages.yml generates the drawing in
+the dark theme for the GitHub page. Requires the package pyyaml.
 """
 import argparse
 import copy
@@ -374,11 +375,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--output", type=Path, default=ROOT_DIR / PA.DOCS / PA.SETUP_DRAWING,
                         help="path of the SVG file to write")
+    parser.add_argument("--theme", choices=("light", "dark"), default="light",
+                        help="light for the readme, dark for the GitHub page")
     args = parser.parse_args()
     sheets = SD.load_setup_sheets()
     if not sheets:
         raise SystemExit("no setup sheets found")
-    svg = build_drawing(sheets)
+    svg = SD.apply_theme(build_drawing(sheets), args.theme)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(svg, encoding="utf-8")
     print(f"wrote {args.output} from {sheets[-1].path.name}")

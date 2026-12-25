@@ -1,0 +1,65 @@
+/* Style of the setup dashboard of the repository prototyping.rc.speedrun */
+:root {
+    --background: #000000;
+    --text: #ffffff;
+    --text-soft: #aaaaaa;
+    --border: #333333;
+    --accent: #ff8c42;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    max-width: 1264px;
+    padding: 1rem 2rem;
+    background: var(--background);
+    color: var(--text);
+    font-family: "Fira Code", ui-monospace, Menlo, Consolas, monospace;
+    line-height: 1.4;
+}
+
+h1 {
+    margin-bottom: 1.5rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--border);
+}
+
+p,
+footer {
+    margin-top: 0.4rem;
+    color: var(--text-soft);
+    font-size: 0.8rem;
+}
+
+footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.5rem;
+    margin-top: 1.5rem;
+}
+
+footer a {
+    color: var(--accent);
+}
+
+a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 1rem;
+    }
+}

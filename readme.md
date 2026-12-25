@@ -52,7 +52,7 @@ Main dimensions and the PDF file: [assembly drawing](cad/dual_motor/assembly/rea
 ## Latest setup
 ![Technical drawing of the latest setup sheet of the dual motor car: side view, plan view, front and rear view, setup parameters, revisions](docs/dual_motor_setup_drawing.svg)
 
-Drawing of the latest setup sheet in [`setup_sheets`](setup_sheets) (format and drawing of the speedrun repository).
+Drawing of the latest setup sheet in [`setup_sheets`](setup_sheets) (format and drawing of the speedrun repository), also shown on the page [kleinnconrad.github.io/prototyping.rc.dualmotor](https://kleinnconrad.github.io/prototyping.rc.dualmotor/).
 
 ## Wiring of the ESCs
 ![Y harness: receiver channel 1 to the steering servo, channel 2 through the servo Y cable to the 2 ESCs; red wire of ESC right removed; plug face of a servo plug and the plug of ESC right with the removed contact](docs/dual_motor_y_harness.svg)
