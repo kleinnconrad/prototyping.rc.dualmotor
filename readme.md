@@ -54,11 +54,6 @@ Main dimensions and the PDF file: [assembly drawing](cad/dual_motor/assembly/rea
 
 Drawing of the latest setup sheet in [`setup_sheets`](setup_sheets) (format and drawing of the speedrun repository).
 
-* **State:** [`0_setup_sheet.yaml`](setup_sheets/0_setup_sheet.yaml) is the planned setup; the car is not built yet. The marker S shows values taken over from setup sheet 4 of the speedrun car that are not yet confirmed for the dual motor setup. "To be set": the value is determined on the car.
-* **Gearing:** the drawing shows the pinions 47T on the spur gear 60T (in the car); the motors are placed at the centre distance of this gearing.
-* **No-load speeds:** the drawing calculates them from the motor speed, the final drive and the tyre circumference (196.0 and 172.7 km/h). The calculator used for the table at the top gives approx. 6 % more for the same inputs (207.8 and 183.1 km/h).
-* **New setup:** add `<number>_setup_sheet.yaml` with the next number, then run the script of the setup drawing (after a change of the gearing or of the assembly, first the script of the setup views, see [generating the files](#generating-the-files)).
-
 ## Wiring of the ESCs
 ![Y harness: receiver channel 1 to the steering servo, channel 2 through the servo Y cable to the 2 ESCs; red wire of ESC right removed; plug face of a servo plug and the plug of ESC right with the removed contact](docs/dual_motor_y_harness.svg)
 
