@@ -6,12 +6,11 @@ meta:
   note: "Planned setup (car not built yet), derived from setup sheet 4 of the speedrun car"
   # Values taken over from setup sheet 4 of the repository prototyping.rc.speedrun, not yet confirmed for the dual motor
   # setup (marked in the drawing). Remove a key from the list as soon as its value is confirmed on the car.
-  # null = to be set on the car (droop_screws and servo_saver: null = not installed).
+  # null = to be set, not decided yet (droop_screws and servo_saver: null = not installed).
   taken_over:
     source: "speedrun sheet 4"
     keys:
       - front_toe_deg
-      - rear_toe_deg
       - front_camber_deg
       - rear_camber_deg
       - front_caster_deg
@@ -31,12 +30,10 @@ meta:
       - rear_diff
       - esc_punch_level
       - dual_rate
-      - throttle_curve
-      - steering_curve
 properties:
   suspension_and_geometry:
     front_toe_deg: 0
-    rear_toe_deg: 2.5
+    rear_toe_deg: 2                      # toe-in (owner, 2026-12-25)
     front_camber_deg: 0
     rear_camber_deg: 0
     front_caster_deg: 10
@@ -82,8 +79,8 @@ properties:
     steering_torque_nm: 0.69             # Savöx SC-1252MG+ (as in the speedrun car)
     steering_type: "digital"
     dual_rate: 40
-    throttle_curve: -40
-    steering_curve: -30
+    throttle_curve: null                 # not decided yet (owner, 2026-12-25)
+    steering_curve: null                 # not decided yet (owner, 2026-12-25)
     steering_trim_right: null
     steering_base_trim_right: null
     steering_trim_left: null
